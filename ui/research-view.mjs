@@ -1,4 +1,5 @@
-﻿import { badge, cardHeading, create, direction, empty, format, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { freshnessLabels, seriesFreshness } from "./freshness.mjs";
+import { badge, cardHeading, create, direction, empty, format, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
 import { SCORE_LABELS } from "./market.mjs";
 
 function trgm(value) {
@@ -168,12 +169,13 @@ export function renderSeriesTable(title, ids, dashboard) {
   const rows = ids.map((id) => {
     const line = dashboard.series[id];
     const entry = map.get(id);
+    const freshness = seriesFreshness(line);
     const point = line?.points?.at(-1);
     return [
       create("strong", { text: line?.label || entry?.label || trgm(id) }),
       quantity(point?.value, line?.unit),
       point?.date || "N/A",
-      create("span", {}, badge(line?.status || "missing"),
+      create("span", {}, badge(freshness.badgeCode, freshness.label),
         (line?.error || entry?.limitation) && create("small", { text: line?.error || entry?.limitation })),
       create("span", {},
         sourceLink(line?.source?.name || "자료 출처", line?.source?.url || entry?.sourceUrl),
@@ -256,34 +258,59 @@ export function renderStatus(dashboard, extra) {
       create("ul", { className: "table-note-list" }, errors.map((text) => create("li", { text }))));
   }
 
-  const input = create("input", { type: "search", placeholder: "지표명, 범위, 출처" });
-  const rows = create("div");
-  content.append(create("h3", { text: "시장 데이터 출처와 관측일" }),
-    create("label", { className: "field" }, "지표 검색", input), rows);
+  const catalog = dashboard.catalog.map(item => ({
+    item, line: dashboard.series[item.id], status: seriesFreshness(dashboard.series[item.id]),
+  }));
+  const counts = new Map();
+  for (const { status } of catalog) counts.set(status.code, (counts.get(status.code) || 0) + 1);
+  const search = create("input", { type: "search", placeholder: "지표명 · 분야 · 출처" });
+  const scope = create("select", {}, create("option", { value: "", text: "전체 상태" }),
+    Object.entries(freshnessLabels).map(([key, label]) => create("option", {
+      value: key, text: label + " " + (counts.get(key) || 0) + "개",
+    })));
+  const rows = create("div", { className: "status-categories" });
+  content.append(create("h3", { text: "분야별 최근 관측" }),
+    create("p", { className: "meta", text: "마지막 유효 관측일과 지표별 공표 시차 기준을 비교합니다. 보관 자료는 최근 자동 수집 기록이 없는 과거 관측입니다." }),
+    create("dl", { className: "status-counts" }, Object.entries(freshnessLabels).map(([key, label]) =>
+      create("div", {}, create("dt", { text: label }), create("dd", { text: String(counts.get(key) || 0) })))),
+    create("div", { className: "status-filters" }, create("label", { className: "field" }, "지표 검색", search),
+      create("label", { className: "field" }, "수집 상태", scope)), rows);
 
   function update() {
-    const key = input.value.trim().toLowerCase();
-    const catalog = dashboard.catalog.filter((item) => {
-      const line = dashboard.series[item.id];
-      return [item.id, item.label, item.category, line?.scope, line?.source?.name].some((value) => value?.toLowerCase().includes(key));
-    });
-    const entries = catalog.map((item) => {
-      const line = dashboard.series[item.id];
-      return [
-        create("span", {}, item.label, create("small", { text: item.category })),
-        line?.asOf || "N/A",
-        create("span", {}, badge(line?.status || item.status || "missing"),
-          (line?.error || item.limitation) && create("small", { text: line?.error || item.limitation })),
-        create("span", {}, sourceLink(line?.source?.name || "출처", item.sourceUrl || line?.source?.url),
+    const key = search.value.trim().toLocaleLowerCase("ko");
+    const groups = new Map();
+    for (const entry of catalog) {
+      const { item, line, status } = entry;
+      if (scope.value && scope.value !== status.code) continue;
+      if (![item.id, item.label, item.category, line?.scope, line?.source?.name]
+        .some(value => value?.toLocaleLowerCase("ko").includes(key))) continue;
+      const category = item.category || "기타";
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(entry);
+    }
+    const panels = [...groups].map(([category, entries]) => {
+      const healthy = entries.filter(entry => entry.status.code === "current").length;
+      const total = entries.length;
+      const summary = create("summary", {}, create("strong", { text: category }),
+        create("span", { className: "meta", text: "공표 범위 내 " + healthy + " · 그 외 " + (total - healthy) }));
+      const panel = create("details", { open: groups.size === 1 || Boolean(key || scope.value) }, summary);
+      const tableRows = entries.map(({ item, line, status }) => [
+        create("span", {}, item.label, create("small", { text: line?.scope })),
+        create("span", {}, status.date || "—", status.date && valid(status.limit) && create("small", {
+          text: status.age + "일 전 · 기준 " + status.limit + "일 이내",
+        })),
+        create("span", {}, badge(status.badgeCode, status.label), line?.error && create("small", { text: line.error })),
+        create("span", {}, sourceLink(line?.source?.name || "공식 출처", line?.source?.url || item.sourceUrl),
           create("small", { text: [item.access, item.license].filter(Boolean).join(" · ") })),
-        create("span", {}, timestamp(line?.collectedAt),
-          line?.lastAttemptAt && create("small", { text: "시도 " + timestamp(line.lastAttemptAt) })),
-      ];
+        line?.lastAttemptAt ? timestamp(line.lastAttemptAt) : "시도 기록 없음",
+      ]);
+      panel.append(table(["지표", "최근 관측일", "상태", "출처와 이용 범위", "최근 수집 시도 (한국)"], tableRows, { label: category + " 자료 상태" }));
+      return panel;
     });
-    rows.replaceChildren(entries.length ? table(["지표", "관측일", "상태", "출처와 이용 범위", "수집 (KST)"],
-      entries, { label: "데이터 수집 상태" }) : empty("검색 결과가 없습니다."));
+    rows.replaceChildren(...(panels.length ? panels : [empty("해당하는 지표가 없습니다.")]));
   }
-  input.addEventListener("input", update);
+  search.addEventListener("input", update);
+  scope.addEventListener("change", update);
   update();
   return content;
 }

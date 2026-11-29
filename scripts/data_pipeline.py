@@ -67,7 +67,7 @@ POSITIVE_SERIES = {
 }
 NONNEGATIVE_SERIES = {
     "deposit", "credit_kospi", "credit_kosdaq", "cma", "mmf", "forced_sales",
-    "kospi_turnover", "kosdaq_turnover",
+    "kospi_turnover", "kosdaq_turnover", "kospi_volume", "kosdaq_volume",
     "index_futures_volume_monthly", "index_option_call_volume_monthly",
     "index_option_put_volume_monthly", "index_option_volume_pcr_monthly", "kospi_dividend_monthly",
 }
@@ -101,7 +101,7 @@ REGISTRY = {
     "kr_cpi": Indicator("소비자물가", "실물 경제", "pt", "전국 소비자물가", "전국 소비자물가지수 총지수(2020=100)", ECOS_CPI, "monthly", 45),
     "kr_gdp": Indicator("실질 GDP", "실물 경제", "조원", "한국 국민계정", "2020년 연쇄가격 계절조정 실질 국내총생산", ECOS, "quarterly", 125),
     "kr_rp": Indicator("KOFR · 익일물 RP 금리", "금리", "%", "국채·통안증권 담보 원화 익일물 장외 RP", "한국예탁결제원 산출 한국무위험지표금리(ECOS 817Y002)", ECOS_KOFR, limitation="기초 거래일을 관측일로 표시합니다. 익영업일 공시되며, ECOS 수록에 시차가 있을 수 있습니다."),
-    "kr_cds": Indicator("한국 CDS", "금리", "bp", "한국 정부", "한국 5년 만기 신용부도스왑 프리미엄", Source("CDS 시세 제공사", "https://www.bok.or.kr/", "시장정보 제공사", "공개 재배포 허가 필요"), limitation=NEEDS_SOURCE),
+    "kr_cds": Indicator("한국 5년 CDS", "금리", "bp", "한국 정부", "금융위원회 오후 금융시장동향의 한국 5년 만기 CDS 프리미엄", Source("금융위원회 · 금융시장동향", "https://www.fsc.go.kr/no030101", "금융위 일별 PDF · CDS Premium(bp)", "공공데이터포털 15004745 · 이용허락범위 제한 없음"), limitation="보고서의 금일 열은 전 영업일 관측값입니다. 표에 명시된 전 영업일을 기준으로 표시하고 실제 게시일을 따로 저장합니다. 최근 보고서부터 누적합니다."),
     "deposit": Indicator("투자자예탁금", "증시 자금", "조원", "국내 증시", "장내파생상품 거래예수금을 제외한 투자자예탁금 잔액", KOFIA, expected_lag=7),
     "credit_kospi": Indicator("코스피 신용융자", "증시 자금", "조원", "코스피", "유가증권시장 신용거래융자 잔고", KOFIA, expected_lag=7),
     "credit_kosdaq": Indicator("코스닥 신용융자", "증시 자금", "조원", "코스닥", "코스닥시장 신용거래융자 잔고", KOFIA, expected_lag=7),
@@ -120,6 +120,8 @@ REGISTRY = {
         "월별 공표 거래대금입니다. 양 시장 합산 일별 수급과 시장 범위가 같다고 확인되지 않아 일별 이력·점수에 이어 붙이지 않습니다."),
     "foreign_net_monthly": Indicator("외국인 순매수 · 월", "투자자 수급", "억원", "ECOS 투자자별 주식거래 공표 범위", "ECOS 901Y055 외국인 순매수(S22CC), 거래대금(VA), 백만원을 억원으로 변환", ECOS_MARKET, "monthly", 45,
         "월별 공표 외국인 항목이며 기타외국인은 별도 분류입니다. 양 시장 합산 일별 외국인 수급과 이어 붙이지 않습니다."),
+    "kospi_volume": Indicator("코스피 거래량", "국내 지수", "만주", "코스피", "한국은행 ECOS 유가증권시장 일별 주식 거래량(802Y001·0087000)", ECOS_MARKET),
+    "kosdaq_volume": Indicator("코스닥 거래량", "국내 지수", "만주", "코스닥", "한국은행 ECOS 코스닥시장 일별 주식 거래량(802Y001·0090000)", ECOS_MARKET),
     "kospi_turnover": Indicator("코스피 거래대금", "투자자 수급", "억원", "코스피", "ECOS 유가증권시장 일별 주식 거래대금", ECOS_MARKET),
     "kosdaq_turnover": Indicator("코스닥 거래대금", "투자자 수급", "억원", "코스닥", "ECOS 코스닥시장 일별 주식 거래대금", ECOS_MARKET),
     "kospi_marketcap": Indicator("코스피 시가총액", "국내 지수", "억원", "코스피", "ECOS 유가증권시장 일별 시가총액", ECOS_MARKET),

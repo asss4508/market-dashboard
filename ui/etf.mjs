@@ -63,14 +63,29 @@ function basisLabel(fund) {
   return create("span", { className: "etf-weight-basis" + (basis !== PUBLISHED_WEIGHT ? " recalculated" : ""), text: basis });
 }
 
-function dateStatus(fund, diagnostic) {
-  if (fund.status === "link_only") return create("span", {}, badge("missing", "원문 연결"), create("small", { text: fund.statusReason || "공개 가능한 전체 보유내역 원천이 필요합니다." }));
-  if (usable(fund)) {
-    const flag = fund.status === "delayed" ? badge("delayed", "비교 가능 · 지연") : badge("current", "비교 가능");
-    return create("span", {}, flag, diagnostic && create("small", { text: diagnostic }));
-  }
-  const text = diagnostic || (fund.latest?.complete ? "비교할 직전 전체 보유내역을 확보하는 중입니다." : "비교용 전체 구성 내역을 확보하지 못했습니다.");
-  return create("span", {}, badge(fund.latest?.complete ? "partial" : "missing"), create("small", { text }));
+export function etfCheck(fund, issues = []) {
+  const failures = issues.filter(issue => issue.code !== "no_published_basket");
+  const hasFile = fund.latest?.complete === true;
+  const sameDate = hasFile && failures.some(issue => issue.date && issue.date === fund.latest.date);
+  const details = issues.map(issue => {
+    if (issue.code === "no_published_basket") return issue.message || "조회 범위 내 새 공시 확인 안 됨";
+    const label = issue.date === fund.latest?.date && hasFile ? "공시 재확인 실패" : "공시 조회 실패";
+    const error = issue.httpStatus ? "HTTP " + issue.httpStatus : issue.code;
+    return [issue.date && "조회 대상 " + issue.date, label, error].filter(Boolean).join(" · ");
+  });
+  if (!details.length && fund.statusReason) details.push(fund.statusReason);
+  if (fund.status === "link_only") return { code: "missing", label: "원문 연결", details };
+  let label = hasFile ? "비교 대기" : "자료 없음";
+  if (usable(fund)) label = sameDate ? "조회일 자료로 비교 가능" : fund.status === "delayed" ? "보관 자료로 비교 가능" : "비교 가능";
+  const comparableCode = fund.status === "delayed" && !sameDate ? "delayed" : "current";
+  return { code: usable(fund) ? comparableCode : hasFile ? "partial" : "missing", label,
+    failed: failures.length > 0, sameDate, details };
+}
+
+function dateStatus(fund, issues) {
+  const check = etfCheck(fund, issues);
+  return create("span", {}, badge(check.code, check.label),
+    ...[...new Set(check.details)].map(text => create("small", { text })));
 }
 
 function buildResults(title, side) {
@@ -120,7 +135,7 @@ export function renderEtf(data, fetchError) {
   const issuesById = new Map();
   for (const issue of data.errors || []) {
     if (!issuesById.has(issue.id)) issuesById.set(issue.id, []);
-    issuesById.get(issue.id).push(issue.message || issue.code);
+    issuesById.get(issue.id).push(issue);
   }
   const coverage = (fund) => usable(fund) ? "비교 가능" : fund.status === "link_only" ? "원문 연결" : "비교 대기";
   const metrics = (label, value) => create("div", {}, create("dt", { text: label }), create("dd", { text: value }));
@@ -132,6 +147,10 @@ export function renderEtf(data, fetchError) {
       metrics("관찰 ETF", funds.length + "개"), metrics("운용사", new Set(funds.map(fund => fund.issuer).filter(Boolean)).size + "곳"),
       metrics("두 날짜 비교 가능", comparable.length + "개"),
       metrics("최신 비교 기준일", comparable.map(fund => fund.comparison.to).sort().at(-1) || "자료 대기")));
+  const failed = funds.map(fund => etfCheck(fund, issuesById.get(fund.id))).filter(check => check.failed);
+  if (failed.length) overview.append(create("p", { className: "meta etf-refresh-note",
+    text: "이번 공시 조회 실패 " + failed.length + "개 ETF · 이 중 " + failed.filter(check => check.sameDate).length
+      + "개는 조회 대상일의 전체 보유내역을 이미 보관하고 있습니다." }));
 
   const filter = create("article", { className: "card card-pad span-12 etf-controls" });
   function facet(key, title, values) {
@@ -214,7 +233,7 @@ export function renderEtf(data, fetchError) {
         create("span", {}, fund.issuer, create("small", { text: fund.sector })),
         create("span", {}, fund.latest?.date || "—", usable(fund) && create("small", { text: "이전 " + fund.previous.date }),
           usable(fund) && basisLabel(fund)),
-        dateStatus(fund, [...new Set(issuesById.get(fund.id))].join(" · ")),
+        dateStatus(fund, issuesById.get(fund.id)),
         sourceLink("공시 보기", fund.sourceUrl),
       ]), { label: "ETF 목록 및 자료 출처", className: "etf-source-table" }) : empty("선택한 조건에 해당하는 ETF가 없습니다."));
   }

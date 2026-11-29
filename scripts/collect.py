@@ -17,6 +17,7 @@ from data_pipeline import (
     ROOT, Dashboard, CollectionError, REGISTRY, finite_number, period_end,
 )
 from derivatives import ECOS_DERIVATIVE_SERIES, ECOS_DERIVATIVE_UNITS, derive_monthly_turnover_pcr
+from fsc_cds import collect as collect_fsc_cds
 
 
 ECOS_URL = "https://ecos.bok.or.kr/api/StatisticSearch"
@@ -31,6 +32,8 @@ ECOS_SERIES = {
     "foreign_net_kospi": ("802Y001", "0030000", 1),
     "foreign_net_kosdaq": ("802Y001", "0113000", 1),
     "kospi_turnover": ("802Y001", "0088000", 1),
+    "kospi_volume": ("802Y001", "0087000", 1),
+    "kosdaq_volume": ("802Y001", "0090000", 1),
     "kosdaq_turnover": ("802Y001", "0091000", 1),
     "kospi_marketcap": ("802Y001", "0183000", 1),
     "kosdaq_marketcap_monthly": ("901Y014", "2040000", 100_000),
@@ -163,7 +166,7 @@ def ecos_observations(client, key, token, start, end):
         "institution_net_monthly", "individual_net_monthly", "foreign_net_monthly",
     )})
     expected_unit = accepted_units.get(key)
-    if expected_unit is None and REGISTRY[key].unit in {"원", "억원", "%"}:
+    if expected_unit is None and REGISTRY[key].unit in {"원", "억원", "%", "만주"}:
         expected_unit = "연%" if REGISTRY[key].unit == "%" else REGISTRY[key].unit
     first_period = start if cycle == "D" else period_end(start_key, frequency)
     last_period = end if cycle == "D" else period_end(end_key, frequency)
@@ -319,6 +322,7 @@ def run_sources(dashboard, client, backfill):
     ecos_key = os.environ.get("ECOS_API_KEY", "").strip()
     kofia_key = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
     end = dashboard.today
+    collect_fsc_cds(dashboard, client)
     for key in FRED_SERIES:
         start = dashboard.since(key, backfill)
         safely_collect(dashboard, [key], lambda: {key: fred_observations(client, key, start, end)})

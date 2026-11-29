@@ -400,3 +400,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
   .etf-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .etf-pager { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:8px 14px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; }
+.status-counts { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0; }
+.status-counts dt { font-size:14px; color:var(--muted); }
+.status-counts dd { margin:0; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+.status-filters { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0; }
+.status-filters input, .status-filters select { color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:6px 9px; }
+.status-categories details { border-bottom:1px solid var(--border); padding:4px 0; min-width:0; }
+.status-categories summary { cursor:pointer; padding:8px 0; }
+.status-categories summary span { margin-inline-start:12px; }
+.status-categories .table-scroll td:nth-child(4) { min-width:155px; }
+.etf-refresh-note { margin:0 16px 14px; }

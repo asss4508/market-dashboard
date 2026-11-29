@@ -6,7 +6,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 KST = timezone(timedelta(hours=9))
-REQUIRED_SERIES = ('kospi_ecos', 'usdkrw', 'deposit')
+REQUIRED_SERIES = (
+    'kospi_ecos', 'kosdaq_ecos', 'kospi_volume', 'kosdaq_volume',
+    'foreign_net_kospi', 'foreign_net_kosdaq', 'usdkrw', 'deposit', 'kr_cds',
+)
 TRANSIENT_CODES = {'timeout', 'connection_error', 'incomplete_response'}
 ACTIVE_RUN_STATUSES = {'queued', 'in_progress', 'waiting', 'requested', 'pending'}
 

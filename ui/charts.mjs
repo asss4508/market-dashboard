@@ -316,14 +316,12 @@ function wirePlot(plot, onZoom) {
 
 function displayData(lines, dateRange, opts) {
   const visibleLines = lines.filter((line) => !line.overlay && !opts.state.hidden.has(line.id));
-  let indexedFrom = dateRange.from;
-  if (opts.indexed && visibleLines.length > 1) {
-    const observations = visibleLines.map((line) => new Set(line.points
-      .filter((point) => point.date >= dateRange.from && point.date <= dateRange.to && point.value > 0)
-      .map((point) => point.date)));
-    const common = [...observations[0]].find((date) => observations.every((dates) => dates.has(date)));
-    if (common) indexedFrom = common;
-  }
+  const observations = opts.indexed ? visibleLines.map((line) => line.points.filter((p) =>
+    p.date >= dateRange.from && p.date <= dateRange.to && valid(p.value))).filter((points) => points.length) : [];
+  const positiveDates = observations.map((points) => new Set(points.filter((p) => p.value > 0).map((p) => p.date)));
+  const indexDate = observations.length && observations.every((points) => points[0].value > 0)
+    ? [...positiveDates[0]].find((date) => positiveDates.every((dates) => dates.has(date))) : null;
+  const indexedFrom = indexDate || dateRange.from;
 
   const normalizedById = new Map();
   const pointsById = new Map();
@@ -338,7 +336,7 @@ function displayData(lines, dateRange, opts) {
       });
     }
     pointsById.set(line.id, points);
-    if (!opts.indexed) continue;
+    if (!indexDate) continue;
     const base = points.find((point) => valid(point.value))?.value;
     if (base > 0) normalizedById.set(line.id, base);
   }
@@ -364,10 +362,14 @@ function displayData(lines, dateRange, opts) {
       return [day, valid(value) ? (base ? value / base * 100 : value) : null];
     }));
     const lineColor = colors().getPropertyValue("--series-" + (line.color || index % 8 + 1)).trim();
-    const displayUnit = base ? "" : line.unit;
+    const displayUnit = base ? "지수" : line.unit;
     return {
       id: line.id,
       label: line.label,
+      source: line.source,
+      priorDate: !raw.some((p) => valid(p.value)) ? line.points.findLast((p) => p.date < dateRange.from && valid(p.value))?.date : null,
+      cumulative: line.cumulative,
+      indexDate: base ? indexDate : null,
       displayUnit,
       digits: base ? 2 : line.digits ?? 2,
       raw,
@@ -378,7 +380,7 @@ function displayData(lines, dateRange, opts) {
       backgroundColor: lineColor,
       borderDash: line.overlay ? [5, 4] : [],
       borderWidth: line.overlay ? 1.2 : 1.7,
-      pointRadius: days.length === 1 ? 3 : 0,
+      pointRadius: raw.filter((point) => valid(point.value)).length === 1 ? 3 : 0,
       spanGaps: false,
       fill: !line.overlay && opts.hero && index === 0 ? { target: "start", above: lineColor + "20" } : false,
     };
@@ -418,14 +420,19 @@ function plotOptions(view, dataset) {
   };
 }
 
-function lineSummary(lines) {
+function lineSummary(lines, lastDay) {
   const group = create("div", { className: "chart-meta" });
   for (const line of lines) {
     if (line.hidden) continue;
-    const last = line.points.findLast((point) => valid(point.value));
+    const last = line.data.findLast((point) => valid(point.y));
+    const comparison = last && last.x < lastDay ? " · 차트 마지막 날 자료 없음" : "";
+    const value = last ? quantity(last.y, line.displayUnit, line.digits) : "구간 자료 없음";
+    const date = last ? dateString(last.x) : line.priorDate ? "이전 관측 " + line.priorDate : "";
+    const mode = line.cumulative ? " · 관측값 누계" : line.indexDate ? " · 기준 100" : "";
     group.append(create("span", {},
-      create("strong", { className: "chart-latest", text: quantity(last?.value, line.unit, line.digits) }),
-      " · " + line.label + (last?.date ? " · " + last.date : ""),
+      line.label + mode + " ",
+      create("strong", { className: "chart-latest", text: value }),
+      date && " · " + date, comparison,
       line.source?.name && [" · ", sourceLink(line.source.name, line.source.url)],
     ));
   }
@@ -441,19 +448,17 @@ export function chartCard(spec, options) {
   if (spec.subtitle) title.append(create("p", { className: "meta", text: spec.subtitle }));
   const actions = create("div", { className: "action-row" });
   card.append(create("div", { className: "card-head" }, title, actions));
-  const actual = spec.lines.filter((line) => line.points.some((point) => valid(point.value)));
-  if (!actual.length) {
+  const actual = spec.lines;
+  if (!actual.some((line) => line.points.some((point) => valid(point.value)))) {
     card.append(empty(spec.missing || "N/A · 조회할 관측치가 없습니다."));
     return card;
   }
 
   const canIndex = spec.allowIndexed !== false && !actual.some((line) => line.cumulative);
-  const summary = lineSummary(actual.filter((line) => !state.hidden.has(line.id)).map((line) => ({ ...line, hidden: false })));
+  const summary = create("div", { className: "chart-meta" });
   title.append(summary);
-  if (!globalThis.Chart) {
-    card.append(empty("차트 모듈을 불러오지 못했습니다. 수치와 출처는 위에서 확인할 수 있습니다."));
-    return card;
-  }
+  const chartAvailable = Boolean(globalThis.Chart);
+  if (!chartAvailable) card.append(empty("그래프를 불러오지 못했습니다. 조회 구간의 값과 CSV를 제공합니다."));
 
   const readout = create("div", { className: "chart-readout", "aria-live": "off", "aria-atomic": "true" }, " ");
   const helpId = "chart-help-" + spec.key;
@@ -465,10 +470,10 @@ export function chartCard(spec, options) {
   const rangeNote = create("p", { className: "chart-data-window meta" });
   const periodEmpty = empty("조회 기간에 표시할 관측치가 없습니다.");
   const buttonExport = create("button", { className: "button", type: "button", text: "CSV", title: "표시 중인 차트 데이터 다운로드" });
-  const buttonBrush = onZoom && create("button", { className: "button", type: "button", text: "구간 선택", title: "드래그한 기간만 확대", "aria-pressed": String(state.brush) });
-  const buttonZoom = onZoom && create("button", { className: "button", type: "button", text: "휠·터치 확대", "aria-pressed": String(state.zoomActive) });
+  const buttonBrush = chartAvailable && onZoom ? create("button", { className: "button", type: "button", text: "구간 선택", title: "드래그한 기간만 확대", "aria-pressed": String(state.brush) }) : null;
+  const buttonZoom = chartAvailable && onZoom ? create("button", { className: "button", type: "button", text: "휠·터치 확대", "aria-pressed": String(state.zoomActive) }) : null;
   const buttonLatest = onZoom && create("button", { className: "button", type: "button", text: "최신으로", title: "현재 기간 길이를 유지하고 마지막 관측일로 이동 (End)" });
-  const buttonExpand = dialog && !spec.noExpand && create("button", { className: "button", type: "button", text: "크게 보기" });
+  const buttonExpand = dialog && !spec.noExpand ? create("button", { className: "button", type: "button", text: "크게 보기" }) : null;
   actions.append(...[buttonLatest, buttonZoom, buttonBrush, buttonExpand, buttonExport].filter(Boolean));
   const help = create("p", { id: helpId, className: "chart-interaction-help meta" });
   wrap.classList.toggle("drag-enabled", state.brush && Boolean(onZoom));
@@ -496,24 +501,22 @@ export function chartCard(spec, options) {
         points: technical.movingAverage(baseLine.points, n), unit: baseLine.unit, frequency: baseLine.frequency,
       })) : [];
     const presetIndexed = view.indexed && canIndex;
-    const visibleWindow = [...activeLines, ...overlayLines].map((line) => line.points.filter((point) =>
-      point.date >= view.range.from && point.date <= view.range.to && valid(point.value)));
-    const indexingUsable = presetIndexed && visibleWindow.slice(0, activeLines.length)
-      .every((points) => points.length === 0 || points[0].value > 0);
     const dataset = displayData([...actual, ...overlayLines], view.range, {
-      state, indexed: indexingUsable, hero: spec.hero,
+      state, indexed: presetIndexed, hero: spec.hero,
     });
+    const indexDate = dataset.find((line) => !line.hidden && line.indexDate)?.indexDate;
     const days = [...new Set(dataset.filter((ds) => !ds.hidden).flatMap((ds) =>
       ds.data.flatMap((point) => valid(point.y) ? [point.x] : [])))].sort((a, b) => a - b);
     lastDataset = dataset;
     buttonExport.disabled = !days.length;
     if (buttonBrush) buttonBrush.disabled = !days.length;
     if (buttonZoom) buttonZoom.disabled = !days.length;
-    wrap.hidden = !days.length;
-    readout.hidden = !days.length;
-    help.hidden = !days.length || !onZoom;
+    wrap.hidden = !days.length || !chartAvailable;
+    readout.hidden = wrap.hidden;
+    help.hidden = wrap.hidden || !onZoom;
     periodEmpty.hidden = Boolean(days.length);
-    const mode = view.indexed && !indexingUsable ? "원래 단위 · 기준 100 적용 불가" : indexingUsable ? "기준 100" : "원래 단위";
+    const mode = indexDate ? indexDate + " = 100" : activeLines.some((line) => line.cumulative)
+      ? "구간 내 관측값 누계" : view.indexed ? "원래 단위 · 기준 100 적용 불가" : "원래 단위";
     rangeNote.textContent = days.length ? mode + " · 관측 " + dateString(days[0]) + " ~ " + dateString(days.at(-1)) : "";
     rangeNote.hidden = !days.length;
     if (updateIndicators || !navigation.allDays.length) {
@@ -530,7 +533,7 @@ export function chartCard(spec, options) {
       plot.days = days;
       plot.chart.options = plotOptions(view, dataset);
       plot.chart.update("none");
-    } else if (days.length) {
+    } else if (days.length && chartAvailable) {
       const chart = new globalThis.Chart(canvas, {
         type: "line",
         data: { datasets: dataset },
@@ -542,7 +545,7 @@ export function chartCard(spec, options) {
       wirePlot(plot, onZoom);
     }
     if (plot) Object.assign(plot, navigation);
-    const currentSummary = lineSummary(activeLines.map((line) => ({ ...line, hidden: false })));
+    const currentSummary = lineSummary(dataset, days.at(-1));
     summary.replaceChildren(...currentSummary.childNodes);
     if (updateIndicators) formatIndicators();
   }
@@ -634,12 +637,13 @@ export function chartCard(spec, options) {
     const data = new Map();
     for (const [index, column] of columns.entries()) {
       for (const point of column.data) {
-        if (!valid(point.y)) continue;
         if (!data.has(point.x)) data.set(point.x, Array(columns.length).fill(null));
         data.get(point.x)[index] = point.y;
       }
     }
-    const header = ["날짜", ...columns.map((line) => line.label + (line.displayUnit ? " (" + line.displayUnit + ")" : ""))];
+    const header = ["날짜", ...columns.map((line) => line.label
+      + (line.cumulative ? " 관측값 누계" : line.indexDate ? " (" + line.indexDate + "=100)" : "")
+      + (line.displayUnit ? " (" + line.displayUnit + ")" : ""))];
     const rows = [...data].sort(([a], [b]) => a - b).map(([day, values]) => [dateString(day), ...values]);
     downloadCsv(spec.key + "-" + view.range.from + "_" + view.range.to + ".csv", [header, ...rows]);
   });

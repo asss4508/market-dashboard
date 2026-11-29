@@ -1,22 +1,6 @@
-import { badge, cardHeading, create, empty, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { badge, cardHeading, create, empty, sourceLink, table, timestamp } from "./dom.mjs";
 
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-
-function observation(line) {
-  let date = null;
-  for (const point of line?.points || []) {
-    if (valid(point.value) && datePattern.test(point.date) && (!date || point.date > date)) date = point.date;
-  }
-  return { available: Boolean(date), date: date || (datePattern.test(line?.asOf || "") ? line.asOf : null) };
-}
-
-function stateFor(line, observed) {
-  if (line?.error) return { code: "error", label: line.lastAttemptAt ? "수집 실패" : "수집 오류 기록" };
-  if (observed.available && !line.lastAttemptAt) return { code: "delayed", label: "보관 자료만 있음" };
-  if (observed.available) return line.status === "delayed"
-    ? { code: "delayed", label: "갱신 지연" } : { code: "available", label: "자료 확보" };
-  return { code: "missing", label: line?.lastAttemptAt ? "관측치 미확보" : "원천 자료 미확보" };
-}
+import { seriesFreshness } from "./freshness.mjs";
 
 function sourceDetails(line, entry) {
   const primary = line?.source || {};
@@ -44,12 +28,11 @@ export function renderAvailability(title, ids, dashboard, options = {}) {
   const rows = [...new Set(ids || [])].map((id) => {
     const line = dashboard?.series?.[id];
     const entry = catalog.get(id);
-    const observed = observation(line);
-    const state = stateFor(line, observed);
+    const state = seriesFreshness(line);
     const attempt = line?.lastAttemptAt;
     const attemptText = attempt ? timestamp(attempt) : "시도 기록 없음";
     const attemptCell = create("span", { className: "no-wrap", text: attemptText === "N/A" ? "시각 확인 필요" : attemptText });
-    const stateCell = create("span", {}, badge(state.code, state.label),
+    const stateCell = create("span", {}, badge(state.badgeCode, state.label),
       line?.error && create("small", { text: line.error }));
     const requirements = [entry?.requiredData, entry?.limitation, entry?.nextAction]
       .filter((value) => typeof value === "string" && value.trim());
@@ -59,7 +42,7 @@ export function renderAvailability(title, ids, dashboard, options = {}) {
     return [
       create("span", {}, create("strong", { text: line?.label || entry?.label || id }),
         entry?.definition && create("small", { text: entry.definition })),
-      create("span", { className: "no-wrap", text: observed.date || "관측값 없음" }),
+      create("span", { className: "no-wrap", text: state.date || "관측값 없음" }),
       attemptCell,
       stateCell,
       action,

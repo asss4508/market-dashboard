@@ -1,6 +1,7 @@
 """Exercise real chart gestures. Requires Playwright and Chromium."""
 
 import functools
+import csv
 import os
 import threading
 from datetime import date
@@ -60,6 +61,42 @@ def exercise(page):
     print("PASS", initial, zoomed, later, earlier, end, selected)
 
 
+def exercise_summary(page):
+    """Same observed values must drive the plot, the header and CSV, even without Chart.js."""
+    for chart_available in (True, False):
+        page.evaluate("""async (chartAvailable) => {
+          const { chartCard } = await import('./ui/charts.mjs');
+          if (!chartAvailable) window.Chart = undefined;
+          const make = (id, values) => ({id, label:id, unit:'원', points:values.map(
+            ([day,value]) => ({date:'2026-11-' + day,value}))});
+          const lines = [make('A', [[10,1000],[11,10],[12,20],[13,30],[14,2000]]),
+            make('B', [[10,50],[11,5],[12,null]]), make('C', [[10,90]])];
+          const range={from:'2026-11-11',to:'2026-11-13'};
+          for (const mode of ['indexed','cumulative']) {
+            const card=chartCard({key:'test-'+mode,title:'Test', lines:lines.map(
+              (line) => ({...line,cumulative:mode==='cumulative'}))},
+              {view:{range,indexed:mode==='indexed'},dialog:null});
+            card.dataset.testMode=mode;
+            document.body.append(card);
+          }
+        }""", chart_available)
+        card = page.locator('[data-test-mode="indexed"]').last
+        summary = card.locator(".chart-meta")
+        assert "300 지수" in summary.inner_text()
+        assert "차트 마지막 날 자료 없음" in summary.inner_text()
+        assert "구간 자료 없음 · 이전 관측 2026-11-10" in summary.inner_text()
+        assert card.locator("canvas").is_visible() == chart_available
+        cumulative = page.locator('[data-test-mode="cumulative"]').last
+        assert "60원" in cumulative.locator(".chart-meta").inner_text().replace(" ", "")
+        for target, expected in ((card, "300"), (cumulative, "60")):
+            with page.expect_download() as result:
+                target.get_by_role("button", name="CSV", exact=True).click()
+            with Path(result.value.path()).open(encoding="utf-8-sig", newline="") as file:
+                rows = list(csv.reader(file))
+            assert rows[-1] == ["2026-11-13", expected, "", ""], rows
+            assert ("=100" if target == card else "누계") in rows[0][1]
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     handler = functools.partial(SimpleHTTPRequestHandler, directory=str(root))
@@ -71,6 +108,7 @@ if __name__ == "__main__":
                 page = browser.new_page(viewport={"width": 1450, "height": 970})
                 page.goto(f"http://127.0.0.1:{server.server_port}", wait_until="networkidle")
                 exercise(page)
+                exercise_summary(page)
                 browser.close()
         finally:
             server.shutdown()
