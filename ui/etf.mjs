@@ -1,5 +1,6 @@
 import { badge, cardHeading, create, direction, downloadCsv, empty, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
 import { renderEtfPerformance } from "./etf-performance.mjs";
+import { overlapPanel } from "./etf-overlap.mjs";
 import { holdingsTrigger } from "./etf-holdings.mjs";
 
 const KINDS = {
@@ -27,37 +28,6 @@ function usable(fund) {
 
 function weightBasis(fund) {
   return fund.comparison?.weightBasis?.trim() || PUBLISHED_WEIGHT;
-}
-
-export function sharedQuantityChanges(funds, search = "") {
-  const eligible = funds.filter(fund => fund.strategy === "액티브" && fund.issuer && usable(fund))
-    .sort((a, b) => b.comparison.to.localeCompare(a.comparison.to) || b.comparison.from.localeCompare(a.comparison.from));
-  const period = eligible[0]?.comparison;
-  const cohort = eligible.filter(fund => fund.comparison.to === period.to && fund.comparison.from === period.from);
-  const byCode = new Map();
-  for (const fund of cohort) {
-    for (const change of fund.comparison.changes) {
-      if (!valid(change.quantityChange) || change.quantityChange === 0) continue;
-      const rawCode = String(change.code || "").trim().toUpperCase();
-      const code = /^KR7([0-9]{4}[0-9A-Z][0-9])00[0-9]$/.exec(rawCode)?.[1] || rawCode;
-      // Unqualified foreign tickers and missing codes cannot identify a security across issuers.
-      if (!/^(?:[0-9]{4}[0-9A-Z][0-9]|[A-Z]{2}[A-Z0-9]{9}[0-9]|\S+ [A-Z]{2} EQUITY)$/.test(code)) continue;
-      if (!byCode.has(code)) byCode.set(code, { code, name: change.name || code, issuers: new Map(), names: new Set() });
-      const security = byCode.get(code);
-      security.names.add(change.name || code);
-      const sign = Math.sign(change.quantityChange);
-      const prior = security.issuers.get(fund.issuer);
-      security.issuers.set(fund.issuer, prior === undefined || prior === sign ? sign : 0);
-    }
-  }
-  const items = [...byCode.values()].filter(item => item.issuers.size >= 2 &&
-    [item.code, ...item.names].some(label => normalize(label).includes(normalize(search))))
-    .map(item => {
-      const groups = { increase: [], decrease: [], mixed: [] };
-      for (const [issuer, sign] of item.issuers) groups[sign > 0 ? "increase" : sign < 0 ? "decrease" : "mixed"].push(issuer);
-      return { code: item.code, name: item.name, total: item.issuers.size, ...groups };
-    }).sort((a, b) => b.total - a.total || a.code.localeCompare(b.code)).slice(0, 3);
-  return { from: period?.from, to: period?.to, managers: new Set(cohort.map(fund => fund.issuer)).size, items };
 }
 
 function basisLabel(fund) {
@@ -127,7 +97,7 @@ function renderRows(results, rows, emptyMessage, page = 0) {
   ) : empty(emptyMessage));
 }
 
-export function renderEtf(data, fetchError, returns, returnsError) {
+export function renderEtf(data, fetchError, returns, returnsError, overlap) {
   const funds = data?.etfs || [];
   if (!funds.length) {
     return create("article", { className: "card span-12" },
@@ -203,10 +173,7 @@ export function renderEtf(data, fetchError, returns, returnsError) {
 
   const positive = buildResults("신규 · 비중 확대", "etf-positive");
   const negative = buildResults("비중 축소 · 편출", "etf-negative");
-  const sharedPeriod = create("p", { className: "meta" });
-  const sharedBody = create("div");
-  const shared = create("article", { className: "card span-12 etf-shared" },
-    create("div", { className: "card-head" }, create("div", {}, create("h3", { text: "여러 액티브 운용사가 수량을 바꾼 종목" }), sharedPeriod)), sharedBody);
+  const shared = overlapPanel(overlap);
   const allRows = comparable.flatMap(fund => fund.comparison.changes.filter(change => Object.hasOwn(KINDS, change.kind))
     .map(change => ({ fund, change })));
   let filtered = [];
@@ -251,13 +218,7 @@ export function renderEtf(data, fetchError, returns, returnsError) {
     const selected = visible.filter(fund => !state.excluded.has(fund.id));
     const selectedIds = new Set(selected.map(fund => fund.id));
     const ready = selected.filter(usable).length;
-    const common = sharedQuantityChanges(selected, stock);
-    sharedPeriod.textContent = common.to ? common.from + " → " + common.to + " · 선택한 운용사 " + common.managers + "곳 비교 · 1설정단위(CU)당 수량이 바뀐 운용사 수 상위 3종목" : "선택한 액티브 ETF의 공시 기준일을 비교합니다.";
-    const groupLabel = names => names.length ? create("span", {}, names.length + "곳", create("small", { text: names.join(" · ") })) : "—";
-    sharedBody.replaceChildren(common.items.length ? table(["종목", "수량 증가", "수량 감소", "같은 운용사 내 방향 혼재"],
-      common.items.map(item => [create("span", {}, item.name, create("small", { text: item.code })),
-        groupLabel(item.increase), groupLabel(item.decrease), groupLabel(item.mixed)]), { label: "수량을 바꾼 운용사 수 상위 3종목" })
-      : empty(common.managers < 2 ? "같은 두 날짜의 보유내역을 비교할 수 있는 액티브 운용사가 2곳 이상 필요합니다." : "같은 종목에서 수량 변화를 확인한 운용사가 2곳 이상인 사례가 없습니다."));
+    shared.update(selected, stock);
     filtered = allRows.filter(({ fund, change }) => selectedIds.has(fund.id) && state.kinds.has(change.kind)
       && (!state.quantitiesOnly || (valid(change.quantityChange) && change.quantityChange !== 0))
       && [change.name, change.code].some(value => normalize(value).includes(stock))
@@ -294,5 +255,17 @@ export function renderEtf(data, fetchError, returns, returnsError) {
     comparable.some(fund => weightBasis(fund) !== PUBLISHED_WEIGHT) && create("p", { className: "notice", text: "재계산 비중은 현금을 포함한 전체 평가액 대비 종목 평가액입니다. ETF 목록에서 각 상품의 비중 기준을 확인할 수 있습니다." }));
   changeChecks();
   update();
-  return [renderEtfPerformance(funds, returns, holdingsTrigger, returnsError), overview, filter, positive.card, negative.card, shared, criteria];
+  const performance = renderEtfPerformance(funds, returns, holdingsTrigger, returnsError);
+  const navigation = create("nav", { className: "action-row span-12", "aria-label": "ETF 화면 바로가기" });
+  for (const [label, section] of [["수익률 순위", performance], ["운용사 공통 조정", shared.card], ["일별 편입·편출", positive.card]]) {
+    const button = create("button", { type: "button", className: "button", text: label });
+    button.onclick = () => {
+      const heading = section.querySelector("h3");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      section.scrollIntoView({ block: "start" });
+    };
+    navigation.append(button);
+  }
+  return [navigation, performance, overview, filter, shared.card, positive.card, negative.card, criteria];
 }

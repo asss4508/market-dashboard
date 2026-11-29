@@ -56,7 +56,53 @@ def verify():
     for day, snapshot in returns.get('alternateDates', {}).items():
         assert day != returns['asOf'] and day == snapshot['asOf'], 'alternate valuation date'
         verify_return_window(snapshot, etfs['etfs'], returns['marketSession'])
-    return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked}
+    overlap = json.loads((ROOT / 'data/etf-overlap.json').read_bytes())
+    sessions = [p['date'] for p in dashboard['series']['kospi_ecos']['points']]
+    verify_overlap(overlap, etfs['etfs'], sessions)
+    return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked,
+            'overlapSecurities': {key: len(period['items']) for key, period in overlap['periods'].items()}}
+
+
+def verify_overlap(data, funds, sessions):
+    assert data['schemaVersion'] == 1 and set(data['periods']) == {'day', 'week', 'month'}, 'ETF overlap schema'
+    active = {f['ticker']: f['issuer'] for f in funds if f['strategy'] == '액티브'}
+    adjacent = set(zip(sessions, sessions[1:]))
+    for events in data['events'].values():
+        seen = set()
+        for e in events:
+            assert (e['from'], e['date']) in adjacent and e['date'] <= data['asOf'], 'overlap nonadjacent event'
+            key = e['ticker'], e['date']
+            assert key not in seen and e['ticker'] in active, 'duplicate or ineligible event'
+            seen.add(key)
+            assert e['quantityChange'] != 0 and math.isclose(e['quantityChange'], e['toQuantity'] - e['fromQuantity'], abs_tol=1e-7), 'daily quantity change'
+            if e['deltaPp'] is not None:
+                assert math.isclose(e['deltaPp'], e['toWeight'] - e['fromWeight'], abs_tol=1e-7), 'daily weight change'
+    for key, window in data['periods'].items():
+        start, end = window['from'], window['to']
+        assert start in sessions and end == data['asOf'] and end in sessions and start < end, 'overlap window'
+        pairs = sessions.index(end) - sessions.index(start)
+        assert pairs == window['expectedPairs'] and (key != 'day' or pairs == 1), 'overlap session count'
+        for row in window['coverage']:
+            assert active[row['ticker']] == row['issuer'] and 0 <= row['observedPairs'] <= pairs, 'overlap coverage'
+        codes = set()
+        for item in window['items']:
+            assert item['code'] not in codes, 'duplicate overlap security'
+            codes.add(item['code'])
+            seen = set()
+            direction_counts = {}
+            for e in data['events'][item['code']]:
+                if start < e['date'] <= end:
+                    counts = direction_counts.setdefault(e['ticker'], [0, 0])
+                    counts[0 if e['quantityChange'] > 0 else 1] += 1
+            for f in item['funds']:
+                assert f['ticker'] not in seen and active[f['ticker']] == f['issuer'], 'overlap fund'
+                seen.add(f['ticker'])
+                assert [f['increases'], f['decreases']] == direction_counts[f['ticker']], 'overlap direction evidence'
+                assert start < f['first'] <= f['last'] <= end, 'overlap event range'
+                if f.get('deltaPp') is not None:
+                    assert abs(f['deltaPp'] - (f['toWeight'] - f['fromWeight'])) < 0.00011, 'overlap weight change'
+            assert seen == set(direction_counts), 'missing fund with overlap evidence'
+            assert item['managers'] == len({active[t] for t in seen}) >= 2, 'overlap needs two distinct issuers'
 
 
 def verify_return_window(returns, etfs, session):

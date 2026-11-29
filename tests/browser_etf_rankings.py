@@ -46,6 +46,24 @@ def check(page, url, root):
     page.keyboard.press("Escape")
     expect(popup).to_have_count(0)
     expect(page.get_by_role("heading", name="신규 · 비중 확대", exact=True)).to_be_attached()
+    check_overlap(page, root)
+
+
+def check_overlap(page, root):
+    periods = json.loads((root / "data/etf-overlap.json").read_bytes())["periods"]
+    page.get_by_role("button", name="운용사 공통 조정", exact=True).click()
+    section = page.locator(".etf-overlap")
+    expect(section.get_by_role("heading", level=3)).to_be_focused()
+    for key, label in (("day", "하루"), ("week", "1주일"), ("month", "1달")):
+        section.get_by_role("button", name=label, exact=True).click()
+        expect(section.locator(".overlap-count")).to_contain_text(f"공통 종목 {len(periods[key]['items'])}개")
+    codes = lambda key: {item["code"] for item in periods[key]["items"]}
+    section.get_by_role("checkbox", name="최근 1주에도 겹친 종목만").check()
+    common = codes("week") & codes("month")
+    expect(section.locator(".overlap-count")).to_contain_text(f"공통 종목 {len(common)}개")
+    if common:
+        section.locator(".overlap-open").first.click()
+        expect(section.locator(".overlap-evidence")).to_be_visible()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,497 @@
+{
+  "date": "2026-10-29",
+  "collectedAt": "2026-11-30T08:28:23+09:00",
+  "complete": true,
+  "totalRows": 61,
+  "revisionHash": "eabc28bce8f4724683402947a0b34bc47253c310409ce551047d46231a7047aa",
+  "holdings": [
+    {
+      "code": "AAPL US EQUITY",
+      "name": "Apple Inc",
+      "quantity": 80.0,
+      "marketValue": 37145253.0,
+      "weightPct": 6.11,
+      "assetType": "security"
+    },
+    {
+      "code": "ABBV US EQUITY",
+      "name": "AbbVie Inc",
+      "quantity": 11.0,
+      "marketValue": 4214142.0,
+      "weightPct": 0.69,
+      "assetType": "security"
+    },
+    {
+      "code": "ABT US EQUITY",
+      "name": "Abbott Laboratories",
+      "quantity": 23.0,
+      "marketValue": 3172088.0,
+      "weightPct": 0.52,
+      "assetType": "security"
+    },
+    {
+      "code": "ACN US EQUITY",
+      "name": "Accenture PLC",
+      "quantity": 8.0,
+      "marketValue": 2516588.0,
+      "weightPct": 0.41,
+      "assetType": "security"
+    },
+    {
+      "code": "AMD US EQUITY",
+      "name": "Advanced Micro Devices Inc",
+      "quantity": 16.0,
+      "marketValue": 11991356.0,
+      "weightPct": 1.97,
+      "assetType": "security"
+    },
+    {
+      "code": "AMZN US EQUITY",
+      "name": "Amazon.com Inc",
+      "quantity": 54.0,
+      "marketValue": 18282880.0,
+      "weightPct": 3.01,
+      "assetType": "security"
+    },
+    {
+      "code": "AVGO US EQUITY",
+      "name": "Broadcom Inc",
+      "quantity": 38.0,
+      "marketValue": 17401523.0,
+      "weightPct": 2.86,
+      "assetType": "security"
+    },
+    {
+      "code": "BE US EQUITY",
+      "name": "Bloom Energy Corp",
+      "quantity": 9.0,
+      "marketValue": 2630587.0,
+      "weightPct": 0.43,
+      "assetType": "security"
+    },
+    {
+      "code": "BRK/B US EQUITY",
+      "name": "Berkshire Hathaway Inc",
+      "quantity": 26.0,
+      "marketValue": 18885300.0,
+      "weightPct": 3.11,
+      "assetType": "security"
+    },
+    {
+      "code": "CAT US EQUITY",
+      "name": "Caterpillar Inc",
+      "quantity": 4.0,
+      "marketValue": 3816779.0,
+      "weightPct": 0.63,
+      "assetType": "security"
+    },
+    {
+      "code": "COST US EQUITY",
+      "name": "Costco Wholesale Corp",
+      "quantity": 6.0,
+      "marketValue": 7963033.0,
+      "weightPct": 1.31,
+      "assetType": "security"
+    },
+    {
+      "code": "CRM US EQUITY",
+      "name": "Salesforce Inc",
+      "quantity": 6.0,
+      "marketValue": 1933431.0,
+      "weightPct": 0.32,
+      "assetType": "security"
+    },
+    {
+      "code": "CRWD US EQUITY",
+      "name": "Crowdstrike Holdings Inc",
+      "quantity": 13.0,
+      "marketValue": 4660894.0,
+      "weightPct": 0.77,
+      "assetType": "security"
+    },
+    {
+      "code": "CSCO US EQUITY",
+      "name": "Cisco Systems Inc",
+      "quantity": 28.0,
+      "marketValue": 4171804.0,
+      "weightPct": 0.69,
+      "assetType": "security"
+    },
+    {
+      "code": "CVX US EQUITY",
+      "name": "Chevron Corp",
+      "quantity": 65.0,
+      "marketValue": 19844712.0,
+      "weightPct": 3.26,
+      "assetType": "security"
+    },
+    {
+      "code": "DELL US EQUITY",
+      "name": "Dell Technologies Inc",
+      "quantity": 6.0,
+      "marketValue": 4028831.0,
+      "weightPct": 0.66,
+      "assetType": "security"
+    },
+    {
+      "code": "ESZ6 INDEX",
+      "name": "S&P500 EMINI FUT DEC 2026",
+      "quantity": 0.0,
+      "marketValue": 51891055.0,
+      "weightPct": 8.53,
+      "assetType": "security"
+    },
+    {
+      "code": "ETN US EQUITY",
+      "name": "Eaton Corp PLC",
+      "quantity": 7.0,
+      "marketValue": 3597610.0,
+      "weightPct": 0.59,
+      "assetType": "security"
+    },
+    {
+      "code": "GEV US EQUITY",
+      "name": "GE Vernova Inc",
+      "quantity": 3.0,
+      "marketValue": 3592045.0,
+      "weightPct": 0.59,
+      "assetType": "security"
+    },
+    {
+      "code": "GOOGL US EQUITY",
+      "name": "Alphabet Inc",
+      "quantity": 64.0,
+      "marketValue": 27445751.0,
+      "weightPct": 4.51,
+      "assetType": "security"
+    },
+    {
+      "code": "HOOD US EQUITY",
+      "name": "Robinhood Markets Inc",
+      "quantity": 43.0,
+      "marketValue": 5439195.0,
+      "weightPct": 0.9,
+      "assetType": "security"
+    },
+    {
+      "code": "INTC US EQUITY",
+      "name": "Intel Corp",
+      "quantity": 33.0,
+      "marketValue": 4138067.0,
+      "weightPct": 0.68,
+      "assetType": "security"
+    },
+    {
+      "code": "JNJ US EQUITY",
+      "name": "Johnson & Johnson",
+      "quantity": 46.0,
+      "marketValue": 16536085.0,
+      "weightPct": 2.72,
+      "assetType": "security"
+    },
+    {
+      "code": "JPM US EQUITY",
+      "name": "JPMorgan Chase & Co",
+      "quantity": 20.0,
+      "marketValue": 8983725.0,
+      "weightPct": 1.48,
+      "assetType": "security"
+    },
+    {
+      "code": "KO US EQUITY",
+      "name": "Coca-Cola Co/The",
+      "quantity": 66.0,
+      "marketValue": 8050118.0,
+      "weightPct": 1.32,
+      "assetType": "security"
+    },
+    {
+      "code": "KRW-CASH",
+      "name": "현금",
+      "quantity": 2877178.0,
+      "marketValue": 2877178.0,
+      "weightPct": 0.47,
+      "assetType": "cash"
+    },
+    {
+      "code": "LIN US EQUITY",
+      "name": "Linde PLC",
+      "quantity": 9.0,
+      "marketValue": 6123789.0,
+      "weightPct": 1.01,
+      "assetType": "security"
+    },
+    {
+      "code": "LITE US EQUITY",
+      "name": "Lumentum Holdings Inc",
+      "quantity": 5.0,
+      "marketValue": 5793444.0,
+      "weightPct": 0.95,
+      "assetType": "security"
+    },
+    {
+      "code": "LLY US EQUITY",
+      "name": "Eli Lilly & Co",
+      "quantity": 7.0,
+      "marketValue": 12003677.0,
+      "weightPct": 1.97,
+      "assetType": "security"
+    },
+    {
+      "code": "MA US EQUITY",
+      "name": "Mastercard Inc",
+      "quantity": 6.0,
+      "marketValue": 4894778.0,
+      "weightPct": 0.81,
+      "assetType": "security"
+    },
+    {
+      "code": "META US EQUITY",
+      "name": "Meta Platforms Inc",
+      "quantity": 17.0,
+      "marketValue": 14103678.0,
+      "weightPct": 2.32,
+      "assetType": "security"
+    },
+    {
+      "code": "MRK US EQUITY",
+      "name": "Merck & Co Inc",
+      "quantity": 25.0,
+      "marketValue": 4742815.0,
+      "weightPct": 0.78,
+      "assetType": "security"
+    },
+    {
+      "code": "MRVL US EQUITY",
+      "name": "Marvell Technology Inc",
+      "quantity": 14.0,
+      "marketValue": 4561530.0,
+      "weightPct": 0.75,
+      "assetType": "security"
+    },
+    {
+      "code": "MS US EQUITY",
+      "name": "Morgan Stanley",
+      "quantity": 18.0,
+      "marketValue": 4500531.0,
+      "weightPct": 0.74,
+      "assetType": "security"
+    },
+    {
+      "code": "MSFT US EQUITY",
+      "name": "Microsoft Corp",
+      "quantity": 47.0,
+      "marketValue": 33405726.0,
+      "weightPct": 5.49,
+      "assetType": "security"
+    },
+    {
+      "code": "MU US EQUITY",
+      "name": "Micron Technology Inc",
+      "quantity": 6.0,
+      "marketValue": 7454413.0,
+      "weightPct": 1.23,
+      "assetType": "security"
+    },
+    {
+      "code": "NEE US EQUITY",
+      "name": "NextEra Energy Inc",
+      "quantity": 17.0,
+      "marketValue": 1874304.0,
+      "weightPct": 0.31,
+      "assetType": "security"
+    },
+    {
+      "code": "NEM US EQUITY",
+      "name": "Newmont Corp",
+      "quantity": 34.0,
+      "marketValue": 5123069.0,
+      "weightPct": 0.84,
+      "assetType": "security"
+    },
+    {
+      "code": "NET US EQUITY",
+      "name": "Cloudflare Inc",
+      "quantity": 7.0,
+      "marketValue": 3069486.0,
+      "weightPct": 0.51,
+      "assetType": "security"
+    },
+    {
+      "code": "NTAP US EQUITY",
+      "name": "NetApp Inc",
+      "quantity": 10.0,
+      "marketValue": 3044337.0,
+      "weightPct": 0.5,
+      "assetType": "security"
+    },
+    {
+      "code": "NVDA US EQUITY",
+      "name": "NVIDIA Corp",
+      "quantity": 147.0,
+      "marketValue": 42856135.0,
+      "weightPct": 7.05,
+      "assetType": "security"
+    },
+    {
+      "code": "PANW US EQUITY",
+      "name": "Palo Alto Networks Inc",
+      "quantity": 7.0,
+      "marketValue": 3761478.0,
+      "weightPct": 0.62,
+      "assetType": "security"
+    },
+    {
+      "code": "PEP US EQUITY",
+      "name": "PepsiCo Inc",
+      "quantity": 33.0,
+      "marketValue": 5893237.0,
+      "weightPct": 0.97,
+      "assetType": "security"
+    },
+    {
+      "code": "PG US EQUITY",
+      "name": "Procter & Gamble Co/The",
+      "quantity": 25.0,
+      "marketValue": 5325049.0,
+      "weightPct": 0.88,
+      "assetType": "security"
+    },
+    {
+      "code": "PLTR US EQUITY",
+      "name": "Palantir Technologies Inc",
+      "quantity": 28.0,
+      "marketValue": 7443551.0,
+      "weightPct": 1.22,
+      "assetType": "security"
+    },
+    {
+      "code": "QCOM US EQUITY",
+      "name": "QUALCOMM Inc",
+      "quantity": 15.0,
+      "marketValue": 3695463.0,
+      "weightPct": 0.61,
+      "assetType": "security"
+    },
+    {
+      "code": "RTX US EQUITY",
+      "name": "RTX Corp",
+      "quantity": 15.0,
+      "marketValue": 3904746.0,
+      "weightPct": 0.64,
+      "assetType": "security"
+    },
+    {
+      "code": "SBUX US EQUITY",
+      "name": "Starbucks Corp",
+      "quantity": 41.0,
+      "marketValue": 5651300.0,
+      "weightPct": 0.93,
+      "assetType": "security"
+    },
+    {
+      "code": "SNOW US EQUITY",
+      "name": "Snowflake Inc",
+      "quantity": 5.0,
+      "marketValue": 2256833.0,
+      "weightPct": 0.37,
+      "assetType": "security"
+    },
+    {
+      "code": "SPY US EQUITY",
+      "name": "State Street SPDR S&P 500 ETF Trust",
+      "quantity": 50.0,
+      "marketValue": 51478709.0,
+      "weightPct": 8.47,
+      "assetType": "security"
+    },
+    {
+      "code": "TSLA US EQUITY",
+      "name": "Tesla Inc",
+      "quantity": 17.0,
+      "marketValue": 9266007.0,
+      "weightPct": 1.52,
+      "assetType": "security"
+    },
+    {
+      "code": "TSM US EQUITY",
+      "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+      "quantity": 24.0,
+      "marketValue": 14025623.0,
+      "weightPct": 2.31,
+      "assetType": "security"
+    },
+    {
+      "code": "TXN US EQUITY",
+      "name": "Texas Instruments Inc",
+      "quantity": 9.0,
+      "marketValue": 3719060.0,
+      "weightPct": 0.61,
+      "assetType": "security"
+    },
+    {
+      "code": "UNH US EQUITY",
+      "name": "UnitedHealth Group Inc",
+      "quantity": 9.0,
+      "marketValue": 4940808.0,
+      "weightPct": 0.81,
+      "assetType": "security"
+    },
+    {
+      "code": "V US EQUITY",
+      "name": "Visa Inc",
+      "quantity": 15.0,
+      "marketValue": 8063521.0,
+      "weightPct": 1.33,
+      "assetType": "security"
+    },
+    {
+      "code": "VZ US EQUITY",
+      "name": "Verizon Communications Inc",
+      "quantity": 62.0,
+      "marketValue": 3643439.0,
+      "weightPct": 0.6,
+      "assetType": "security"
+    },
+    {
+      "code": "WFC US EQUITY",
+      "name": "Wells Fargo & Co",
+      "quantity": 24.0,
+      "marketValue": 2653782.0,
+      "weightPct": 0.44,
+      "assetType": "security"
+    },
+    {
+      "code": "WMT US EQUITY",
+      "name": "Walmart Inc",
+      "quantity": 47.0,
+      "marketValue": 7501875.0,
+      "weightPct": 1.23,
+      "assetType": "security"
+    },
+    {
+      "code": "XLP US EQUITY",
+      "name": "State Street Consumer Staples Select Sector SPDR ETF",
+      "quantity": 47.0,
+      "marketValue": 5479286.0,
+      "weightPct": 0.9,
+      "assetType": "security"
+    },
+    {
+      "code": "XLV US EQUITY",
+      "name": "State Street Health Care Select Sector SPDR ETF",
+      "quantity": 26.0,
+      "marketValue": 6231916.0,
+      "weightPct": 1.03,
+      "assetType": "security"
+    },
+    {
+      "code": "XOM US EQUITY",
+      "name": "ExxonMobil Holdings Corp",
+      "quantity": 18.0,
+      "marketValue": 4331980.0,
+      "weightPct": 0.71,
+      "assetType": "security"
+    }
+  ]
+}

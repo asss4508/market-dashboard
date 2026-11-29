@@ -11,7 +11,7 @@ const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y"
 const emptyDashboard = { schemaVersion: 1, generatedAt: null, series: {}, catalog: [], diagnostics: [] };
 const state = {
   page: "overview", preset: "1Y", range: null, bounds: null, indexed: false,
-  dashboard: emptyDashboard, etf: null, etfReturns: null, intraday: null, research: null, analytics: null,
+  dashboard: emptyDashboard, etf: null, etfReturns: null, etfOverlap: null, intraday: null, research: null, analytics: null,
   config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
 };
 const allChartSpecs = [
@@ -351,19 +351,22 @@ function macro() {
 const pagesById = {
   overview, flows, liquidity, breadth, valuation: valuations, derivatives, macro,
   backtest: () => renderBacktest(state.research, {}, true),
-  etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError),
+  etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError, state.etfOverlap),
   charts: () => allChartSpecs.map(chart),
 };
 
 let etfLoading = false;
 async function loadEtfs() {
-  if (etfLoading || (state.etf && state.etfReturns)) return;
+  if (etfLoading || (state.etf && state.etfReturns && state.etfOverlap)) return;
   etfLoading = true;
-  const [result, performance] = await Promise.all([
+  const [result, performance, overlap] = await Promise.all([
     state.etf ? { value: state.etf } : fetchData("data/etf-changes.json", data => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
     state.etfReturns ? { value: state.etfReturns } : fetchData("data/etf-returns.json", data => data?.schemaVersion === 1 && data.funds && typeof data.funds === "object"),
+    state.etfOverlap ? { value: state.etfOverlap } : fetchData("data/etf-overlap.json", data =>
+      data?.schemaVersion === 1 && ["day", "week", "month"].every(key => Array.isArray(data.periods?.[key]?.items))),
   ]);
   state.etfReturns = performance.value;
+  state.etfOverlap = overlap.value;
   state.etfReturnsError = performance.error;
   state.etf = result.value;
   state.etfError = result.error;

@@ -1,0 +1,545 @@
+{
+  "date": "2026-11-11",
+  "collectedAt": "2026-11-30T08:28:23+09:00",
+  "complete": true,
+  "totalRows": 67,
+  "revisionHash": "1724818546879f69e1296423bf22da78e394f0baab763a712efcdbd0a1070ef0",
+  "holdings": [
+    {
+      "code": "000150",
+      "name": "두산",
+      "quantity": 2.0,
+      "marketValue": 1272000.0,
+      "weightPct": 0.16,
+      "assetType": "security"
+    },
+    {
+      "code": "000270",
+      "name": "기아",
+      "quantity": 125.0,
+      "marketValue": 12012500.0,
+      "weightPct": 1.48,
+      "assetType": "security"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "quantity": 145.0,
+      "marketValue": 175740000.0,
+      "weightPct": 21.6,
+      "assetType": "security"
+    },
+    {
+      "code": "000810",
+      "name": "삼성화재",
+      "quantity": 9.0,
+      "marketValue": 5391000.0,
+      "weightPct": 0.66,
+      "assetType": "security"
+    },
+    {
+      "code": "001120",
+      "name": "LX인터내셔널",
+      "quantity": 113.0,
+      "marketValue": 3926750.0,
+      "weightPct": 0.48,
+      "assetType": "security"
+    },
+    {
+      "code": "001800",
+      "name": "오리온홀딩스",
+      "quantity": 109.0,
+      "marketValue": 2566950.0,
+      "weightPct": 0.32,
+      "assetType": "security"
+    },
+    {
+      "code": "003160",
+      "name": "디아이",
+      "quantity": 168.0,
+      "marketValue": 4384800.0,
+      "weightPct": 0.54,
+      "assetType": "security"
+    },
+    {
+      "code": "003230",
+      "name": "삼양식품",
+      "quantity": 5.0,
+      "marketValue": 5935000.0,
+      "weightPct": 0.73,
+      "assetType": "security"
+    },
+    {
+      "code": "003490",
+      "name": "대한항공",
+      "quantity": 263.0,
+      "marketValue": 8534350.0,
+      "weightPct": 1.05,
+      "assetType": "security"
+    },
+    {
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "quantity": 18.0,
+      "marketValue": 3042000.0,
+      "weightPct": 0.37,
+      "assetType": "security"
+    },
+    {
+      "code": "003690",
+      "name": "코리안리",
+      "quantity": 663.0,
+      "marketValue": 8837790.0,
+      "weightPct": 1.09,
+      "assetType": "security"
+    },
+    {
+      "code": "004020",
+      "name": "현대제철",
+      "quantity": 130.0,
+      "marketValue": 3731000.0,
+      "weightPct": 0.46,
+      "assetType": "security"
+    },
+    {
+      "code": "004370",
+      "name": "농심",
+      "quantity": 19.0,
+      "marketValue": 7562000.0,
+      "weightPct": 0.93,
+      "assetType": "security"
+    },
+    {
+      "code": "005290",
+      "name": "동진쎄미켐",
+      "quantity": 64.0,
+      "marketValue": 2172800.0,
+      "weightPct": 0.27,
+      "assetType": "security"
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "quantity": 43.0,
+      "marketValue": 11825000.0,
+      "weightPct": 1.45,
+      "assetType": "security"
+    },
+    {
+      "code": "005830",
+      "name": "DB손해보험",
+      "quantity": 24.0,
+      "marketValue": 4135200.0,
+      "weightPct": 0.51,
+      "assetType": "security"
+    },
+    {
+      "code": "005935",
+      "name": "삼성전자우",
+      "quantity": 1191.0,
+      "marketValue": 189369000.0,
+      "weightPct": 23.27,
+      "assetType": "security"
+    },
+    {
+      "code": "007660",
+      "name": "이수페타시스",
+      "quantity": 29.0,
+      "marketValue": 1992300.0,
+      "weightPct": 0.24,
+      "assetType": "security"
+    },
+    {
+      "code": "009150",
+      "name": "삼성전기",
+      "quantity": 19.0,
+      "marketValue": 16758000.0,
+      "weightPct": 2.06,
+      "assetType": "security"
+    },
+    {
+      "code": "009540",
+      "name": "HD한국조선해양",
+      "quantity": 34.0,
+      "marketValue": 8330000.0,
+      "weightPct": 1.02,
+      "assetType": "security"
+    },
+    {
+      "code": "009830",
+      "name": "한화솔루션",
+      "quantity": 178.0,
+      "marketValue": 4343200.0,
+      "weightPct": 0.53,
+      "assetType": "security"
+    },
+    {
+      "code": "010060",
+      "name": "OCI홀딩스",
+      "quantity": 30.0,
+      "marketValue": 5931000.0,
+      "weightPct": 0.73,
+      "assetType": "security"
+    },
+    {
+      "code": "011200",
+      "name": "HMM",
+      "quantity": 145.0,
+      "marketValue": 2950750.0,
+      "weightPct": 0.36,
+      "assetType": "security"
+    },
+    {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "quantity": 8.0,
+      "marketValue": 5272000.0,
+      "weightPct": 0.65,
+      "assetType": "security"
+    },
+    {
+      "code": "017670",
+      "name": "SK텔레콤",
+      "quantity": 110.0,
+      "marketValue": 8965000.0,
+      "weightPct": 1.1,
+      "assetType": "security"
+    },
+    {
+      "code": "017800",
+      "name": "현대엘리베이터",
+      "quantity": 59.0,
+      "marketValue": 4012000.0,
+      "weightPct": 0.49,
+      "assetType": "security"
+    },
+    {
+      "code": "017960",
+      "name": "한국카본",
+      "quantity": 178.0,
+      "marketValue": 2540060.0,
+      "weightPct": 0.31,
+      "assetType": "security"
+    },
+    {
+      "code": "024110",
+      "name": "기업은행",
+      "quantity": 847.0,
+      "marketValue": 16152290.0,
+      "weightPct": 1.99,
+      "assetType": "security"
+    },
+    {
+      "code": "028260",
+      "name": "삼성물산",
+      "quantity": 33.0,
+      "marketValue": 9207000.0,
+      "weightPct": 1.13,
+      "assetType": "security"
+    },
+    {
+      "code": "031210",
+      "name": "서울보증보험",
+      "quantity": 532.0,
+      "marketValue": 23248400.0,
+      "weightPct": 2.86,
+      "assetType": "security"
+    },
+    {
+      "code": "031980",
+      "name": "피에스케이홀딩스",
+      "quantity": 35.0,
+      "marketValue": 4515000.0,
+      "weightPct": 0.55,
+      "assetType": "security"
+    },
+    {
+      "code": "032830",
+      "name": "삼성생명",
+      "quantity": 42.0,
+      "marketValue": 10269000.0,
+      "weightPct": 1.26,
+      "assetType": "security"
+    },
+    {
+      "code": "033780",
+      "name": "KT&G",
+      "quantity": 60.0,
+      "marketValue": 10542000.0,
+      "weightPct": 1.3,
+      "assetType": "security"
+    },
+    {
+      "code": "034730",
+      "name": "SK",
+      "quantity": 15.0,
+      "marketValue": 7200000.0,
+      "weightPct": 0.88,
+      "assetType": "security"
+    },
+    {
+      "code": "035420",
+      "name": "NAVER",
+      "quantity": 46.0,
+      "marketValue": 8878000.0,
+      "weightPct": 1.09,
+      "assetType": "security"
+    },
+    {
+      "code": "039440",
+      "name": "에스티아이",
+      "quantity": 110.0,
+      "marketValue": 2195600.0,
+      "weightPct": 0.27,
+      "assetType": "security"
+    },
+    {
+      "code": "039490",
+      "name": "키움증권",
+      "quantity": 4.0,
+      "marketValue": 738800.0,
+      "weightPct": 0.09,
+      "assetType": "security"
+    },
+    {
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "quantity": 107.0,
+      "marketValue": 5275100.0,
+      "weightPct": 0.65,
+      "assetType": "security"
+    },
+    {
+      "code": "052400",
+      "name": "코나아이",
+      "quantity": 64.0,
+      "marketValue": 1196160.0,
+      "weightPct": 0.15,
+      "assetType": "security"
+    },
+    {
+      "code": "058470",
+      "name": "리노공업",
+      "quantity": 56.0,
+      "marketValue": 2721600.0,
+      "weightPct": 0.33,
+      "assetType": "security"
+    },
+    {
+      "code": "064400",
+      "name": "LG씨엔에스",
+      "quantity": 116.0,
+      "marketValue": 9291600.0,
+      "weightPct": 1.14,
+      "assetType": "security"
+    },
+    {
+      "code": "066570",
+      "name": "LG전자",
+      "quantity": 31.0,
+      "marketValue": 4340000.0,
+      "weightPct": 0.53,
+      "assetType": "security"
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "quantity": 56.0,
+      "marketValue": 11368000.0,
+      "weightPct": 1.4,
+      "assetType": "security"
+    },
+    {
+      "code": "071050",
+      "name": "한국금융지주",
+      "quantity": 13.0,
+      "marketValue": 1569100.0,
+      "weightPct": 0.19,
+      "assetType": "security"
+    },
+    {
+      "code": "078930",
+      "name": "GS",
+      "quantity": 68.0,
+      "marketValue": 5582800.0,
+      "weightPct": 0.69,
+      "assetType": "security"
+    },
+    {
+      "code": "086790",
+      "name": "하나금융지주",
+      "quantity": 79.0,
+      "marketValue": 9353600.0,
+      "weightPct": 1.15,
+      "assetType": "security"
+    },
+    {
+      "code": "096770",
+      "name": "SK이노베이션",
+      "quantity": 44.0,
+      "marketValue": 4826800.0,
+      "weightPct": 0.59,
+      "assetType": "security"
+    },
+    {
+      "code": "105560",
+      "name": "KB금융",
+      "quantity": 161.0,
+      "marketValue": 24584700.0,
+      "weightPct": 3.02,
+      "assetType": "security"
+    },
+    {
+      "code": "128940",
+      "name": "한미약품",
+      "quantity": 15.0,
+      "marketValue": 7252500.0,
+      "weightPct": 0.89,
+      "assetType": "security"
+    },
+    {
+      "code": "166090",
+      "name": "하나머티리얼즈",
+      "quantity": 83.0,
+      "marketValue": 3315850.0,
+      "weightPct": 0.41,
+      "assetType": "security"
+    },
+    {
+      "code": "175330",
+      "name": "JB금융지주",
+      "quantity": 108.0,
+      "marketValue": 2845800.0,
+      "weightPct": 0.35,
+      "assetType": "security"
+    },
+    {
+      "code": "192080",
+      "name": "더블유게임즈",
+      "quantity": 51.0,
+      "marketValue": 3003900.0,
+      "weightPct": 0.37,
+      "assetType": "security"
+    },
+    {
+      "code": "194370",
+      "name": "제이에스코퍼레이션",
+      "quantity": 308.0,
+      "marketValue": 3264800.0,
+      "weightPct": 0.4,
+      "assetType": "security"
+    },
+    {
+      "code": "214320",
+      "name": "이노션",
+      "quantity": 99.0,
+      "marketValue": 1740420.0,
+      "weightPct": 0.21,
+      "assetType": "security"
+    },
+    {
+      "code": "218410",
+      "name": "RFHIC",
+      "quantity": 66.0,
+      "marketValue": 3339600.0,
+      "weightPct": 0.41,
+      "assetType": "security"
+    },
+    {
+      "code": "267250",
+      "name": "HD현대",
+      "quantity": 14.0,
+      "marketValue": 1773800.0,
+      "weightPct": 0.22,
+      "assetType": "security"
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "quantity": 7.0,
+      "marketValue": 2758000.0,
+      "weightPct": 0.34,
+      "assetType": "security"
+    },
+    {
+      "code": "267270",
+      "name": "HD건설기계",
+      "quantity": 116.0,
+      "marketValue": 10695200.0,
+      "weightPct": 1.31,
+      "assetType": "security"
+    },
+    {
+      "code": "272210",
+      "name": "한화시스템",
+      "quantity": 41.0,
+      "marketValue": 2234500.0,
+      "weightPct": 0.27,
+      "assetType": "security"
+    },
+    {
+      "code": "278470",
+      "name": "에이피알",
+      "quantity": 24.0,
+      "marketValue": 6024000.0,
+      "weightPct": 0.74,
+      "assetType": "security"
+    },
+    {
+      "code": "281820",
+      "name": "케이씨텍",
+      "quantity": 425.0,
+      "marketValue": 26605000.0,
+      "weightPct": 3.27,
+      "assetType": "security"
+    },
+    {
+      "code": "298040",
+      "name": "효성중공업",
+      "quantity": 2.0,
+      "marketValue": 3492000.0,
+      "weightPct": 0.43,
+      "assetType": "security"
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "quantity": 32.0,
+      "marketValue": 8560000.0,
+      "weightPct": 1.05,
+      "assetType": "security"
+    },
+    {
+      "code": "383310",
+      "name": "에코프로에이치엔",
+      "quantity": 715.0,
+      "marketValue": 17195750.0,
+      "weightPct": 2.11,
+      "assetType": "security"
+    },
+    {
+      "code": "402340",
+      "name": "SK스퀘어",
+      "quantity": 31.0,
+      "marketValue": 23560000.0,
+      "weightPct": 2.9,
+      "assetType": "security"
+    },
+    {
+      "code": "403870",
+      "name": "HPSP",
+      "quantity": 38.0,
+      "marketValue": 1385100.0,
+      "weightPct": 0.17,
+      "assetType": "security"
+    },
+    {
+      "code": "KRD010010001",
+      "name": "원화예금",
+      "quantity": 12796194.0,
+      "marketValue": 12796194.0,
+      "weightPct": null,
+      "assetType": "cash"
+    }
+  ]
+}

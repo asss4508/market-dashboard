@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { etfCheck, sharedQuantityChanges } from "../ui/etf.mjs";
+import { etfCheck } from "../ui/etf.mjs";
+import { selectedOverlap, weightRange } from "../ui/etf-overlap.mjs";
 
 test("주말의 공시 재확인 실패와 직전 평일의 보관 자료를 구분한다", () => {
   const previous = { date: "2026-11-26", complete: true };
@@ -18,17 +19,27 @@ test("주말의 공시 재확인 실패와 직전 평일의 보관 자료를 구
   assert.equal(fund.status, "delayed");
 });
 
-test("운용사별 CU 수량 방향은 두 기준일과 종목 코드가 같을 때 한 번만 집계한다", () => {
-  function sample(issuer, delta, options = {}) {
-    const { from = "2026-11-26", to = "2026-11-27", strategy = "액티브", code = "000001" } = options;
-    return { issuer, strategy, latest: { complete: true, date: to }, previous: { complete: true, date: from },
-      comparison: { from, to, changes: [{ name: "공통 종목명", code, quantityChange: delta, deltaPp: -1 }] } };
-  }
-  const funds = [sample("A", 3, { code: "KR7000001003" }), sample("B", -1), sample("B", 3), sample("B", 2),
-    sample("C", -5), sample("D", null), sample("D", 0), sample("E", 1, { strategy: "패시브" }),
-    sample("E", 1, { from: "2026-11-25" }), sample("F", 2, { code: "000002" }), sample("G", 8, { code: "" })];
-  assert.deepEqual(sharedQuantityChanges(funds).items, [{name: "공통 종목명", code: "000001", total: 3,
-    increase: ["A"], decrease: ["C"], mixed: ["B"]}]);
-  assert.equal(sharedQuantityChanges(funds, "000002").items.length, 0);
-  assert.equal(sharedQuantityChanges([]).items.length, 0);
+test("공통 종목은 선택된 액티브 ETF에서 운용사별로 다시 집계한다", () => {
+  const fund = (ticker,issuer,strategy="액티브") => ({ticker,issuer,strategy,name:ticker});
+  const funds = [fund("a","A"),fund("b1","B"),fund("b2","B"),fund("c","C"),fund("d","D","패시브")];
+  const changes = [
+    {ticker:"a",increases:2,decreases:1,deltaPp:-0.5},
+    {ticker:"b1",increases:1,decreases:0,deltaPp:-1},
+    {ticker:"b2",increases:0,decreases:2,deltaPp:0.3},
+    {ticker:"c",increases:1,decreases:0,deltaPp:null},
+    {ticker:"d",increases:0,decreases:3,deltaPp:-0.6},
+  ];
+  const period = {items:Array.from({length:17},(_,i)=>({code:"X"+i,name:"종목 "+i,funds:changes})),
+    coverage:funds.map(f=>({ticker:f.ticker,observedPairs:2}))};
+  const res = selectedOverlap(period,funds);
+  assert.equal(res.items.length,17);
+  assert.equal(res.coverage.length,4);
+  assert.deepEqual(res.items[0].groups,{increase:["C"],decrease:[],mixed:["A","B"]});
+  assert.equal(weightRange(res.items[0].byIssuer.get("B")),"-1%p ~ +0.3%p · 2/2개 ETF");
+  assert.equal(weightRange(res.items[0].byIssuer.get("C")),"기간 비중 미확보");
+  const partial = selectedOverlap(period,funds.slice(0,2),"종목 12");
+  assert.equal(partial.items.length,1);
+  assert.deepEqual(partial.items[0].groups,{increase:["B"],decrease:[],mixed:["A"]});
+  assert.equal(selectedOverlap(period,[funds[1],funds[2]]).items.length,0);
+  assert.equal(selectedOverlap(undefined,funds).items.length,0);
 });

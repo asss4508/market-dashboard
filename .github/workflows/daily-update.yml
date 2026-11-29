@@ -58,6 +58,18 @@ jobs:
         id: etf
         continue-on-error: true
         run: python scripts/collect_etf.py
+      - name: Recover missing active ETF disclosures
+        id: etf_history
+        continue-on-error: true
+        env:
+          BACKFILL: ${{ inputs.backfill || 'false' }}
+          EVENING_RUN: ${{ github.event.schedule == '23 10 * * *' }}
+        run: |
+          if [ "$BACKFILL" = "true" ] || { [ "$EVENING_RUN" = "true" ] && [ "$(TZ=Asia/Seoul date +%u)" = "6" ]; }; then
+            python scripts/backfill_etf_baskets.py
+          else
+            python scripts/backfill_etf_baskets.py --sessions 3
+          fi
       - name: Refresh ETF performance from issuer NAVs
         id: returns
         continue-on-error: true
@@ -72,6 +84,7 @@ jobs:
         run: python scripts/check_krx_connection.py
       - name: Build research and validate public artifacts
         run: |
+          python scripts/build_etf_overlap.py
           if [ -f scripts/analyze.mjs ]; then node scripts/analyze.mjs; fi
           python scripts/verify_data.py
       - name: Commit verified observations
@@ -95,10 +108,11 @@ jobs:
         env:
           MARKET_OUTCOME: ${{ steps.market.outcome }}
           ETF_OUTCOME: ${{ steps.etf.outcome }}
+          ETF_HISTORY_OUTCOME: ${{ steps.etf_history.outcome }}
           ETF_RETURN_OUTCOME: ${{ steps.returns.outcome }}
         run: |
           python scripts/verify_data.py --markdown >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MARKET_OUTCOME" != "success" ] || [ "$ETF_OUTCOME" != "success" ] || [ "$ETF_RETURN_OUTCOME" != "success" ]; then
+          if [ "$MARKET_OUTCOME" != "success" ] || [ "$ETF_OUTCOME" != "success" ] || [ "$ETF_HISTORY_OUTCOME" != "success" ] || [ "$ETF_RETURN_OUTCOME" != "success" ]; then
             echo "Some sources failed; dated observations are preserved. Inspect public diagnostics."
             exit 1
           fi

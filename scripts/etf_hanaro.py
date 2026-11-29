@@ -31,9 +31,13 @@ def collect(reader, day, at, holding, snapshot):
                               {"baseDate": target.strftime("%Y.%m.%d")})
         fragment = BeautifulSoup(response, "html.parser", from_encoding="utf-8")
         count = int(fragment.select_one('input[name="totalFundHoldingsListSize"]')["value"])
+        if count == 0 and not fragment.select("tr"):
+            return []
         return read_table(fragment, count, holding)
 
     rows = dated_rows(day)
+    if not rows:
+        return None
     if day == latest:
         official = page.select_one("#etfPDF")
         displayed = official.select_one('tbody[data-target="fundHoldingsListTableBody"]')

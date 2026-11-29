@@ -153,7 +153,13 @@ class Reader:
         digest = hashlib.sha256(body).hexdigest()
         path = self.raw / fund / day.isoformat() / f"{digest}.raw"
         if not path.exists():
-            atomic_write(path, body)
+            try:
+                atomic_write(path, body)
+            except PermissionError:
+                # Another collector may have just published the same
+                # content-addressed raw file (notably TIGER's TIME calendar).
+                if not path.is_file() or path.read_bytes() != body:
+                    raise
         return body
 
 

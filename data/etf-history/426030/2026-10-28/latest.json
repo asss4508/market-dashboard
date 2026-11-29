@@ -1,0 +1,337 @@
+{
+  "date": "2026-10-28",
+  "collectedAt": "2026-11-30T08:28:23+09:00",
+  "complete": true,
+  "totalRows": 41,
+  "revisionHash": "8647cffea3c4c35a6fc1e70f5c38e53cb2a5b3eb8a0744e356039fecee2c04fb",
+  "holdings": [
+    {
+      "code": "AAPL US EQUITY",
+      "name": "Apple Inc",
+      "quantity": 102.0,
+      "marketValue": 46433834.0,
+      "weightPct": 5.68,
+      "assetType": "security"
+    },
+    {
+      "code": "ALAB US EQUITY",
+      "name": "Astera Labs Inc",
+      "quantity": 20.0,
+      "marketValue": 6870267.0,
+      "weightPct": 0.84,
+      "assetType": "security"
+    },
+    {
+      "code": "AMD US EQUITY",
+      "name": "Advanced Micro Devices Inc",
+      "quantity": 40.0,
+      "marketValue": 28130213.0,
+      "weightPct": 3.44,
+      "assetType": "security"
+    },
+    {
+      "code": "AMZN US EQUITY",
+      "name": "Amazon.com Inc",
+      "quantity": 110.0,
+      "marketValue": 36269247.0,
+      "weightPct": 4.44,
+      "assetType": "security"
+    },
+    {
+      "code": "AVGO US EQUITY",
+      "name": "Broadcom Inc",
+      "quantity": 37.0,
+      "marketValue": 16121726.0,
+      "weightPct": 1.97,
+      "assetType": "security"
+    },
+    {
+      "code": "BE US EQUITY",
+      "name": "Bloom Energy Corp",
+      "quantity": 95.0,
+      "marketValue": 25643245.0,
+      "weightPct": 3.14,
+      "assetType": "security"
+    },
+    {
+      "code": "COIN US EQUITY",
+      "name": "Coinbase Global Inc",
+      "quantity": 49.0,
+      "marketValue": 10351863.0,
+      "weightPct": 1.27,
+      "assetType": "security"
+    },
+    {
+      "code": "CRWD US EQUITY",
+      "name": "Crowdstrike Holdings Inc",
+      "quantity": 36.0,
+      "marketValue": 12477037.0,
+      "weightPct": 1.53,
+      "assetType": "security"
+    },
+    {
+      "code": "CRWV US EQUITY",
+      "name": "CoreWeave Inc",
+      "quantity": 62.0,
+      "marketValue": 4529410.0,
+      "weightPct": 0.55,
+      "assetType": "security"
+    },
+    {
+      "code": "CSCO US EQUITY",
+      "name": "Cisco Systems Inc",
+      "quantity": 58.0,
+      "marketValue": 8463631.0,
+      "weightPct": 1.04,
+      "assetType": "security"
+    },
+    {
+      "code": "DDOG US EQUITY",
+      "name": "Datadog Inc",
+      "quantity": 24.0,
+      "marketValue": 8902888.0,
+      "weightPct": 1.09,
+      "assetType": "security"
+    },
+    {
+      "code": "DELL US EQUITY",
+      "name": "Dell Technologies Inc",
+      "quantity": 35.0,
+      "marketValue": 21640046.0,
+      "weightPct": 2.65,
+      "assetType": "security"
+    },
+    {
+      "code": "GEV US EQUITY",
+      "name": "GE Vernova Inc",
+      "quantity": 5.0,
+      "marketValue": 5659611.0,
+      "weightPct": 0.69,
+      "assetType": "security"
+    },
+    {
+      "code": "GOOGL US EQUITY",
+      "name": "Alphabet Inc",
+      "quantity": 117.0,
+      "marketValue": 49063734.0,
+      "weightPct": 6.0,
+      "assetType": "security"
+    },
+    {
+      "code": "HOOD US EQUITY",
+      "name": "Robinhood Markets Inc",
+      "quantity": 65.0,
+      "marketValue": 7988000.0,
+      "weightPct": 0.98,
+      "assetType": "security"
+    },
+    {
+      "code": "INTC US EQUITY",
+      "name": "Intel Corp",
+      "quantity": 238.0,
+      "marketValue": 28501723.0,
+      "weightPct": 3.49,
+      "assetType": "security"
+    },
+    {
+      "code": "KRW-CASH",
+      "name": "현금",
+      "quantity": 17492558.0,
+      "marketValue": 17492558.0,
+      "weightPct": 2.14,
+      "assetType": "cash"
+    },
+    {
+      "code": "LITE US EQUITY",
+      "name": "Lumentum Holdings Inc",
+      "quantity": 9.0,
+      "marketValue": 9746270.0,
+      "weightPct": 1.19,
+      "assetType": "security"
+    },
+    {
+      "code": "LLY US EQUITY",
+      "name": "Eli Lilly & Co",
+      "quantity": 7.0,
+      "marketValue": 11852383.0,
+      "weightPct": 1.45,
+      "assetType": "security"
+    },
+    {
+      "code": "META US EQUITY",
+      "name": "Meta Platforms Inc",
+      "quantity": 28.0,
+      "marketValue": 23370823.0,
+      "weightPct": 2.86,
+      "assetType": "security"
+    },
+    {
+      "code": "MRVL US EQUITY",
+      "name": "Marvell Technology Inc",
+      "quantity": 59.0,
+      "marketValue": 18257820.0,
+      "weightPct": 2.23,
+      "assetType": "security"
+    },
+    {
+      "code": "MSFT US EQUITY",
+      "name": "Microsoft Corp",
+      "quantity": 76.0,
+      "marketValue": 53580199.0,
+      "weightPct": 6.56,
+      "assetType": "security"
+    },
+    {
+      "code": "MSTR US EQUITY",
+      "name": "Strategy Inc",
+      "quantity": 59.0,
+      "marketValue": 10919704.0,
+      "weightPct": 1.34,
+      "assetType": "security"
+    },
+    {
+      "code": "MU US EQUITY",
+      "name": "Micron Technology Inc",
+      "quantity": 29.0,
+      "marketValue": 34690603.0,
+      "weightPct": 4.24,
+      "assetType": "security"
+    },
+    {
+      "code": "NBIS US EQUITY",
+      "name": "Nebius Group NV",
+      "quantity": 44.0,
+      "marketValue": 8926873.0,
+      "weightPct": 1.09,
+      "assetType": "security"
+    },
+    {
+      "code": "NQZ6 INDEX",
+      "name": "NASDAQ 100 E-MINI INDEX DEC 2026",
+      "quantity": 0.0,
+      "marketValue": 31172870.0,
+      "weightPct": 3.81,
+      "assetType": "security"
+    },
+    {
+      "code": "NTRA US EQUITY",
+      "name": "Natera Inc",
+      "quantity": 16.0,
+      "marketValue": 8575458.0,
+      "weightPct": 1.05,
+      "assetType": "security"
+    },
+    {
+      "code": "NVDA US EQUITY",
+      "name": "NVIDIA Corp",
+      "quantity": 239.0,
+      "marketValue": 68334688.0,
+      "weightPct": 8.36,
+      "assetType": "security"
+    },
+    {
+      "code": "OKTA US EQUITY",
+      "name": "Okta Inc",
+      "quantity": 30.0,
+      "marketValue": 8736817.0,
+      "weightPct": 1.07,
+      "assetType": "security"
+    },
+    {
+      "code": "PANW US EQUITY",
+      "name": "Palo Alto Networks Inc",
+      "quantity": 35.0,
+      "marketValue": 18089816.0,
+      "weightPct": 2.21,
+      "assetType": "security"
+    },
+    {
+      "code": "PLTR US EQUITY",
+      "name": "Palantir Technologies Inc",
+      "quantity": 107.0,
+      "marketValue": 28162882.0,
+      "weightPct": 3.45,
+      "assetType": "security"
+    },
+    {
+      "code": "QCOM US EQUITY",
+      "name": "QUALCOMM Inc",
+      "quantity": 67.0,
+      "marketValue": 15928346.0,
+      "weightPct": 1.95,
+      "assetType": "security"
+    },
+    {
+      "code": "SKHY US EQUITY",
+      "name": "SK hynix Inc",
+      "quantity": 77.0,
+      "marketValue": 14536529.0,
+      "weightPct": 1.78,
+      "assetType": "security"
+    },
+    {
+      "code": "SNDK US EQUITY",
+      "name": "Sandisk Corp",
+      "quantity": 11.0,
+      "marketValue": 18282123.0,
+      "weightPct": 2.24,
+      "assetType": "security"
+    },
+    {
+      "code": "SNOW US EQUITY",
+      "name": "Snowflake Inc",
+      "quantity": 26.0,
+      "marketValue": 11527706.0,
+      "weightPct": 1.41,
+      "assetType": "security"
+    },
+    {
+      "code": "SPCX US EQUITY",
+      "name": "Space Exploration Technologies Corp",
+      "quantity": 112.0,
+      "marketValue": 21778571.0,
+      "weightPct": 2.66,
+      "assetType": "security"
+    },
+    {
+      "code": "STX US EQUITY",
+      "name": "Seagate Technology Holdings PLC",
+      "quantity": 6.0,
+      "marketValue": 5116444.0,
+      "weightPct": 0.63,
+      "assetType": "security"
+    },
+    {
+      "code": "TSLA US EQUITY",
+      "name": "Tesla Inc",
+      "quantity": 38.0,
+      "marketValue": 19698720.0,
+      "weightPct": 2.41,
+      "assetType": "security"
+    },
+    {
+      "code": "TSM US EQUITY",
+      "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+      "quantity": 28.0,
+      "marketValue": 15728679.0,
+      "weightPct": 1.92,
+      "assetType": "security"
+    },
+    {
+      "code": "TXN US EQUITY",
+      "name": "Texas Instruments Inc",
+      "quantity": 44.0,
+      "marketValue": 17363343.0,
+      "weightPct": 2.12,
+      "assetType": "security"
+    },
+    {
+      "code": "WDC US EQUITY",
+      "name": "Western Digital Corp",
+      "quantity": 18.0,
+      "marketValue": 8485367.0,
+      "weightPct": 1.04,
+      "assetType": "security"
+    }
+  ]
+}
