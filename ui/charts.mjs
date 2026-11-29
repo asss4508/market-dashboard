@@ -427,7 +427,11 @@ function lineSummary(lines, lastDay) {
     const last = line.data.findLast((point) => valid(point.y));
     const comparison = last && last.x < lastDay ? " · 차트 마지막 날 자료 없음" : "";
     const value = last ? quantity(last.y, line.displayUnit, line.digits) : "구간 자료 없음";
-    const date = last ? dateString(last.x) : line.priorDate ? "이전 관측 " + line.priorDate : "";
+    let date = last ? dateString(last.x) : line.priorDate ? "이전 관측 " + line.priorDate : "";
+    if (line.cumulative && last) {
+      const observed = line.data.filter(point => valid(point.y));
+      date = dateString(observed[0].x) + " ~ " + date + " · " + observed.length + "일 관측";
+    }
     const mode = line.cumulative ? " · 관측값 누계" : line.indexDate ? " · 기준 100" : "";
     group.append(create("span", {},
       line.label + mode + " ",
