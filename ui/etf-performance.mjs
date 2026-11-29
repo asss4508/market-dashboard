@@ -93,7 +93,7 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
   datePicker.onchange = () => { selected.asOf = datePicker.value; update(); };
   const heading = create("div", { className: "ep-heading" }, create("div", {},
     create("h3", { text: "ETF 수익률 순위" }),
-    create("p", { className: "meta", text: "기간 제목을 눌러 정렬하고 ETF 이름에 마우스를 올리면 보유종목을 확인할 수 있습니다." })),
+    create("p", { className: "meta", text: "분배금을 제외한 기준가격(NAV) 등락률입니다. 기간을 눌러 정렬하고 ETF 이름에 마우스를 올려 보유종목을 확인하세요." })),
     dates.size > 1 ? create("label", { className: "ep-asof" }, "수익률 비교일 ", datePicker) :
       base?.asOf && create("span", { className: "ep-asof", text: "수익률 비교일 " + base.asOf }));
   const search = create("input", { type: "search", value: selected.query, placeholder: "ETF 이름 · 종목코드", "aria-label": "순위에서 ETF 검색" });

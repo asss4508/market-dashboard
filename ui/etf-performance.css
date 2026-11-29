@@ -25,6 +25,7 @@
 .ep-table th[aria-sort], .ep-table td.ep-active { background: var(--active-bg); }
 .ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { text-align: right; min-width: 93px; vertical-align: middle; }
 .ep-table > tbody > tr > th { vertical-align: middle; }
+.ep-table th small a { white-space: nowrap; }
 .ep-table > tbody > tr > :is(td, th) > small { display: block; font-weight: 400; line-height: 1.35; }
 .ep-table > tbody > tr > td > strong { font-size: 15px; font-weight: 700; }
 .ep-na { color: var(--subtle); }
