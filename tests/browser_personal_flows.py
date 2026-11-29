@@ -86,7 +86,30 @@ def exercise(browser, url, day):
     expect(summary).to_contain_text(expected(first[day]["KOSPI"]["institution"]))
     page.close()
     page = new_page()
+    # Simulate an OS directory whose handle survived the browser session but
+    # whose permission must be requested again from a user gesture.
+    page.add_init_script("""(() => {
+      const original = FileSystemDirectoryHandle.prototype.queryPermission;
+      let prompt = true;
+      FileSystemDirectoryHandle.prototype.queryPermission = function(opts) {
+        return prompt ? Promise.resolve('prompt') : original.call(this, opts);
+      };
+      FileSystemDirectoryHandle.prototype.requestPermission = async function() {
+        if (!navigator.userActivation.isActive) throw Error('gesture required');
+        if (!window.testGrant) return 'denied';
+        prompt = false;
+        return 'granted';
+      };
+      window.showDirectoryPicker = () => { throw Error('unexpected folder chooser'); };
+    })()""")
     panel, summary = navigate(page, url)
+    allow = panel.get_by_role("button", name="기존 폴더 읽기 허용")
+    expect(allow).to_be_visible()
+    expect(summary).not_to_contain_text("Npay 증권 · 이 기기")
+    allow.click()
+    expect(panel.get_by_role("status")).to_contain_text("허용되지 않았습니다")
+    page.evaluate("window.testGrant = true")
+    allow.click()
     expect(panel.get_by_role("status")).to_contain_text("폴더 연결됨")
     expect(summary).to_contain_text(expected(first[day]["KOSPI"]["institution"]))
 
@@ -94,6 +117,16 @@ def exercise(browser, url, day):
     page.locator("#tab-overview").click()
     page.locator("#tab-flows").click()
     expect(summary).to_contain_text(expected(updated[day]["KOSPI"]["institution"]))
+    page.evaluate("""async () => {
+      const root = await navigator.storage.getDirectory();
+      await (await root.getDirectoryHandle('test-personal')).removeEntry('daily.json');
+    }""")
+    page.locator("#tab-overview").click()
+    page.locator("#tab-flows").click()
+    expect(panel.get_by_role("status")).to_contain_text("daily.json을 찾을 수 없습니다")
+    write_local_file(page, updated)
+    panel.get_by_role("button", name="다시 읽기").click()
+    expect(panel.get_by_role("status")).to_contain_text("폴더 연결됨")
     write_local_file(page, invalid)
     page.locator("#tab-overview").click()
     page.locator("#tab-flows").click()

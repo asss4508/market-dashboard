@@ -48,16 +48,33 @@ async function savedDirectory(operation, handle) {
 
 export function personalFlows(onChange) {
   let folder = null, series = null, note = "", stamp = "", version = 0, refreshing = false;
+  let needsPermission = false;
+  function report(message, permission = false) {
+    if (note === message && needsPermission === permission) return;
+    note = message;
+    needsPermission = permission;
+    onChange();
+  }
+  function readProblem(error) {
+    if (error?.name === "NotFoundError") return "선택한 폴더에서 daily.json을 찾을 수 없습니다. outputs 안의 personal-flows 폴더를 선택하세요.";
+    if (error?.name === "NotAllowedError" || error?.name === "SecurityError") return "브라우저에서 폴더 읽기를 허용해야 합니다. 수급 파일 열기로 daily.json을 직접 선택할 수도 있습니다.";
+    if (error?.name === "InvalidDataError") return "daily.json의 형식 또는 수급 금액을 확인해 주세요.";
+    return "파일을 읽지 못했습니다. 수집이 끝난 뒤 다시 읽거나 수급 파일 열기를 이용하세요.";
+  }
   async function read(file, token) {
     if (token !== version) return;
-    if (file.size > 8000000 || !file.size) throw Error();
+    if (file.size > 8000000 || !file.size) throw new DOMException("", "InvalidDataError");
     const nextStamp = file.lastModified + "/" + file.size;
     if (stamp === nextStamp && series && !note) return;
-    const next = personalSeries(JSON.parse(await file.text()), new Date(file.lastModified).toISOString());
+    const contents = await file.text();
+    let next;
+    try { next = personalSeries(JSON.parse(contents), new Date(file.lastModified).toISOString()); }
+    catch { throw new DOMException("", "InvalidDataError"); }
     if (token !== version) return;
     series = next;
     stamp = nextStamp;
     note = "";
+    needsPermission = false;
     onChange();
   }
   async function refresh() {
@@ -65,14 +82,17 @@ export function personalFlows(onChange) {
     const token = version;
     refreshing = true;
     try {
-      if (await folder.queryPermission({ mode: "read" }) !== "granted") throw Error();
+      const permission = await folder.queryPermission({ mode: "read" });
+      if (token !== version) return;
+      if (permission !== "granted") {
+        report(permission === "prompt" ? "저장된 폴더의 읽기 권한을 확인해 주세요. 아래 버튼으로 기존 폴더를 사용할 수 있습니다."
+          : "저장된 폴더의 읽기 권한이 차단되어 있습니다. 이 사이트에 읽기를 허용하거나 daily.json을 직접 여세요.", true);
+        return;
+      }
       const file = await (await folder.getFileHandle("daily.json")).getFile();
       await read(file, token);
-    } catch {
-      if (token === version && !note) {
-        note = "폴더를 다시 연결해 주세요. 마지막으로 읽은 자료가 있으면 그 기준일로 표시합니다.";
-        onChange();
-      }
+    } catch (error) {
+      if (token === version) report(readProblem(error), error.name === "NotAllowedError");
     } finally { refreshing = false; }
   }
   async function restore() {
@@ -83,7 +103,8 @@ export function personalFlows(onChange) {
     } catch { /* A browser without persistent handles can still open a file. */ }
   }
   function panel() {
-    const status = create("p", { className: "meta", role: "status", text: note || (series
+    const displayed = series ? "마지막으로 읽은 개인 수급 기준일 " + series.institution_net_personal.asOf + "." : "현재 공개 이력을 표시합니다.";
+    const status = create("p", { className: "meta", role: "status", text: note ? note + " " + displayed : (series
       ? (folder ? "폴더 연결됨 · 이 탭을 다시 열면 갱신된 파일을 읽습니다." : "파일을 한 번 불러왔습니다. 새 자료는 파일을 다시 선택하세요.")
       : "자동 수집 중인 PC에서는 personal-flows 폴더를 한 번 선택하면 기관·개인 자료가 이 화면에 반영됩니다.") });
     const file = create("input", { type: "file", accept: ".json,application/json", hidden: true });
@@ -100,14 +121,15 @@ export function personalFlows(onChange) {
         folder = null;
         await savedDirectory("delete").catch(() => {});
         onChange();
-      } catch { status.textContent = "daily.json 형식과 두 시장의 금액을 확인해 주세요."; }
+      } catch (error) { if (token === version) report(readProblem(error), needsPermission); }
     };
-    const choose = create("button", { type: "button", className: "button primary", text: folder ? "폴더 다시 연결" : "개인 수급 폴더 연결" });
+    const choose = create("button", { type: "button", className: "button", text: folder ? "다른 폴더 선택" : "개인 수급 폴더 연결" });
     choose.onclick = async () => {
+      const token = ++version;
       try {
         const selected = await window.showDirectoryPicker({ mode: "read", id: "market-personal-flows" });
+        if (token !== version) return;
         const item = await (await selected.getFileHandle("daily.json")).getFile();
-        const token = ++version;
         stamp = "";
         await read(item, token);
         if (token !== version) return;
@@ -115,16 +137,31 @@ export function personalFlows(onChange) {
         await savedDirectory("put", selected).catch(() => { note = "현재 탭에 연결했습니다. 다음 방문에는 폴더를 다시 선택하세요."; });
         onChange();
       } catch (error) {
-        if (error.name !== "AbortError") status.textContent = "daily.json이 들어 있는 personal-flows 폴더를 선택하거나 수급 파일 열기를 사용하세요.";
+        if (error.name !== "AbortError" && token === version) report(readProblem(error), needsPermission);
+      }
+    };
+    const retry = create("button", { type: "button", className: "button primary", text: needsPermission ? "기존 폴더 읽기 허용" : "다시 읽기" });
+    retry.onclick = async () => {
+      const selected = folder;
+      const token = ++version;
+      try {
+        if (needsPermission && await selected.requestPermission({ mode: "read" }) !== "granted") {
+          if (token === version) report("폴더 읽기가 허용되지 않았습니다. 브라우저의 파일 접근 권한을 확인하거나 수급 파일 열기를 선택하세요.", true);
+          return;
+        }
+        const item = await (await selected.getFileHandle("daily.json")).getFile();
+        await read(item, token);
+      } catch (error) {
+        if (token === version) report(readProblem(error), error.name === "NotAllowedError");
       }
     };
     const disconnect = create("button", { type: "button", className: "button", text: "연결 해제" });
     disconnect.onclick = async () => {
-      version++; folder = null; series = null; stamp = ""; note = "";
+      version++; folder = null; series = null; stamp = ""; note = ""; needsPermission = false;
       await savedDirectory("delete").catch(() => {}); onChange();
     };
     return create("article", { className: "card card-pad span-12" }, create("h3", { text: "기관·개인 일별 수급" }), status,
-      create("div", { className: "action-row" }, typeof window.showDirectoryPicker === "function" && choose,
+      create("div", { className: "action-row" }, folder && note && retry, typeof window.showDirectoryPicker === "function" && choose,
         openFile, file, (series || folder) && disconnect, sourceLink("Npay 증권 원문", source.url)));
   }
   return { panel, refresh, restore, get series() { return series; } };
