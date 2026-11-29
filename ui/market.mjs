@@ -9,7 +9,7 @@ export const PAGES = {
   derivatives: { label: "선물·옵션", description: "코스피 200 선물, 옵션, 프로그램매매와 변동성의 흐름을 관찰합니다." },
   macro: { label: "매크로", description: "환율, 국채·회사채 금리, 통화량과 주식시장의 관계를 확인합니다." },
   backtest: { label: "백테스트", description: "지표 조건이 성립한 날 이후 코스피 수익률 분포와 표본을 확인합니다." },
-  etf: { label: "ETF 변화", description: "코스닥 액티브 ETF 5종의 공표 기준일별 구성 종목과 비중을 비교합니다." },
+  etf: { label: "ETF 변화", description: "운용사가 공시한 편입·편출과 보유 비중 변화를 산업별로 살펴봅니다." },
   charts: { label: "전체 차트", description: "지수, 신용융자, 예탁금, 반대매매, 투자자 수급, 미국채, 환율 차트를 모았습니다." },
 };
 

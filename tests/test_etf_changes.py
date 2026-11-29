@@ -17,6 +17,32 @@ NEXT = date(2026, 11, 27)
 
 
 class BasketTests(unittest.TestCase):
+    def test_settlement_amount_is_not_a_portfolio_entry(self):
+        stock = etf.holding("A", "종목", 1, 100, 100)
+        settlement = etf.holding("CASH00000001", "설정현금액", 200, 200, "")
+        before = etf.snapshot(DAY, [stock], 1, "at")
+        after = etf.snapshot(NEXT, [settlement, stock], 2, "at")
+        result = etf.compare(before, after)
+        self.assertEqual(result["counts"]["entry"], 0)
+        self.assertEqual([row["code"] for row in result["changes"]], ["A"])
+
+    def test_different_samsung_products_and_dates_cannot_be_mixed(self):
+        class Issuer:
+            def get(self, fund, day, url, params):
+                self.query = (url, params)
+                return json.dumps({"pdf": {"gijunYMD": "20261127", "totalCnt": 1, "nowCnt": 1,
+                    "pdfExcelDownloadUrl": "/excel_pdf.do?fId=2ETFE5&gijunYMD=20261127",
+                    "list": [{"itmNo": "A", "secNm": "종목", "applyQ": 1, "evalA": 100,
+                              "ratio": 100}]}}).encode()
+        issuer = Issuer()
+        with self.assertRaisesRegex(etf.InvalidBasket, "cross-check"):
+            etf.koact(issuer, NEXT, "at", "kodex445290")
+        self.assertIsNone(etf.koact(issuer, DAY, "at", "kodex385510"))
+        item = etf.koact(issuer, NEXT, "at", "kodex385510")
+        self.assertEqual(item["date"], NEXT.isoformat())
+        self.assertEqual(issuer.query, ("https://www.samsungfund.com/api/v1/kodex/product-pdf/2ETFE5.do",
+                                       {"gijunYMD": "2026.11.27"}))
+
     def test_price_drift_threshold_and_membership(self):
         def sample(day, values):
             rows = [etf.holding(code, code, qty, 42, weight) for code, qty, weight in values]

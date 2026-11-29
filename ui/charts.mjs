@@ -151,10 +151,30 @@ function zoomAt(plot, anchor, factor) {
   return zoomRange(plot, anchor - next * ratio, anchor + next * (1 - ratio));
 }
 
+function latestWindow(plot) {
+  const end = plot.bounds[1];
+  const width = toDay(plot.view.range.to) - toDay(plot.view.range.from);
+  return zoomRange(plot, end - width, end);
+}
+
 function wirePlot(plot, onZoom) {
   const canvas = plot.chart.canvas;
   const touches = new Map();
   let pinch = null;
+  let pan = null;
+  let panFrame = null;
+  function stopPan() {
+    pan = null;
+    if (panFrame !== null) cancelAnimationFrame(panFrame);
+    panFrame = null;
+    canvas.classList.remove("panning");
+  }
+  function movePan(clientX) {
+    if (!pan || Math.abs(clientX - pan.x) < 3 && !pan.moved) return;
+    pan.moved = true;
+    const shift = Math.round((pan.x - clientX) * pan.daysPerPixel);
+    zoomRange(plot, pan.from + shift, pan.to + shift);
+  }
   const touchPair = () => [...touches.values()].slice(0, 2);
   const startPinch = () => {
     if (touches.size !== 2) return;
@@ -164,6 +184,7 @@ function wirePlot(plot, onZoom) {
     const anchor = pointerDay(plot.chart, { clientX: (a.x + b.x) / 2 });
     pinch = { distance, anchor, from: scale.min, to: scale.max };
     drag = null;
+    stopPan();
   };
   canvas.addEventListener("pointermove", (event) => {
     plot.readout.setAttribute("aria-live", "off");
@@ -180,13 +201,21 @@ function wirePlot(plot, onZoom) {
         return;
       }
     }
+    if (pan?.id === event.pointerId) {
+      pan.lastX = event.clientX;
+      if (panFrame === null) panFrame = requestAnimationFrame(() => {
+        panFrame = null;
+        if (pan && canvas.isConnected) movePan(pan.lastX);
+      });
+      return;
+    }
     const raw = pointerDay(plot.chart, event);
     if (drag?.plot === plot) drag.end = raw;
     sharedDay = closestDay(plot.days, raw);
     redraw();
   });
   canvas.addEventListener("pointerleave", () => {
-    if (drag) return;
+    if (drag || pan) return;
     sharedDay = null;
     redraw();
   });
@@ -195,10 +224,24 @@ function wirePlot(plot, onZoom) {
       touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
       canvas.setPointerCapture(event.pointerId);
       startPinch();
+      if (touches.size >= 2) return;
+    }
+    if (event.pointerType === "touch" && !plot.state.zoomActive) return;
+    if (onZoom && event.pointerType !== "touch" && event.button === 0) plot.setZoomActive(true);
+    if (!onZoom || event.button !== 0) return;
+    if (!plot.state.brush) {
+      const [min, max] = plot.bounds;
+      const from = Math.max(min, toDay(plot.view.range.from));
+      const to = Math.min(max, toDay(plot.view.range.to));
+      const width = plot.chart.chartArea.width * canvas.getBoundingClientRect().width / plot.chart.width;
+      if (width <= 0 || from === min && to === max) return;
+      pan = { id: event.pointerId, x: event.clientX, from, to, daysPerPixel: (to - from) / width, moved: false };
+      sharedDay = null;
+      canvas.classList.add("panning");
+      canvas.setPointerCapture(event.pointerId);
+      redraw();
       return;
     }
-    if (onZoom && event.pointerType !== "touch" && event.button === 0) plot.setZoomActive(true);
-    if (!onZoom || !plot.state.brush || event.button !== 0) return;
     const raw = pointerDay(plot.chart, event);
     drag = { plot, start: raw, end: raw };
     canvas.setPointerCapture(event.pointerId);
@@ -207,6 +250,11 @@ function wirePlot(plot, onZoom) {
   canvas.addEventListener("pointerup", (event) => {
     touches.delete(event.pointerId);
     if (touches.size < 2) pinch = null;
+    if (pan?.id === event.pointerId) {
+      movePan(event.clientX);
+      stopPan();
+      return;
+    }
     if (drag?.plot !== plot) return;
     const { start } = drag;
     const end = pointerDay(plot.chart, event);
@@ -215,10 +263,14 @@ function wirePlot(plot, onZoom) {
     redraw();
   });
   canvas.addEventListener("pointercancel", () => {
+    stopPan();
     touches.clear();
     pinch = null;
     resetPointer();
     redraw();
+  });
+  canvas.addEventListener("lostpointercapture", (event) => {
+    if (pan?.id === event.pointerId) stopPan();
   });
   canvas.addEventListener("wheel", (event) => {
     if (!onZoom || !plot.state.zoomActive || !event.deltaY || !plot.days.length) return;
@@ -229,18 +281,20 @@ function wirePlot(plot, onZoom) {
   }, { passive: false });
   canvas.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      stopPan();
       plot.setZoomActive(false);
       resetPointer();
       redraw();
       return;
     }
-    if (onZoom && ["+", "=", "-", "_", "Home"].includes(event.key)) {
+    if (onZoom && ["+", "=", "-", "_", "Home", "End"].includes(event.key)) {
       event.preventDefault();
       plot.setZoomActive(true);
       const scale = plot.chart.scales.x;
       const anchor = sharedDay !== null && sharedDay >= scale.min && sharedDay <= scale.max
         ? sharedDay : (scale.min + scale.max) / 2;
       if (event.key === "Home") zoomRange(plot, ...plot.bounds);
+      else if (event.key === "End") latestWindow(plot);
       else zoomAt(plot, anchor, event.key === "+" || event.key === "=" ? 0.75 : 1 / 0.75);
       return;
     }
@@ -403,7 +457,7 @@ export function chartCard(spec, options) {
 
   const readout = create("div", { className: "chart-readout", "aria-live": "off", "aria-atomic": "true" }, " ");
   const helpId = "chart-help-" + spec.key;
-  const canvas = create("canvas", { role: "img", tabindex: 0, "aria-label": spec.title + " 시계열 차트. 방향키로 날짜 이동, 더하기와 빼기 키로 확대와 축소, Home으로 전체 기간, Escape로 확대 조작을 해제합니다.", "aria-describedby": helpId });
+  const canvas = create("canvas", { role: "img", tabindex: 0, "aria-label": spec.title + " 시계열 차트. 좌우 방향키로 관측일 확인, 더하기와 빼기로 확대와 축소, Home으로 전체 기간, End로 최신 구간, Escape로 확대 조작 해제.", "aria-describedby": helpId });
   const wrap = create("div", { className: "chart-wrap" }, canvas);
   const legend = create("div", { className: "chart-legend", role: "group", "aria-label": "표시할 계열" });
   const controls = create("div", { className: "chart-controls" }, legend);
@@ -411,22 +465,24 @@ export function chartCard(spec, options) {
   const rangeNote = create("p", { className: "chart-data-window meta" });
   const periodEmpty = empty("조회 기간에 표시할 관측치가 없습니다.");
   const buttonExport = create("button", { className: "button", type: "button", text: "CSV", title: "표시 중인 차트 데이터 다운로드" });
-  const buttonBrush = onZoom && create("button", { className: "button", type: "button", text: "드래그 확대", "aria-pressed": String(state.brush) });
+  const buttonBrush = onZoom && create("button", { className: "button", type: "button", text: "구간 선택", title: "드래그한 기간만 확대", "aria-pressed": String(state.brush) });
   const buttonZoom = onZoom && create("button", { className: "button", type: "button", text: "휠·터치 확대", "aria-pressed": String(state.zoomActive) });
+  const buttonLatest = onZoom && create("button", { className: "button", type: "button", text: "최신으로", title: "현재 기간 길이를 유지하고 마지막 관측일로 이동 (End)" });
   const buttonExpand = dialog && !spec.noExpand && create("button", { className: "button", type: "button", text: "크게 보기" });
-  actions.append(...[buttonExport, buttonZoom, buttonBrush, buttonExpand].filter(Boolean));
+  actions.append(...[buttonLatest, buttonZoom, buttonBrush, buttonExpand, buttonExport].filter(Boolean));
   const help = create("p", { id: helpId, className: "chart-interaction-help meta" });
   wrap.classList.toggle("drag-enabled", state.brush && Boolean(onZoom));
   let plot;
+  const navigation = { view, onZoom, allDays: [], bounds: [] };
   let lastDataset = [];
 
   function setZoomActive(active) {
     state.zoomActive = Boolean(active && onZoom);
     buttonZoom?.setAttribute("aria-pressed", String(state.zoomActive));
     wrap.classList.toggle("zoom-enabled", state.zoomActive);
-    help.textContent = state.zoomActive
-      ? "확대 조작 중 · 휠 / 두 손가락 / + − 키 · Home 전체 기간 · Esc 또는 버튼으로 해제"
-      : "차트 클릭 또는 ‘휠·터치 확대’ → 확대·축소 · 방향키로 날짜 확인";
+    help.textContent = state.brush ? "드래그한 구간을 확대합니다. 좌우로 이동하려면 ‘구간 선택’을 해제하세요."
+      : state.zoomActive ? "드래그로 좌우 이동 · 휠이나 두 손가락으로 확대·축소 · Esc로 해제"
+        : "드래그로 좌우 이동 · 차트를 클릭한 뒤 휠로 확대·축소";
   }
   setZoomActive(state.zoomActive);
 
@@ -460,6 +516,15 @@ export function chartCard(spec, options) {
     const mode = view.indexed && !indexingUsable ? "원래 단위 · 기준 100 적용 불가" : indexingUsable ? "기준 100" : "원래 단위";
     rangeNote.textContent = days.length ? mode + " · 관측 " + dateString(days[0]) + " ~ " + dateString(days.at(-1)) : "";
     rangeNote.hidden = !days.length;
+    if (updateIndicators || !navigation.allDays.length) {
+      const uniqueDays = new Set();
+      for (const line of activeLines) for (const point of line.points) {
+        if (valid(point.value) && (!view.bounds || point.date >= view.bounds.from && point.date <= view.bounds.to)) uniqueDays.add(toDay(point.date));
+      }
+      navigation.allDays = [...uniqueDays].sort((a, b) => a - b);
+      navigation.bounds = [navigation.allDays[0], navigation.allDays.at(-1)];
+    }
+    if (buttonLatest) buttonLatest.disabled = !navigation.allDays.length || days.at(-1) === navigation.bounds[1];
     if (plot) {
       plot.chart.data.datasets = dataset;
       plot.days = days;
@@ -476,14 +541,7 @@ export function chartCard(spec, options) {
       instances.add(plot);
       wirePlot(plot, onZoom);
     }
-    if (plot) {
-      const available = activeLines.flatMap((line) => line.points.filter((point) => valid(point.value)).map((point) => toDay(point.date)));
-      const minimum = available.length ? available.reduce((a, b) => Math.min(a, b)) : toDay(view.range.from);
-      const maximum = available.length ? available.reduce((a, b) => Math.max(a, b)) : toDay(view.range.to);
-      plot.bounds = [Math.max(minimum, toDay(view.bounds?.from || dateString(minimum))),
-        Math.min(maximum, toDay(view.bounds?.to || dateString(maximum)))];
-      plot.allDays = [...new Set(available)].sort((a, b) => a - b);
-    }
+    if (plot) Object.assign(plot, navigation);
     const currentSummary = lineSummary(activeLines.map((line) => ({ ...line, hidden: false })));
     summary.replaceChildren(...currentSummary.childNodes);
     if (updateIndicators) formatIndicators();
@@ -556,7 +614,9 @@ export function chartCard(spec, options) {
     state.brush = !state.brush;
     buttonBrush.setAttribute("aria-pressed", String(state.brush));
     wrap.classList.toggle("drag-enabled", state.brush);
+    setZoomActive(state.zoomActive);
   });
+  buttonLatest?.addEventListener("click", () => latestWindow(navigation));
   buttonZoom?.addEventListener("click", () => {
     setZoomActive(!state.zoomActive);
     if (state.zoomActive) canvas.focus({ preventScroll: true });

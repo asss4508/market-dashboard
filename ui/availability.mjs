@@ -49,19 +49,13 @@ export function renderAvailability(title, ids, dashboard, options = {}) {
     const attempt = line?.lastAttemptAt;
     const attemptText = attempt ? timestamp(attempt) : "시도 기록 없음";
     const attemptCell = create("span", { className: "no-wrap", text: attemptText === "N/A" ? "시각 확인 필요" : attemptText });
-    if (attempt && attemptText !== "N/A") attemptCell.append(create("small", { text: "KST · 수집 시도 시각" }));
     const stateCell = create("span", {}, badge(state.code, state.label),
-      line?.error && create("small", { text: line.error }),
-      observed.available && !attempt && create("small", { text: "최근 수집 시도 기록 없이 보관된 관측값입니다." }),
-      !observed.available && !attempt && create("small", { text: "수집 시도 기록이 없습니다. 필요한 원천은 오른쪽에서 확인할 수 있습니다." }));
+      line?.error && create("small", { text: line.error }));
     const requirements = [entry?.requiredData, entry?.limitation, entry?.nextAction]
       .filter((value) => typeof value === "string" && value.trim());
-    const action = create("div", {},
-      ...[...new Set(requirements.length ? requirements : [observed.available
-        ? "관측일을 기준으로 자료 범위를 확인하고, 원천의 후속 공표 자료와 수집 연결 상태를 확인해야 합니다."
-        : "필요한 원천 자료와 수집 연결 상태를 확인해야 합니다."])]
-        .map((text) => create("p", { text })),
-      ...sourceDetails(line, entry));
+    const action = create("details", { className: "source-details" },
+      create("summary", { text: requirements.length ? "자료 범위와 출처" : "출처 보기" }),
+      ...[...new Set(requirements)].map((text) => create("p", { text })), ...sourceDetails(line, entry));
     return [
       create("span", {}, create("strong", { text: line?.label || entry?.label || id }),
         entry?.definition && create("small", { text: entry.definition })),
@@ -73,6 +67,6 @@ export function renderAvailability(title, ids, dashboard, options = {}) {
   });
   return create("article", { className: "card span-12 availability-card" },
     cardHeading(title, options.message || "관측일은 실제 수치의 기준일입니다. 마지막 수집 시각이 최근이어도 관측값이 갱신됐다는 뜻은 아닙니다."),
-    rows.length ? table(["지표", "관측일", "마지막 수집 시도", "상태", "필요 자료 · 다음 조치 · 공식 출처"], rows,
+    rows.length ? table(["지표", "최종 관측일", "수집 시각 (한국)", "상태", "상세"], rows,
       { label: title }) : empty("표시할 지표가 없습니다."));
 }

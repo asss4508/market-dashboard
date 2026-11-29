@@ -313,6 +313,18 @@ const pagesById = {
   charts: () => allChartSpecs.map(chart),
 };
 
+let etfLoading = false;
+async function loadEtfs() {
+  if (etfLoading || state.etf) return;
+  etfLoading = true;
+  const result = await fetchData("data/etf-changes.json", (data) =>
+    data?.schemaVersion === 1 && Array.isArray(data.etfs));
+  state.etf = result.value;
+  state.etfError = result.error;
+  etfLoading = false;
+  if (state.page === "etf") renderView();
+}
+
 function renderView() {
   const panel = byId("view");
   destroyPlots(panel);
@@ -321,13 +333,14 @@ function renderView() {
   byId("page-title").textContent = page.label;
   byId("page-description").textContent = page.description;
   panel.setAttribute("aria-labelledby", "tab-" + state.page);
-  panel.setAttribute("aria-busy", String(state.busy));
+  const waitingForEtfs = state.page === "etf" && etfLoading;
+  panel.setAttribute("aria-busy", String(state.busy || waitingForEtfs));
   byId("time-toolbar").hidden = state.page === "etf" || state.page === "backtest";
   byId("scale-mode").hidden = byId("time-toolbar").hidden;
   byId("config-open").hidden = state.page !== "overview" && state.page !== "backtest";
   byId("view-modes").hidden = byId("scale-mode").hidden && byId("config-open").hidden;
-  if (state.busy) {
-    const waiting = empty("데이터를 불러오는 중입니다.");
+  if (state.busy || waitingForEtfs) {
+    const waiting = empty(waitingForEtfs ? "운용사별 보유종목을 불러오는 중입니다." : "데이터를 불러오는 중입니다.");
     waiting.classList.add("span-12");
     panel.replaceChildren(waiting);
   } else {
@@ -474,7 +487,7 @@ function renderMethods() {
     create("h3", { text: "관측일과 데이터 가용성" }),
     create("p", { text: "시장 수치는 일별 계열의 최근 관측값입니다. 지수는 출처 하나의 이력을 사용합니다. 관측일, 시도 시각, 출처와 라이선스는 데이터 상태에서 확인할 수 있습니다." }),
     create("h3", { text: "차트 조작" }),
-    create("p", { text: "차트를 클릭하거나 휠·터치 확대 버튼을 켜면 휠 또는 두 손가락으로 확대·축소합니다. +/− 키와 Home(해당 차트 전체 기간)을 지원하며 Esc로 해제합니다. 조회 기간은 다른 차트에도 반영됩니다. 기본 상태에서는 페이지를 스크롤합니다. 기준 100은 사용 가능한 첫 값을 100으로 환산합니다." }),
+    create("p", { text: "차트를 클릭하고 휠로 확대·축소한 뒤, 좌우로 드래그해 다른 날짜를 봅니다. ‘최신으로’ 또는 End 키를 누르면 확대 폭을 유지한 채 마지막 관측일로 이동합니다. ‘구간 선택’은 드래그한 기간을 확대합니다. Home은 전체 기간, Esc는 확대 조작 해제입니다. 기준 100은 표시 구간의 첫 값을 100으로 환산합니다." }),
     create("h3", { text: "점수와 백테스트" }),
     create("p", { text: "점수는 확보된 지표의 과거 분포와 가중치를 이용한 시장 관측값입니다. 백테스트의 표본 수, 가용시점 가정, 불확실성 범위는 백테스트 메뉴에 있습니다." }),
     ...(Array.isArray(notes) ? notes.filter((note) => typeof note === "string").map((note) => create("p", {
@@ -529,6 +542,7 @@ function renderShellData() {
 
 function selectPage(page, changeUrl) {
   state.page = Object.hasOwn(PAGES, page) ? page : "overview";
+  if (state.page === "etf") void loadEtfs();
   if (changeUrl && location.hash !== "#" + state.page) history.replaceState(null, "", "#" + state.page);
   for (const tab of byId("navigation").children) {
     const active = tab.dataset.page === state.page;
@@ -632,20 +646,17 @@ function initializeControls() {
 
 async function main() {
   initializeControls();
-  const [dashboard, etf, intraday, analytics] = await Promise.all([
+  const [dashboard, intraday, analytics] = await Promise.all([
     fetchData("data/dashboard.json", (data) => data?.schemaVersion === 1 && data.series && Array.isArray(data.catalog)
       && Array.isArray(data.diagnostics)),
-    fetchData("data/etf-changes.json", (data) => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
     fetchData("data/intraday-status.json", (data) => data?.schemaVersion === 1 && typeof data.status === "string"),
     import("./lib/analytics.mjs").catch(() => null),
   ]);
   state.dashboard = dashboard.value || await loadOriginalData();
-  state.etf = etf.value;
   state.intraday = intraday.value;
-  state.etfError = etf.error;
   state.analytics = analytics;
   state.errors = [dashboard.error && dashboard.error + " 기존 보관 자료를 표시합니다.",
-    etf.error, intraday.error, !analytics && "연구 모듈을 불러오지 못했습니다.",
+    intraday.error, !analytics && "연구 모듈을 불러오지 못했습니다.",
     !globalThis.Chart && "차트 모듈을 불러오지 못했습니다."].filter(Boolean);
   if (analytics) {
     state.config = configFromStorage(analytics.DEFAULT_CONFIG);

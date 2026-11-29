@@ -95,8 +95,7 @@ export function renderConclusion(research, options = {}) {
     ];
     historical.append(create("dl", { className: "decision-statistics" }, statistics.map(([label, value]) =>
       create("div", {}, create("dt", { text: label }), create("dd", { text: value })))));
-    historical.append(create("p", { className: "decision-history-note", text: "과거에 이 조건이 성립한 표본의 결과이며, 앞으로의 상승 확률이 아닙니다." }));
-    if (backtest.note) historical.append(create("p", { className: "meta", text: backtest.note }));
+    historical.append(create("p", { className: "meta", text: backtest.note || "상승 비율은 같은 조건이 성립했던 과거 표본에서 계산합니다." }));
     if (backtest.oos) historical.append(create("p", { className: "meta", text: backtest.oos.n > 0
       ? "워크포워드 검증 · 표본 " + format(backtest.oos.n, 0) + "개 · 과거 상승 비율 " + quantity(backtest.oos.upProbability, "%")
         + " · 평균 수익률 " + signed(backtest.oos.mean, "%")
@@ -186,19 +185,24 @@ export function renderSeriesTable(title, ids, dashboard) {
 }
 
 export function renderCorrelations(items, features) {
-  const title = "점수 구성 지표의 상관";
-  const header = cardHeading(title, "최근 252개 코스피 관측일에 같은 날짜의 지표 수준을 짝지어 계산합니다.");
+  const title = "같은 시장 신호를 보는 지표";
+  const header = cardHeading(title, "최근 252거래일의 지표 수준을 비교합니다. 상관계수 절댓값이 0.8을 넘는 두 지표는 같은 판단을 뒷받침하는 독립적인 근거로 세기 어렵습니다.");
   const card = create("article", { className: "card span-12" }, header);
   if (!items.length) {
     card.append(empty("N/A · 공통 관측치가 부족합니다."));
     return card;
   }
   const labels = new Map(features.map((feature) => [feature.id, feature.label]));
-  card.append(table(["비교 지표 A", "비교 지표 B", "상관계수", "공통 표본", "상태"],
-    items.map((item) => [labels.get(item.left) || item.left, labels.get(item.right) || item.right,
-      format(item.r, 3), format(item.n, 0),
-      item.flag ? badge("caution", "중복 주의") : valid(item.r) ? "계산됨" : "표본 부족"]),
-    { numeric: [2, 3], label: title }));
+  const pairs = [...items].sort((a, b) => Math.abs(b.r ?? 0) - Math.abs(a.r ?? 0));
+  const linked = pairs.filter((item) => item.flag && valid(item.r));
+  const other = pairs.filter((item) => !item.flag || !valid(item.r));
+  const pairTable = (rows) => table(["지표 A", "지표 B", "상관계수", "공통 관측일", "관계"],
+    rows.map((item) => [labels.get(item.left) || item.left, labels.get(item.right) || item.right,
+      format(item.r, 2), format(item.n, 0), !valid(item.r) ? "계산 자료 부족" : item.r === 0 ? "선형 상관 없음" : item.r > 0 ? "같은 방향" : "반대 방향"]),
+    { numeric: [2, 3], label: title });
+  card.append(linked.length ? pairTable(linked) : empty("현재 계산된 조합 중 기준을 넘는 지표 쌍이 없습니다."));
+  if (other.length) card.append(create("details", { className: "etf-criteria" },
+    create("summary", { text: "나머지 조합 " + other.length + "개 보기" }), pairTable(other)));
   return card;
 }
 

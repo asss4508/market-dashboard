@@ -15,6 +15,7 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 import requests
+import etf_sol
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 from requests.adapters import HTTPAdapter
@@ -34,6 +35,35 @@ FUNDS = {
     "midas": ("0191B0", "MIDAS", "마이다스에셋자산운용",
               "https://midasasset.com/fund/마이다스midas코스닥액티브etf/"),
 }
+PRODUCTS = {f["id"]: f for f in json.loads(Path(__file__).with_name("etf_catalog.json").read_bytes())}
+for key, product in PRODUCTS.items():
+    brand, pid = product["brand"], product["productKey"]
+    if brand == "TIME":
+        issuer, url = "타임폴리오자산운용", f"https://timeetf.co.kr/m11_view.php?idx={pid}"
+    else:
+        issuer, url = "삼성액티브자산운용", f"{KOACT_BASE}/etf/view.do?id={pid}"
+    FUNDS[key] = (product["ticker"], brand, issuer, url)
+FUNDS["ds-0243M0"] = ("0243M0", "DS", "디에스자산운용", "https://dsetf.com/etf/0243M0")
+PRODUCTS["ds-0243M0"] = {"name": "DS AI반도체액티브", "sector": "AI·반도체"}
+FUNDS["hanaro"] = ("498050", "HANARO", "NH-Amundi자산운용", "https://www.hanaroetf.com/fund/544AEDC931094846")
+PRODUCTS["hanaro"] = {"name": "HANARO 바이오코리아액티브", "sector": "바이오·헬스케어"}
+for ticker, pid, name, sector, strategy in (
+    ("429980", "210919", "SOL 한국형글로벌전기차&2차전지액티브", "2차전지·소재", "액티브"),
+    ("455860", "210981", "SOL 2차전지소부장Fn", "2차전지·소재", "패시브"),
+    ("455850", "210980", "SOL AI반도체소부장", "AI·반도체", "패시브"),
+    ("464610", "211015", "SOL 의료기기소부장Fn", "바이오·헬스케어", "패시브"),
+):
+    key = f"sol{ticker}"
+    FUNDS[key] = (ticker, "SOL", "신한자산운용", f"https://www.soletf.com/ko/fund/etf/{pid}?tabIndex=3")
+    PRODUCTS[key] = {"name": name, "sector": sector, "strategy": strategy, "productKey": pid}
+for ticker, pid, name, sector in (
+    ("445290", "2ETFH5", "KODEX 로봇액티브", "로봇"),
+    ("385510", "2ETFE5", "KODEX 신재생에너지액티브", "에너지·전력"),
+    ("385520", "2ETFE6", "KODEX 자율주행액티브", "미래차"),
+):
+    key = f"kodex{ticker}"
+    FUNDS[key] = (ticker, "KODEX", "삼성자산운용", f"https://www.samsungfund.com/etf/product/view.do?id={pid}")
+    PRODUCTS[key] = {"name": name, "sector": sector, "productKey": pid}
 CASH = {"현금", "원화현금", "원화예금"}
 NOTE = ("구성종목 비중 변화에는 가격 변동이 포함됩니다. 수량은 1설정단위(CU) 기준이며 "
         "펀드 전체의 실제 매매량은 알 수 없습니다. 현금은 종목 변화 집계에서 제외하며 "
@@ -41,7 +71,9 @@ NOTE = ("구성종목 비중 변화에는 가격 변동이 포함됩니다. 수�
 
 
 class InvalidBasket(ValueError):
-    pass
+    def __init__(self, message, day=None):
+        super().__init__(message)
+        self.day = day
 
 
 def number(value):
@@ -60,17 +92,18 @@ def holding(code, name, quantity, value, weight):
     if not code or not name:
         raise InvalidBasket("missing identifier")
     weight = number(weight)
-    if not cash and weight is None:
+    settlement = code == "CASH00000001" and name == "설정현금액"
+    if not (cash or settlement) and weight is None:
         raise InvalidBasket("missing constituent weight")
     return {"code": code, "name": name, "quantity": number(quantity),
             "marketValue": number(value), "weightPct": weight,
-            "assetType": "cash" if cash else "security"}
+            "assetType": "settlement" if settlement else "cash" if cash else "security"}
 
 
 def snapshot(day, rows, count, observed_at):
     if not rows or len(rows) != count or len({r["code"] for r in rows}) != count:
         raise InvalidBasket("incomplete list")
-    # Each of these five domestic equity baskets reports weights summing to 100%.
+    # Only compare full published baskets with weights summing to 100%.
     # Some issuers exclude cash from that denominator and leave its weight blank.
     if abs(sum(r["weightPct"] or 0 for r in rows) - 100) > 0.005 * count + 0.01:
         raise InvalidBasket("incomplete weight coverage")
@@ -161,9 +194,11 @@ def tiger(reader, day, at):
     return snapshot(day, rows, len(reference), at)
 
 
-def time_table(reader, day):
-    body = reader.get("time", day, FUNDS["time"][3], {"pdfDate": day.isoformat()})
+def time_table(reader, day, fund="time"):
+    body = reader.get(fund, day, FUNDS[fund][3], {"pdfDate": day.isoformat()})
     soup = BeautifulSoup(body, "html.parser", from_encoding="utf-8")
+    if not soup.title or f"({FUNDS[fund][0]})" not in soup.title.get_text():
+        raise InvalidBasket("unexpected TIME product")
     section = soup.select_one("#constituentItems")
     if section is None or section.select_one("#pdfDate")["value"] != day.isoformat():
         raise InvalidBasket("unexpected PDF date")
@@ -175,14 +210,14 @@ def time_table(reader, day):
             for tr in table.select("tbody tr")]
 
 
-def timefolio(reader, day, at):
-    rows = time_table(reader, day)
+def timefolio(reader, day, at, fund="time"):
+    rows = time_table(reader, day, fund)
     if not rows:
         return None
     if not any(r["assetType"] == "cash" for r in rows):
         raise InvalidBasket("missing TIME cash line")
-    workbook = reader.get("time", day, "https://timeetf.co.kr/pdf_excel.php",
-                          {"idx": 24, "pdfDate": day.isoformat()})
+    workbook = reader.get(fund, day, "https://timeetf.co.kr/pdf_excel.php",
+                          {"idx": PRODUCTS[fund]["productKey"], "pdfDate": day.isoformat()})
     try:
         with closing(load_workbook(BytesIO(workbook), read_only=True, data_only=True)) as book:
             table = iter(book.active.values)
@@ -200,21 +235,31 @@ def timefolio(reader, day, at):
     return snapshot(day, rows, len(reference), at)
 
 
-def koact(reader, day, at):
+def koact(reader, day, at, fund="koact"):
     compact = day.strftime("%Y%m%d")
-    payload = json.loads(reader.get("koact", day, KOACT_BASE + "/api/v1/product/etf-pdf/2ETFU6.do",
-                                    {"gijunYMD": compact})).get("pdf")
+    pid = PRODUCTS[fund]["productKey"]
+    if FUNDS[fund][1] == "KODEX":
+        endpoint = f"https://www.samsungfund.com/api/v1/kodex/product-pdf/{pid}.do"
+        query_date = day.strftime("%Y.%m.%d")
+    else:
+        endpoint = KOACT_BASE + f"/api/v1/product/etf-pdf/{pid}.do"
+        query_date = compact
+    payload = json.loads(reader.get(fund, day, endpoint, {"gijunYMD": query_date})).get("pdf")
     if not payload or not payload.get("list") or payload["gijunYMD"] != compact:
         return None
     if payload["totalCnt"] != payload["nowCnt"]:
         raise InvalidBasket("incomplete KoAct list")
+    if payload.get("pdfExcelDownloadUrl") != f"/excel_pdf.do?fId={pid}&gijunYMD={compact}":
+        raise InvalidBasket("issuer date cross-check failed")
     rows = [holding(r["itmNo"], r["secNm"], r["applyQ"], r["evalA"], r["ratio"])
             for r in payload["list"]]
     return snapshot(day, rows, payload["totalCnt"], at)
 
 
-def ds_snapshots(reader, today, at):
-    body = reader.get("ds", today, FUNDS["ds"][3]).decode("utf-8")
+def ds_snapshots(reader, today, at, fund="ds"):
+    body = reader.get(fund, today, FUNDS[fund][3]).decode("utf-8")
+    if f"({FUNDS[fund][0]})" not in BeautifulSoup(body, "html.parser").title.get_text():
+        raise InvalidBasket("unexpected DS product")
     # The product page embeds the full two dated baskets in its server-rendered
     # Next.js payload. The visible summary cards show only selected holdings.
     decoder = json.JSONDecoder()
@@ -226,7 +271,6 @@ def ds_snapshots(reader, today, at):
             return decoder.raw_decode(text.partition(f'"{key}":')[2])[0]
         latest = {"date": field("latestHoldingsDate"), "items": field("latestHoldings")}
         previous = field("periodHoldings").get("1d")
-        results = []
         for item in (latest, previous):
             if item is None:
                 continue
@@ -235,19 +279,27 @@ def ds_snapshots(reader, today, at):
                 raise InvalidBasket("future issuer date")
             rows = [holding(r["ticker"], r["name"], r["quantity"], r["marketValue"], r["weightPct"])
                     for r in item["items"]]
-            results.append(snapshot(day, rows, len(item["items"]), at))
-        return results
+            try:
+                yield snapshot(day, rows, len(item["items"]), at)
+            except InvalidBasket as exc:
+                raise InvalidBasket(str(exc), day) from exc
+        return
     raise InvalidBasket("missing issuer basket")
 
 
-ADAPTERS = {"tiger": tiger, "time": timefolio, "koact": koact}
+def hanaro(reader, day, at):
+    import etf_hanaro
+    return etf_hanaro.collect(reader, day, at, holding, snapshot)
+
+
+ADAPTERS = {"tiger": tiger, "time": timefolio, "koact": koact, "hanaro": hanaro}
 
 
 def compare(previous, latest):
     if not previous or not latest or not previous["complete"] or not latest["complete"]:
         return None
     def securities(s):
-        return {r["code"]: r for r in s["holdings"] if r["assetType"] != "cash"}
+        return {r["code"]: r for r in s["holdings"] if r["assetType"] == "security"}
     before, after = securities(previous), securities(latest)
     counts = dict.fromkeys(("entry", "increase", "decrease", "exit", "unchanged"), 0)
     changes = []
@@ -318,17 +370,23 @@ def diagnostic(fund, day, reader, error):
         code = "source_schema_changed"
     return {"id": fund, "code": code, "stage": getattr(reader, "stage", None),
             "date": day.isoformat(), "httpStatus": status,
-            "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."}
+            "message": ("공시 비중 합계가 검증 범위를 벗어나 해당일의 비교를 제외했습니다."
+                        if code == "incomplete_weights" else
+                        "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.")}
 
 
 def collect(root, today, at, reader):
     records, errors = [], []
     for fund, (ticker, brand, issuer, url) in FUNDS.items():
+        product = PRODUCTS.get(fund, {})
+        identity = {"name": product.get("name", f"{brand} 코스닥액티브"),
+                    "strategy": product.get("strategy", "액티브"),
+                    "brand": brand, "sector": product.get("sector", "시장 대표")}
         if fund == "midas":
-            records.append({"id": fund, "ticker": ticker, "name": f"{brand} 코스닥액티브",
+            records.append({"id": fund, "ticker": ticker, **identity,
                             "issuer": issuer, "sourceName": issuer, "sourceUrl": url,
                             "status": "link_only", "scope": "holdings-per-cu",
-                            "statusReason": "운용사가 구성종목 공시를 한국거래소로 안내하여 상품 페이지 링크만 제공합니다.",
+                            "statusReason": "운용사가 구성종목 공시를 한국거래소로 안내합니다.",
                             "latest": None, "previous": None, "comparison": None, "gapDates": []})
             continue
         directory = root / "data" / "etf-history" / ticker
@@ -336,12 +394,20 @@ def collect(root, today, at, reader):
         failure = None
         fetched = []
         try:
-            if fund == "ds":
-                fetched = ds_snapshots(reader, today, at)
+            if brand == "DS":
+                fetched.extend(ds_snapshots(reader, today, at, fund))
             else:
                 for day in weekdays(today):
                     try:
-                        item = ADAPTERS[fund](reader, day, at)
+                        provider = fund.split("-")[0]
+                        if brand == "SOL":
+                            item = etf_sol.collect(reader, fund, day, at, holding, snapshot)
+                        elif brand == "KODEX":
+                            item = koact(reader, day, at, fund)
+                        elif provider in {"koact", "time"}:
+                            item = ADAPTERS[provider](reader, day, at, fund)
+                        else:
+                            item = ADAPTERS[provider](reader, day, at)
                     except requests.RequestException as exc:
                         failed_dates.add(day.isoformat())
                         failure = failure or diagnostic(fund, day, reader, exc)
@@ -349,16 +415,15 @@ def collect(root, today, at, reader):
                     except (ValueError, KeyError, TypeError, AttributeError) as exc:
                         failed_dates.add(day.isoformat())
                         failure = failure or diagnostic(fund, day, reader, exc)
-                        if isinstance(exc, json.JSONDecodeError):
-                            break
-                        continue
+                        break
                     if item:
                         fetched.append(item)
                     if len(fetched) == 2:
                         break
         except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as exc:
-            failed_dates.add(today.isoformat())
-            failure = diagnostic(fund, today, reader, exc)
+            failed_day = getattr(exc, "day", None) or today
+            failed_dates.add(failed_day.isoformat())
+            failure = diagnostic(fund, failed_day, reader, exc)
         for item in fetched:
             archive(directory, item)
         files = sorted((p for p in directory.glob("*/latest.json")
@@ -380,11 +445,13 @@ def collect(root, today, at, reader):
                 comparison["note"] += " 중간 평일에 확인된 파일이 없어 표시된 두 날짜 사이의 변화입니다."
             if any(d in failed_dates for d in gap):
                 comparison = None
+        latest_day = next(weekdays(today)).isoformat()
         status = "missing" if not latest else (
-            "current" if latest["date"] == next(weekdays(today)).isoformat() and not failed_dates else "delayed")
-        records.append({"id": fund, "ticker": ticker, "name": f"{brand} 코스닥액티브", "issuer": issuer,
+            "current" if latest["date"] == latest_day and not any(d >= latest_day for d in failed_dates) else "delayed")
+        records.append({"id": fund, "ticker": ticker, **identity, "issuer": issuer,
                         "sourceName": issuer,
                         "sourceUrl": url, "status": status, "scope": "holdings-per-cu",
+                        "statusReason": (f"{failure['date']} · {failure['message']}" if failure else None),
                         "latest": latest, "previous": previous, "comparison": comparison, "gapDates": gap})
     payload = {"schemaVersion": 1, "generatedAt": at, "etfs": records, "errors": errors}
     write_json(root / "data" / "etf-changes.json", payload)

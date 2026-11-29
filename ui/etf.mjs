@@ -1,9 +1,10 @@
-﻿import { badge, cardHeading, create, direction, downloadCsv, empty, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { badge, cardHeading, create, direction, downloadCsv, empty, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
 
 const KINDS = {
   entry: "신규", increase: "확대", decrease: "축소", exit: "편출",
 };
-const state = { search: "", minimum: 0, funds: null, kinds: new Set(Object.keys(KINDS)) };
+const defaults = () => ({ search: "", fundSearch: "", minimum: 0, excluded: new Set(), kinds: new Set(Object.keys(KINDS)), sector: "", issuer: "", strategy: "", availability: "", quantitiesOnly: false });
+const state = defaults();
 const PUBLISHED_WEIGHT = "공표 비중";
 
 function checkOption(label, checked, handler) {
@@ -26,6 +27,37 @@ function weightBasis(fund) {
   return fund.comparison?.weightBasis?.trim() || PUBLISHED_WEIGHT;
 }
 
+export function sharedQuantityChanges(funds, search = "") {
+  const eligible = funds.filter(fund => fund.strategy === "액티브" && fund.issuer && usable(fund))
+    .sort((a, b) => b.comparison.to.localeCompare(a.comparison.to) || b.comparison.from.localeCompare(a.comparison.from));
+  const period = eligible[0]?.comparison;
+  const cohort = eligible.filter(fund => fund.comparison.to === period.to && fund.comparison.from === period.from);
+  const byCode = new Map();
+  for (const fund of cohort) {
+    for (const change of fund.comparison.changes) {
+      if (!valid(change.quantityChange) || change.quantityChange === 0) continue;
+      const rawCode = String(change.code || "").trim().toUpperCase();
+      const code = /^KR7([0-9]{4}[0-9A-Z][0-9])00[0-9]$/.exec(rawCode)?.[1] || rawCode;
+      // Unqualified foreign tickers and missing codes cannot identify a security across issuers.
+      if (!/^(?:[0-9]{4}[0-9A-Z][0-9]|[A-Z]{2}[A-Z0-9]{9}[0-9]|\S+ [A-Z]{2} EQUITY)$/.test(code)) continue;
+      if (!byCode.has(code)) byCode.set(code, { code, name: change.name || code, issuers: new Map(), names: new Set() });
+      const security = byCode.get(code);
+      security.names.add(change.name || code);
+      const sign = Math.sign(change.quantityChange);
+      const prior = security.issuers.get(fund.issuer);
+      security.issuers.set(fund.issuer, prior === undefined || prior === sign ? sign : 0);
+    }
+  }
+  const items = [...byCode.values()].filter(item => item.issuers.size >= 2 &&
+    [item.code, ...item.names].some(label => normalize(label).includes(normalize(search))))
+    .map(item => {
+      const groups = { increase: [], decrease: [], mixed: [] };
+      for (const [issuer, sign] of item.issuers) groups[sign > 0 ? "increase" : sign < 0 ? "decrease" : "mixed"].push(issuer);
+      return { code: item.code, name: item.name, total: item.issuers.size, ...groups };
+    }).sort((a, b) => b.total - a.total || a.code.localeCompare(b.code)).slice(0, 3);
+  return { from: period?.from, to: period?.to, managers: new Set(cohort.map(fund => fund.issuer)).size, items };
+}
+
 function basisLabel(fund) {
   const basis = weightBasis(fund);
   return create("span", { className: "etf-weight-basis" + (basis !== PUBLISHED_WEIGHT ? " recalculated" : ""), text: basis });
@@ -44,23 +76,37 @@ function dateStatus(fund, diagnostic) {
 function buildResults(title, side) {
   const rows = create("div");
   const count = create("span", { className: "etf-count", role: "status" });
+  const previous = create("button", { className: "button", type: "button", text: "이전", "aria-label": title + " 이전 페이지" });
+  const next = create("button", { className: "button", type: "button", text: "다음", "aria-label": title + " 다음 페이지" });
+  const pageInfo = create("span", { role: "status" });
+  const pager = create("div", { className: "etf-pager" }, pageInfo, previous, next);
   const card = create("article", { className: "card span-6 etf-list " + side },
-    create("div", { className: "card-head" }, create("h3", { text: title }), count), rows);
-  return { card, rows, count, title };
+    create("div", { className: "card-head" }, create("h3", { text: title }), count), rows, pager);
+  const results = { card, rows, count, title, previous, next, pageInfo, pager };
+  previous.addEventListener("click", () => renderRows(results, results.items, "", results.page - 1));
+  next.addEventListener("click", () => renderRows(results, results.items, "", results.page + 1));
+  return results;
 }
 
-function renderRows(results, rows, emptyMessage) {
+function renderRows(results, rows, emptyMessage, page = 0) {
+  const size = 30;
+  const start = page * size;
+  results.page = page;
+  results.items = rows;
+  results.pager.hidden = rows.length <= size;
+  results.previous.disabled = page === 0;
+  results.next.disabled = start + size >= rows.length;
+  results.pageInfo.textContent = (start + 1) + "–" + Math.min(rows.length, start + size) + " / " + rows.length + "건";
   results.count.textContent = rows.length.toLocaleString("ko-KR") + "건";
   results.rows.replaceChildren(rows.length ? table(
-    ["종목", "ETF", "구분", "이전 → 현재", "변화폭"],
-    rows.map(({ change, fund }) => [
-      create("span", {}, change.name || change.code, create("small", { text: change.code })),
-      create("span", { text: fund.name }),
-      badge(change.kind, KINDS[change.kind]),
+    ["종목 · 구분", "ETF · 비교 기간", "이전 → 현재", "변화폭"],
+    rows.slice(start, start + size).map(({ change, fund }) => [
+      create("span", {}, create("strong", { text: change.name || change.code }), create("small", {}, badge(change.kind, KINDS[change.kind]), " ", change.code)),
+      create("span", {}, fund.name, create("small", { text: fund.comparison.from + " → " + fund.comparison.to })),
       quantity(change.previousWeight, "%", 4) + " → " + quantity(change.newWeight, "%", 4),
       create("strong", { className: direction(change.deltaPp), text: signed(change.deltaPp, "%p", 4) }),
     ]),
-    { numeric: [3, 4], label: results.title },
+    { numeric: [2, 3], label: results.title },
   ) : empty(emptyMessage));
 }
 
@@ -71,90 +117,149 @@ export function renderEtf(data, fetchError) {
       cardHeading("ETF 구성 비교"),
       empty(fetchError || "N/A · ETF 공시 데이터가 아직 없습니다."));
   }
-  if (state.funds === null) state.funds = new Set(funds.map((fund) => fund.id));
   const issuesById = new Map();
   for (const issue of data.errors || []) {
     if (!issuesById.has(issue.id)) issuesById.set(issue.id, []);
     issuesById.get(issue.id).push(issue.message || issue.code);
   }
-  const filter = create("article", { className: "card card-pad span-12" });
-  const search = create("input", { type: "search", value: state.search, placeholder: "종목명 또는 코드" });
-  const threshold = create("input", { type: "number", min: 0, max: 100, step: "any", inputmode: "decimal", value: state.minimum });
-  const kinds = create("div", { className: "check-group" });
-  const reset = create("button", { className: "button", type: "button", text: "필터 초기화" });
-  const csv = create("button", { className: "button", type: "button", text: "CSV" });
-  const fundChoices = create("div", { className: "check-group" });
-  const selectedDate = create("p", { className: "meta" });
+  const coverage = (fund) => usable(fund) ? "비교 가능" : fund.status === "link_only" ? "원문 연결" : "비교 대기";
+  const metrics = (label, value) => create("div", {}, create("dt", { text: label }), create("dd", { text: value }));
+  const comparable = funds.filter(usable);
+  const overview = create("article", { className: "card span-12 etf-overview" },
+    create("div", { className: "card-head" }, create("h3", { text: "ETF 보유종목 변화" }),
+      create("span", { className: "meta", text: "수집 " + timestamp(data.generatedAt) + " KST" })),
+    create("dl", { className: "etf-metrics" },
+      metrics("관찰 ETF", funds.length + "개"), metrics("운용사", new Set(funds.map(fund => fund.issuer).filter(Boolean)).size + "곳"),
+      metrics("두 날짜 비교 가능", comparable.length + "개"),
+      metrics("최신 비교 기준일", comparable.map(fund => fund.comparison.to).sort().at(-1) || "자료 대기")));
 
-  filter.append(create("div", { className: "etf-filter-grid" },
-    create("label", { className: "field" }, "종목 검색", search),
-    create("label", { className: "field" }, "최소 변화폭 (%p)", threshold),
-    create("fieldset", { className: "field-group" }, create("legend", { text: "변화 분류" }), kinds),
-    create("div", { className: "action-row" }, reset, csv)),
-  create("fieldset", { className: "field-group etf-funds" }, create("legend", { text: "ETF 선택" }), fundChoices),
-  selectedDate);
+  const filter = create("article", { className: "card card-pad span-12 etf-controls" });
+  function facet(key, title, values) {
+    const selector = create("select", {}, create("option", { value: "", text: "전체" }),
+      [...new Set(values.filter(Boolean))].sort((a,b) => a.localeCompare(b, "ko")).map(value => create("option", { value, text: value })));
+    selector.value = state[key];
+    selector.addEventListener("change", () => { state[key] = selector.value; update(); });
+    return create("label", { className: "field" }, title, selector);
+  }
+  function searchField(key, label, placeholder) {
+    const input = create("input", { type: "search", value: state[key], placeholder });
+    input.addEventListener("input", () => { state[key] = input.value; update(); });
+    return create("label", { className: "field" }, label, input);
+  }
+  const categories = create("div", { className: "etf-categories" },
+    searchField("fundSearch", "ETF 검색", "상품명 · 코드 · 브랜드"),
+    facet("sector", "산업·테마", funds.map(fund => fund.sector)),
+    facet("issuer", "운용사", funds.map(fund => fund.issuer)),
+    facet("strategy", "운용 방식", funds.map(fund => fund.strategy)),
+    facet("availability", "자료 상태", funds.map(coverage)));
+  const threshold = create("input", { type: "number", min: 0, max: 100, step: "any", inputmode: "decimal", value: state.minimum });
+  threshold.addEventListener("input", () => {
+    if (threshold.validity.valid) { state.minimum = threshold.valueAsNumber || 0; update(); }
+  });
+  const kinds = create("div", { className: "check-group" });
+  function changeChecks() {
+    kinds.replaceChildren(...Object.entries(KINDS).map(([key, label]) =>
+      checkOption(label, state.kinds.has(key), checked => {
+        if (checked) state.kinds.add(key);
+        else state.kinds.delete(key);
+        update();
+      })), checkOption("CU당 수량 변동 확인분만", state.quantitiesOnly, checked => {
+        state.quantitiesOnly = checked;
+        update();
+      }));
+  }
+  const resultsCount = create("span", { className: "meta", role: "status" });
+  const csv = create("button", { className: "button", type: "button", text: "변화 내역 CSV" });
+  const reset = create("button", { className: "button", type: "button", text: "전체 초기화" });
+  const directoryBody = create("div");
+  const directoryTitle = create("summary");
+  const directory = create("details", { className: "etf-directory" }, directoryTitle, directoryBody);
+  const rowFilters = create("div", { className: "etf-row-filters" },
+    searchField("search", "보유종목 검색", "종목명 · 코드"), create("label", { className: "field" }, "최소 변화폭 (%p)", threshold),
+    create("fieldset", { className: "field-group" }, create("legend", { text: "표에 표시할 변화" }), kinds));
+  filter.append(categories, directory, rowFilters,
+    create("div", { className: "etf-actions" }, resultsCount, create("div", { className: "action-row" }, reset, csv)));
 
   const positive = buildResults("신규 · 비중 확대", "etf-positive");
   const negative = buildResults("비중 축소 · 편출", "etf-negative");
-  const comparisonReady = funds.filter(usable);
-  const allRows = comparisonReady.flatMap((fund) => fund.comparison.changes
-    .filter((change) => Object.hasOwn(KINDS, change.kind)).map((change) => ({ fund, change })));
+  const sharedPeriod = create("p", { className: "meta" });
+  const sharedBody = create("div");
+  const shared = create("article", { className: "card span-12 etf-shared" },
+    create("div", { className: "card-head" }, create("div", {}, create("h3", { text: "여러 액티브 운용사가 수량을 바꾼 종목" }), sharedPeriod)), sharedBody);
+  const allRows = comparable.flatMap(fund => fund.comparison.changes.filter(change => Object.hasOwn(KINDS, change.kind))
+    .map(change => ({ fund, change })));
   let filtered = [];
+  let visible = [];
+  let directoryDirty = true;
 
-  function update() {
-    const searchKey = normalize(state.search);
-    const selected = funds.filter((fund) => state.funds.has(fund.id));
+  function renderDirectory() {
+    if (!directory.open || !directoryDirty) return;
+    directoryDirty = false;
+    const bulk = (label, checked) => {
+      const button = create("button", { type: "button", className: "button", text: label });
+      button.addEventListener("click", () => {
+        visible.forEach(fund => checked ? state.excluded.delete(fund.id) : state.excluded.add(fund.id));
+        update();
+      });
+      return button;
+    };
+    directoryBody.replaceChildren(create("div", { className: "action-row" }, bulk("목록 전체 선택", true), bulk("목록 선택 해제", false)),
+      visible.length ? table(["선택 · ETF", "운용사 · 산업", "최근 보유내역", "비교 상태", "원문"], visible.map(fund => [
+        checkOption(create("span", {}, fund.name, create("small", { text: [fund.ticker, fund.strategy].filter(Boolean).join(" · ") })),
+          !state.excluded.has(fund.id), checked => {
+            if (checked) state.excluded.delete(fund.id);
+            else state.excluded.add(fund.id);
+            update(false);
+          }),
+        create("span", {}, fund.issuer, create("small", { text: fund.sector })),
+        create("span", {}, fund.latest?.date || "—", usable(fund) && create("small", { text: "이전 " + fund.previous.date }),
+          usable(fund) && basisLabel(fund)),
+        dateStatus(fund, [...new Set(issuesById.get(fund.id))].join(" · ")),
+        sourceLink("공시 보기", fund.sourceUrl),
+      ]), { label: "ETF 목록 및 자료 출처", className: "etf-source-table" }) : empty("선택한 조건에 해당하는 ETF가 없습니다."));
+  }
+  directory.addEventListener("toggle", renderDirectory);
+
+  function update(refreshDirectory = true) {
+    const term = normalize(state.fundSearch);
+    const stock = normalize(state.search);
+    visible = funds.filter(fund => (!state.sector || fund.sector === state.sector)
+      && (!state.issuer || fund.issuer === state.issuer) && (!state.strategy || fund.strategy === state.strategy)
+      && (!state.availability || coverage(fund) === state.availability)
+      && [fund.name, fund.ticker, fund.brand, fund.issuer].some(value => normalize(value).includes(term)));
+    const selected = visible.filter(fund => !state.excluded.has(fund.id));
+    const selectedIds = new Set(selected.map(fund => fund.id));
     const ready = selected.filter(usable).length;
-    selectedDate.textContent = "비교 가능 ETF " + ready + " / 선택 " + selected.length
-      + " · 파일 생성 " + timestamp(data.generatedAt) + " KST";
-    filtered = allRows.filter(({ fund, change }) => state.funds.has(fund.id) && state.kinds.has(change.kind)
-      && (normalize(change.name).includes(searchKey) || normalize(change.code).includes(searchKey))
+    const common = sharedQuantityChanges(selected, stock);
+    sharedPeriod.textContent = common.to ? common.from + " → " + common.to + " · 선택한 운용사 " + common.managers + "곳 비교 · 1설정단위(CU)당 수량이 바뀐 운용사 수 상위 3종목" : "선택한 액티브 ETF의 공시 기준일을 비교합니다.";
+    const groupLabel = names => names.length ? create("span", {}, names.length + "곳", create("small", { text: names.join(" · ") })) : "—";
+    sharedBody.replaceChildren(common.items.length ? table(["종목", "수량 증가", "수량 감소", "같은 운용사 내 방향 혼재"],
+      common.items.map(item => [create("span", {}, item.name, create("small", { text: item.code })),
+        groupLabel(item.increase), groupLabel(item.decrease), groupLabel(item.mixed)]), { label: "수량을 바꾼 운용사 수 상위 3종목" })
+      : empty(common.managers < 2 ? "같은 두 날짜의 보유내역을 비교할 수 있는 액티브 운용사가 2곳 이상 필요합니다." : "같은 종목에서 수량 변화를 확인한 운용사가 2곳 이상인 사례가 없습니다."));
+    filtered = allRows.filter(({ fund, change }) => selectedIds.has(fund.id) && state.kinds.has(change.kind)
+      && (!state.quantitiesOnly || (valid(change.quantityChange) && change.quantityChange !== 0))
+      && [change.name, change.code].some(value => normalize(value).includes(stock))
       && (state.minimum === 0 || (valid(change.deltaPp) && Math.abs(change.deltaPp) >= state.minimum)));
     filtered.sort((a, b) => (Math.abs(b.change.deltaPp ?? 0) - Math.abs(a.change.deltaPp ?? 0))
-      || (a.change.name || a.change.code).localeCompare(b.change.name || b.change.code, "ko"));
-    const message = !selected.length ? "ETF를 한 개 이상 선택하세요."
-      : !ready ? "선택한 ETF의 두 기준일 완전한 보유내역이 필요합니다."
-      : "표시할 종목이 없습니다.";
+      || String(a.change.name || a.change.code).localeCompare(String(b.change.name || b.change.code), "ko"));
+    directoryTitle.textContent = "ETF 선택 및 공시 원문 · " + selected.length + " / " + visible.length + "개 선택";
+    resultsCount.textContent = "선택한 ETF 중 비교 가능 " + ready + "개 · 조건에 맞는 변화 " + filtered.length.toLocaleString("ko-KR") + "건";
+    const message = !visible.length ? "조건에 해당하는 ETF가 없습니다." : !selected.length ? "목록에서 ETF를 선택하세요."
+      : !ready ? "선택한 ETF는 두 날짜의 전체 보유내역이 확보되면 비교할 수 있습니다." : "조건에 맞는 변화가 없습니다.";
     renderRows(positive, filtered.filter(({ change }) => change.kind === "entry" || change.kind === "increase"), message);
     renderRows(negative, filtered.filter(({ change }) => change.kind === "exit" || change.kind === "decrease"), message);
     csv.disabled = !filtered.length;
+    if (refreshDirectory) directoryDirty = true;
+    renderDirectory();
   }
 
-  function rebuildOptions() {
-    kinds.replaceChildren(...Object.entries(KINDS).map(([key, label]) => checkOption(label, state.kinds.has(key), (checked) => {
-      if (checked) state.kinds.add(key);
-      else state.kinds.delete(key);
-      update();
-    })));
-    fundChoices.replaceChildren(...funds.map((fund) => {
-      const ready = usable(fund);
-      const dates = ready ? fund.comparison.from + " → " + fund.comparison.to : fund.status === "link_only" ? "원문 연결" : (fund.latest?.date || "N/A") + " · 비교 대기";
-      const label = create("span", {}, fund.name, create("small", { className: "fund-dates", text: dates }), ready && basisLabel(fund));
-      return checkOption(label, state.funds.has(fund.id), (checked) => {
-        if (checked) state.funds.add(fund.id);
-        else state.funds.delete(fund.id);
-        update();
-      });
-    }));
-  }
-
-  search.addEventListener("input", () => {
-    state.search = search.value;
-    update();
-  });
-  threshold.addEventListener("input", () => {
-    if (!threshold.validity.valid) return;
-    state.minimum = threshold.valueAsNumber || 0;
-    update();
-  });
   reset.addEventListener("click", () => {
-    state.search = "";
-    state.minimum = 0;
-    state.funds = new Set(funds.map((fund) => fund.id));
-    state.kinds = new Set(Object.keys(KINDS));
-    search.value = "";
+    Object.assign(state, defaults());
+    categories.querySelectorAll("select,input").forEach(control => { control.value = ""; });
+    rowFilters.querySelector('input[type="search"]').value = "";
     threshold.value = "0";
-    rebuildOptions();
+    changeChecks();
     update();
   });
   csv.addEventListener("click", () => downloadCsv("etf-holdings-changes.csv", [
@@ -162,26 +267,11 @@ export function renderEtf(data, fetchError) {
     ...filtered.map(({ fund, change }) => [change.code, change.name, fund.name, fund.ticker, KINDS[change.kind],
       fund.comparison.from, fund.comparison.to, weightBasis(fund), change.previousWeight, change.newWeight, change.deltaPp, change.quantityChange]),
   ]));
-
-  const dates = create("article", { className: "card span-12" },
-    cardHeading("ETF별 비교 기준일", "펀드마다 공개된 보유내역의 기준일이 다를 수 있습니다."),
-    table(["ETF", "이전 기준일", "현재 기준일", "비중 기준", "비교 상태", "자료 출처"], funds.map((fund) => [
-      create("span", {}, fund.name, create("small", { text: [fund.issuer, fund.ticker].filter(Boolean).join(" · ") })),
-      fund.previous?.date || "N/A",
-      fund.latest?.date || "N/A",
-      usable(fund) ? basisLabel(fund) : "N/A",
-      dateStatus(fund, issuesById.get(fund.id)?.join(" · ")),
-      sourceLink(fund.sourceName || fund.issuer || "자료 출처", fund.sourceUrl),
-    ]), { label: "ETF별 기준일과 자료 출처", className: "etf-source-table" }));
-  const note = create("div", { className: "notice span-12" },
-    "변화폭은 두 기준일의 ETF 구성 비중 차이입니다. 가격 변동도 비중에 반영되므로 실제 매매 여부를 확인하려면 운용 내역이 필요합니다.");
-  const hasRecalculatedWeight = comparisonReady.some((fund) => weightBasis(fund) !== PUBLISHED_WEIGHT);
   const criteria = create("details", { className: "card etf-criteria span-12" },
-    create("summary", { text: "편입·편출 및 수량 기준" }),
-    create("p", { className: "notice" }, "신규와 편출은 같은 ETF의 두 전체 보유 목록에서 종목이 나타나거나 사라진 경우입니다. CSV 수량은 ETF의 1설정단위(CU)당 보유 수량 차이입니다. 확인 가능한 비중이 없으면 N/A로 표시합니다."),
-    hasRecalculatedWeight && create("p", { className: "notice" },
-      "대체 출처를 사용한 ETF의 비중은 두 기준일 각각의 현금을 포함한 전체 평가액을 분모로 삼아 같은 산식으로 재계산합니다."));
-  rebuildOptions();
+    create("summary", { text: "비중 변화와 실제 매매를 어떻게 구분하나요?" }),
+    create("p", { className: "notice", text: "신규·편출은 두 전체 보유 목록에 종목이 나타나거나 사라진 경우입니다. 보유 수량이 같아도 가격 차이로 비중이 달라집니다. 수량 필터는 1설정단위(CU)당 수량 변화가 확인된 건을 보여줍니다. 수량 변화에도 기업행동 등이 반영될 수 있습니다." }),
+    comparable.some(fund => weightBasis(fund) !== PUBLISHED_WEIGHT) && create("p", { className: "notice", text: "재계산 비중은 현금을 포함한 전체 평가액 대비 종목 평가액입니다. ETF 목록에서 각 상품의 비중 기준을 확인할 수 있습니다." }));
+  changeChecks();
   update();
-  return [filter, note, positive.card, negative.card, dates, criteria];
+  return [overview, filter, shared, positive.card, negative.card, criteria];
 }
