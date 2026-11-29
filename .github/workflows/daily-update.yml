@@ -58,6 +58,10 @@ jobs:
         id: etf
         continue-on-error: true
         run: python scripts/collect_etf.py
+      - name: Refresh ETF performance from issuer NAVs
+        id: returns
+        continue-on-error: true
+        run: python scripts/collect_etf_returns.py
       - name: Refresh availability status
         run: python scripts/collect_intraday.py
       - name: Diagnose KRX login without printing credentials
@@ -91,9 +95,10 @@ jobs:
         env:
           MARKET_OUTCOME: ${{ steps.market.outcome }}
           ETF_OUTCOME: ${{ steps.etf.outcome }}
+          ETF_RETURN_OUTCOME: ${{ steps.returns.outcome }}
         run: |
           python scripts/verify_data.py --markdown >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MARKET_OUTCOME" != "success" ] || [ "$ETF_OUTCOME" != "success" ]; then
+          if [ "$MARKET_OUTCOME" != "success" ] || [ "$ETF_OUTCOME" != "success" ] || [ "$ETF_RETURN_OUTCOME" != "success" ]; then
             echo "Some sources failed; dated observations are preserved. Inspect public diagnostics."
             exit 1
           fi

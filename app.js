@@ -11,8 +11,8 @@ const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y"
 const emptyDashboard = { schemaVersion: 1, generatedAt: null, series: {}, catalog: [], diagnostics: [] };
 const state = {
   page: "overview", preset: "1Y", range: null, bounds: null, indexed: false,
-  dashboard: emptyDashboard, etf: null, intraday: null, research: null, analytics: null,
-  config: null, errors: [], etfError: null, busy: true, flowWindow: 20,
+  dashboard: emptyDashboard, etf: null, etfReturns: null, intraday: null, research: null, analytics: null,
+  config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
 };
 const allChartSpecs = [
   { key: "kospi", title: "코스피", ids: ["kospi"], technical: true },
@@ -351,16 +351,20 @@ function macro() {
 const pagesById = {
   overview, flows, liquidity, breadth, valuation: valuations, derivatives, macro,
   backtest: () => renderBacktest(state.research, {}, true),
-  etf: () => renderEtf(state.etf, state.etfError),
+  etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError),
   charts: () => allChartSpecs.map(chart),
 };
 
 let etfLoading = false;
 async function loadEtfs() {
-  if (etfLoading || state.etf) return;
+  if (etfLoading || (state.etf && state.etfReturns)) return;
   etfLoading = true;
-  const result = await fetchData("data/etf-changes.json", (data) =>
-    data?.schemaVersion === 1 && Array.isArray(data.etfs));
+  const [result, performance] = await Promise.all([
+    state.etf ? { value: state.etf } : fetchData("data/etf-changes.json", data => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
+    state.etfReturns ? { value: state.etfReturns } : fetchData("data/etf-returns.json", data => data?.schemaVersion === 1 && data.funds && typeof data.funds === "object"),
+  ]);
+  state.etfReturns = performance.value;
+  state.etfReturnsError = performance.error;
   state.etf = result.value;
   state.etfError = result.error;
   etfLoading = false;

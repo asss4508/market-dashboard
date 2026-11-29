@@ -1,0 +1,99 @@
+.etf-holdings-trigger {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 680;
+  text-align: start;
+  white-space: normal;
+  text-decoration: underline dotted var(--subtle);
+  text-underline-offset: .25em;
+}
+.etf-holdings-trigger:hover,
+.etf-holdings-trigger[aria-expanded="true"] {
+  color: var(--accent);
+  text-decoration-style: solid;
+}
+.etf-holdings-popover {
+  position: fixed;
+  z-index: 100;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(26rem, calc(100vw - 16px));
+  max-height: min(35rem, calc(100dvh - 16px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 7px 30px #101f172c;
+  font: 15px/1.45 var(--font);
+  text-align: left;
+  white-space: normal;
+}
+.etf-holdings-popover > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px 11px;
+  border-bottom: 1px solid var(--border);
+}
+.etf-holdings-popover > header h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--text);
+}
+.etf-holdings-popover > header p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.etf-holdings-popover > header .button { flex: none; }
+.etf-holdings-popover .etf-holdings-scroll {
+  display: block;
+  overflow: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.etf-holdings-popover .etf-holdings-scroll table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+.etf-holdings-popover .etf-holdings-scroll th,
+.etf-holdings-popover .etf-holdings-scroll td {
+  padding: 6px 16px;
+  position: static;
+  vertical-align: middle;
+  white-space: normal;
+  min-width: 0;
+  width: auto;
+  color: var(--text);
+  background: var(--panel);
+}
+.etf-holdings-popover .etf-holdings-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+.etf-holdings-popover .etf-holdings-scroll th:first-child,
+.etf-holdings-popover .etf-holdings-scroll td:first-child { text-align: left; }
+.etf-holdings-popover .etf-holdings-scroll .num { text-align: right; }
+.etf-holdings-security { display: grid; overflow-wrap: anywhere; }
+.etf-holdings-security strong { font-size: 14px; font-weight: 620; }
+.etf-holdings-security small { font-size: 12px; color: var(--muted); font-weight: 450; }
+.etf-holdings-weight { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
+.etf-holdings-empty { padding: 16px; line-height: 1.5; }
+.etf-holdings-popover > footer { padding: 9px 16px; border-top: 1px solid var(--border); font-size: 13px; }

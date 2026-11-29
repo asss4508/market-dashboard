@@ -1,4 +1,6 @@
 import { badge, cardHeading, create, direction, downloadCsv, empty, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { renderEtfPerformance } from "./etf-performance.mjs";
+import { holdingsTrigger } from "./etf-holdings.mjs";
 
 const KINDS = {
   entry: "신규", increase: "확대", decrease: "축소", exit: "편출",
@@ -125,7 +127,7 @@ function renderRows(results, rows, emptyMessage, page = 0) {
   ) : empty(emptyMessage));
 }
 
-export function renderEtf(data, fetchError) {
+export function renderEtf(data, fetchError, returns, returnsError) {
   const funds = data?.etfs || [];
   if (!funds.length) {
     return create("article", { className: "card span-12" },
@@ -292,5 +294,5 @@ export function renderEtf(data, fetchError) {
     comparable.some(fund => weightBasis(fund) !== PUBLISHED_WEIGHT) && create("p", { className: "notice", text: "재계산 비중은 현금을 포함한 전체 평가액 대비 종목 평가액입니다. ETF 목록에서 각 상품의 비중 기준을 확인할 수 있습니다." }));
   changeChecks();
   update();
-  return [overview, filter, shared, positive.card, negative.card, criteria];
+  return [renderEtfPerformance(funds, returns, holdingsTrigger, returnsError), overview, filter, positive.card, negative.card, shared, criteria];
 }

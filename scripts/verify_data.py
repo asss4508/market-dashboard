@@ -50,7 +50,36 @@ def verify():
             assert change['priceEffectUnknown'] is True
         assert counts == comparison['counts'], f"{etf['id']}: counts"
         comparable += 1
-    return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable}
+    returns = json.loads((ROOT / 'data/etf-returns.json').read_text(encoding='utf-8'))
+    assert returns['basis'] == 'nav_change', 'ETF return calculation basis'
+    ranked = verify_return_window(returns, etfs['etfs'], returns['marketSession'])
+    for day, snapshot in returns.get('alternateDates', {}).items():
+        assert day != returns['asOf'] and day == snapshot['asOf'], 'alternate valuation date'
+        verify_return_window(snapshot, etfs['etfs'], returns['marketSession'])
+    return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked}
+
+
+def verify_return_window(returns, etfs, session):
+    periods = {'week', 'month', 'year', 'ytd', 'year2026', 'inception'}
+    assert set(returns['windows']) == periods, 'ETF return horizons'
+    assert date.fromisoformat(returns['asOf']) <= date.fromisoformat(session), 'ETF valuation date'
+    assert set(returns['funds']) == {f['ticker'] for f in etfs}, 'ETF return universe'
+    ranked = 0
+    for etf in etfs:
+        row = returns['funds'][etf['ticker']]
+        assert row['sourceUrl'] == etf['sourceUrl'] and set(row['periods']) == periods, 'ETF return source or horizons'
+        for key, period in row['periods'].items():
+            value = period['value']
+            if value is None:
+                assert period.get('reason'), 'missing ETF return without reason'
+                continue
+            assert isinstance(value, (int, float)) and math.isfinite(value) and value >= -100, 'ETF return value'
+            assert date.fromisoformat(period['start']) <= date.fromisoformat(period['end']) <= date.fromisoformat(row['asOf']), 'ETF observation dates'
+            if key == 'inception':
+                assert period['start'] == row['listingDate'], 'ETF inception baseline'
+            if key == 'week' and all(period[k] == returns['windows'][key][k] for k in ('start', 'end')):
+                ranked += 1
+    return ranked
 
 
 if __name__ == '__main__':

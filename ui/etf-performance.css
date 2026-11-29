@@ -1,0 +1,45 @@
+.etf-performance { --ep-pad: clamp(14px, 2vw, 26px); min-width: 0; }
+.ep-heading, .ep-filters, .ep-insights { padding-inline: var(--ep-pad); }
+.ep-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 14px; padding-top: 20px; }
+.ep-heading h3 { font-size: clamp(19px, 2.2vw, 25px); letter-spacing: -.045em; margin: 0 0 4px; }
+.ep-asof, .ep-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ep-asof:has(select) { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: 100%; }
+.ep-asof select { max-width: 100%; min-height: 34px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
+.ep-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ep-filters input, .ep-filters select { min-height: 36px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 5px 9px; max-width: 100%; }
+.ep-filters input { width: min(230px, 100%); }
+.ep-count { margin-inline-start: auto; }
+.ep-insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin: 10px 0 15px; }
+.ep-insight { border-left: 3px solid var(--accent); padding: 7px 12px; background: var(--panel-soft); border-radius: 0 5px 5px 0; }
+.ep-insight p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+.ep-insight b, .ep-table td strong, .ep-managers strong { font-variant-numeric: tabular-nums; }
+.ep-insight b { font-size: 18px; }
+.ep-caption, .ep-insight small, .ep-note, .ep-table small, .ep-managers small { color: var(--muted); font-size: 13px; }
+.ep-caption { font-weight: 650; }
+.ep-scroll { max-height: min(69vh, 740px); min-height: 120px; overflow: auto; overscroll-behavior: contain; border-block: 1px solid var(--border); }
+.ep-table { border-collapse: separate; font-variant-numeric: tabular-nums; }
+.ep-table > thead > tr > th { position: sticky; top: 0; z-index: 2; vertical-align: middle; }
+.ep-table > :is(thead, tbody) > tr > :first-child { position: sticky; left: 0; width: clamp(170px, 29vw, 370px); min-width: 170px; background: var(--panel); z-index: 1; border-right: 1px solid var(--border); padding-inline-start: var(--ep-pad); }
+.ep-table > thead > tr > :first-child { background: var(--panel-soft); z-index: 3; }
+.ep-table > thead button { text-align: right; cursor: pointer; border: 0; color: inherit; background: transparent; font: inherit; padding: 5px 0; white-space: nowrap; width: 100%; }
+.ep-table th[aria-sort], .ep-table td.ep-active { background: var(--active-bg); }
+.ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { text-align: right; min-width: 93px; vertical-align: middle; }
+.ep-table > tbody > tr > th { vertical-align: middle; }
+.ep-table > tbody > tr > :is(td, th) > small { display: block; font-weight: 400; line-height: 1.35; }
+.ep-table > tbody > tr > td > strong { font-size: 15px; font-weight: 700; }
+.ep-na { color: var(--subtle); }
+.ep-manager-details, .ep-note { margin: 12px var(--ep-pad); }
+.ep-manager-details summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.ep-managers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px),1fr)); gap: 0 20px; padding: 6px 0; }
+.ep-managers > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 6px; border-bottom: 1px solid var(--grid); padding: 7px 0; }
+.ep-managers p, .ep-managers small { grid-column: 1 / -1; }
+.ep-managers p { margin-top: 8px; }
+@media (max-width: 640px) {
+  .ep-filters { align-items: stretch; }
+  .ep-filters input { width: 100%; }
+  .ep-count { width: 100%; margin-inline: 0; }
+  .ep-table > :is(thead, tbody) > tr > :first-child { width: 146px; min-width: 146px; max-width: 146px; }
+  .ep-table > :is(thead, tbody) > tr > :is(th, td) { padding: 7px 8px; }
+  .ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { min-width: 85px; }
+  .ep-table small { font-size: 12px; }
+}
