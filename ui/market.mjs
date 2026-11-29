@@ -111,6 +111,25 @@ export function selectFlow(dashboard, id) {
     || b.points.length - a.points.length)[0]?.id || id;
 }
 
+// These feeds measure the same daily KRX-market amount. Keep the published
+// observation on overlapping dates and use the device file for other dates.
+export function withPersonalHistory(published, local) {
+  if (!local?.points?.length) return published;
+  if (!published?.points?.length) return local;
+  if (local.id !== published.id.replace(/_ecos$/, "") + "_personal" ||
+      ["unit", "scope", "frequency"].some(key => local[key] !== published[key])) return published;
+  const known = new Set(published.points.map(point => point.date));
+  const added = local.points.filter(point => !known.has(point.date));
+  if (!added.length) return published;
+  const points = [...published.points, ...added].sort((a, b) => a.date.localeCompare(b.date));
+  const latest = points.at(-1).date === added.at(-1).date ? local : published;
+  const sources = [published, { ...local, points: added }].map(line => ({
+    ...line.source, from: line.points[0].date, to: line.points.at(-1).date, days: line.points.length,
+  }));
+  return { ...latest, id: local.id + "_history", asOf: points.at(-1).date, points, sources,
+    source: { name: sources.map(source => source.name).join(" / ") } };
+}
+
 export function flowLine(line, length, cumulative = false) {
   if (!line?.points?.length) return [];
   let total = 0;

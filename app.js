@@ -4,7 +4,7 @@ import { renderEtf } from "./ui/etf.mjs";
 import { seriesFreshness } from "./ui/freshness.mjs";
 import { renderAvailability } from "./ui/availability.mjs";
 import { personalFlows } from "./ui/personal-flows.mjs";
-import { CREDIT, FLOWS, FX, HEADLINES, PAGES, SCORE_LABELS, comparisonLabel, fetchData, flowLine, loadOriginalData, selectFlow, selectIndex } from "./ui/market.mjs";
+import { CREDIT, FLOWS, FX, HEADLINES, PAGES, SCORE_LABELS, comparisonLabel, fetchData, flowLine, loadOriginalData, selectFlow, selectIndex, withPersonalHistory } from "./ui/market.mjs";
 import { renderBacktest, renderConclusion, renderContributors, renderCorrelations, renderMetrics, renderScores, renderSeriesTable, renderStatus } from "./ui/research-view.mjs";
 
 const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, ALL: null };
@@ -37,7 +37,7 @@ function flowSource(id) {
   const publicId = selectFlow(state.dashboard, id);
   const local = personal.series?.[id + "_personal"];
   const published = state.dashboard.series[publicId];
-  return local && (!published?.asOf || local.asOf >= published.asOf) ? local : published;
+  return withPersonalHistory(published, local);
 }
 
 function readPreference(key) {
@@ -184,13 +184,14 @@ function flows() {
   const volumes = ["kospi_volume", "kosdaq_volume"];
   const capIds = ["kospi_marketcap", "kosdaq_marketcap", "kosdaq_marketcap_monthly"];
   const foreignEcos = ["foreign_net_ecos", "foreign_net_kospi", "foreign_net_kosdaq"].filter((id) => findSeries(id));
-  const selectedFlows = FLOWS.map((id) => flowSource(id)?.id || id);
-  const flowData = { ...state.dashboard, series: { ...state.dashboard.series, ...personal.series } };
+  const selectedFlows = FLOWS.map(flowSource);
+  const flowData = { ...state.dashboard, series: { ...state.dashboard.series,
+    ...Object.fromEntries(selectedFlows.filter(Boolean).map(line => [line.id, line])) } };
   const monthlyFlows = ["institution_net_monthly", "individual_net_monthly", "foreign_net_monthly"];
   return [
     personal.panel(),
-    renderAvailability("투자자별 관측일과 출처", selectedFlows, flowData, {
-      message: personal.series ? "일별 차트는 투자자별로 더 최근인 자료를 사용합니다. 시장 점수와 백테스트는 공개 자료 기준입니다."
+    renderAvailability("투자자별 관측일과 출처", selectedFlows.map((line, i) => line?.id || FLOWS[i]), flowData, {
+      message: personal.series ? "기관·개인 차트에는 기존 공개 이력과 이 기기의 수급을 함께 표시합니다. 날짜가 겹치면 공개값을 사용합니다. 시장 점수와 백테스트는 공개 자료 기준입니다."
         : "기관·개인의 일별 공개 이력은 보관 자료입니다. 외국인 수급과 비교할 때 관측일을 확인하세요.",
     }),
     chart(spec("flow-daily", "일별 순매수", FLOWS, { allowIndexed: false, subtitle: "코스피+코스닥 합산" })),

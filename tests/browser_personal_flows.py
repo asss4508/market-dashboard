@@ -74,6 +74,18 @@ def exercise(browser, url, day):
     expect(panel.get_by_role("status")).to_contain_text("한 번")
     expect(summary).to_contain_text(expected(first[day]["KOSPI"]["institution"]))
     expect(summary).to_contain_text("-2,198.46")
+    # Importing a short file must keep the actual plotted archive for both investors.
+    page.get_by_role("button", name="ALL", exact=True).click()
+    daily = page.locator("article").filter(has=page.get_by_role("heading", name="일별 순매수", exact=True))
+    plotted = daily.locator("canvas").evaluate("""canvas => Chart.getChart(canvas).data.datasets
+      .filter(line => ['institution_net','individual_net'].includes(line.id))
+      .map(line => [line.id, line.raw[0].date, line.raw.at(-1).date, line.raw.length])""")
+    data = json.loads((Path(__file__).resolve().parents[1] / "data/dashboard.json").read_bytes())["series"]
+    assert len(plotted) == 2
+    for key, start, end, count in plotted:
+        archive = data[key]["points"]
+        dates = {p["date"] for p in archive} | {day}
+        assert (start, end, count) == (min(dates), max(dates), len(dates))
     select_file(panel, invalid)
     expect(panel.get_by_role("status")).to_contain_text("형식")
     expect(summary).to_contain_text(expected(first[day]["KOSPI"]["institution"]))

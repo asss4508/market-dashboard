@@ -3,6 +3,9 @@ import { badge, cardHeading, create, empty, sourceLink, table, timestamp } from 
 import { seriesFreshness } from "./freshness.mjs";
 
 function sourceDetails(line, entry) {
+  if (line?.sources) return line.sources.map(source => create("div", {},
+    create("small", {}, sourceLink(source.name, source.url)),
+    create("small", { text: source.from + " ~ " + source.to + " · " + source.days + "거래일" })));
   const primary = line?.source || {};
   const registered = entry?.source || {};
   const catalogUrl = entry?.sourceUrl || registered.url;

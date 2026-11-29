@@ -1,11 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectFlow, comparisonLabel } from '../ui/market.mjs';
+import { selectFlow, comparisonLabel, withPersonalHistory } from '../ui/market.mjs';
 
 function line(id, date, extra={}) {
   return {id, unit:'억원', scope:'코스피+코스닥', frequency:'daily',
     points:[{date, value:7}], ...extra};
 }
+
+test('personal flows keep dated public history, prefer public overlaps and fill only observed days', () => {
+  const pub = line('institution_net', '2026-10-14', { source:{name:'KRX'} });
+  const local = line('institution_net_personal','2026-10-16',{ source:{name:'device'} });
+  local.points = [{date:'2026-10-13',value:4},{date:'2026-10-14',value:19},{date:'2026-10-16',value:0}];
+  const merged = withPersonalHistory(pub, local);
+  assert.deepEqual(merged.points.map(p => [p.date,p.value]), [
+    ['2026-10-13',4], ['2026-10-14',7], ['2026-10-16',0],
+  ]);
+  assert.equal(merged.asOf,'2026-10-16');
+  assert.deepEqual(merged.sources.map(s => s.days),[1,2]);
+  assert.equal(pub.points.length,1);
+  assert.equal(withPersonalHistory(pub,undefined),pub);
+  assert.equal(withPersonalHistory(pub,{...local,scope:'코스피'}),pub);
+  assert.equal(withPersonalHistory(pub,{...local,id:'individual_net_personal'}),pub);
+  assert.equal(withPersonalHistory(pub,{...local,points:[local.points[1]]}),pub);
+});
 
 test('daily foreign flows select the recent complete ECOS source without changing the archive',()=>{
   const old=line('foreign_net','2026-10-14'), recent=line('foreign_net_ecos','2026-11-26');
