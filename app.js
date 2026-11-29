@@ -169,6 +169,9 @@ function flows() {
   const selectedFlows = FLOWS.map((id) => selectFlow(state.dashboard, id));
   const monthlyFlows = ["institution_net_monthly", "individual_net_monthly", "foreign_net_monthly"];
   return [
+    create("div", { className: "card card-pad span-12 action-row" },
+      create("strong", { text: "기관·개인 최근 일별 수급" }),
+      sourceLink("Npay 증권에서 코스피·코스닥 보기 ↗", "https://stock.naver.com/market/stock/kr/trend/trader")),
     renderAvailability("수급 자료의 실제 기준일", selectedFlows, state.dashboard, {
       message: "외국인은 정의가 같은 원천 중 최근 자료를 선택합니다. 기관·개인 일별 수급은 새 공개 원천이 연결되기 전까지 기존 날짜를 유지합니다. 월별 공표 자료는 아래에서 별도로 확인할 수 있습니다.",
     }),
