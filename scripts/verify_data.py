@@ -25,7 +25,9 @@ def verify():
         assert series['asOf'] == (previous or None), f'{key}: asOf'
     etfs = json.loads((ROOT / 'data/etf-changes.json').read_text(encoding='utf-8'))
     comparable = 0
+    assert len({row['ticker'] for row in etfs['etfs']}) == len(etfs['etfs']), 'duplicate ETF ticker'
     for etf in etfs['etfs']:
+        assert etf.get('strategy') in {'액티브', '패시브'}, f"{etf['id']}: strategy"
         for snapshot in (etf.get('previous'), etf.get('latest')):
             if not snapshot:
                 continue
