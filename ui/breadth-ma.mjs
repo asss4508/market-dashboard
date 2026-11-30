@@ -56,10 +56,11 @@ export function parseBreadthCsv(raw, expected) {
 
 export function calculateBreadth(sessions, files) {
   const results = [];
-  let state = new Map();
+  let state = new Map(), consecutive = 0;
   for (const day of [...new Set(sessions)].filter(iso).sort()) {
     const current = files.get(day);
-    if (!current) { state.clear(); continue; }
+    if (!current) { state.clear(); consecutive = 0; continue; }
+    consecutive++;
     const following = new Map(), above = [0,0,0,0], eligible = [0,0,0,0];
     for (const [code, [market, close, diff, volume, shares]] of current.rows) {
       if (!(close > 0 && volume > 0 && shares > 0)) continue;
@@ -84,7 +85,7 @@ export function calculateBreadth(sessions, files) {
     }
     state = following;
     results.push({day, covered: current.rows.size,
-      windows: periods.map((w,i) => ({window:w, above:above[i], eligible:eligible[i], pct:eligible[i] ? 100*above[i]/eligible[i] : null}))});
+      windows: periods.map((w,i) => ({window:w, ready:consecutive >= w, above:above[i], eligible:eligible[i], pct:eligible[i] ? 100*above[i]/eligible[i] : null}))});
   }
   return results;
 }
@@ -138,7 +139,8 @@ export function marketAveragePanel(sessionDates) {
     if (!recent) return;
     report.textContent = recent.day + " 종가 · 두 시장 시세 " + fmt(recent.covered) + "종목 · 거래일 파일 " + fmt(rows.length) + "개";
     latest.replaceChildren(table(["기간", "이동평균 상회", "상회 / 비교 가능 종목", "비교 제외"], recent.windows.map(w => [
-      w.window + "거래일", percent(w.pct), fmt(w.above) + " / " + fmt(w.eligible), fmt(recent.covered-w.eligible),
+      w.window + "거래일", w.ready && !w.eligible ? "비교 대상 없음" : percent(w.pct),
+      w.ready ? fmt(w.above) + " / " + fmt(w.eligible) : "—", w.ready ? fmt(recent.covered-w.eligible) : "—",
     ]), {numeric:[1,2,3],label:"종가 이동평균 상회 종목 비율"}));
     const observed = rows.filter(r => r.windows.some(w => w.eligible));
     history.replaceChildren(...(observed.length ? [create("details", {}, create("summary", {text:"거래일별 상회 비율 · " + observed.length + "일"}),
@@ -171,6 +173,6 @@ export function marketAveragePanel(sessionDates) {
       create("p", {text:"당일을 포함한 연속 거래일에 체결된 종목만 비교합니다. 거래 누락·시장 변경·상장주식수 변화 또는 공표 전일비와 실제 종가 차이가 어긋나면 그 거래일부터 다시 셉니다. 비중의 분모는 각 기간의 비교 가능 종목 수이며, 같은 종가는 상회에서 제외합니다. 배당까지 반영한 수정주가와 결과가 다를 수 있습니다."}),
       create("p", {text:"거래일마다 전종목 CSV 한 개를 선택하세요. 필요 열은 basDt, 종목코드, mrktCtg, clpr, vs, trqu, lstgStCnt입니다. 기준일·코드를 대조하며 읽은 자료는 이 탭의 메모리에서만 사용합니다."})),
     create("p", {className:"meta"}, "자료: 한국주식데이터 · 원천 금융위원회 공공데이터포털. ",
-      sourceLink("원본 다운로드", "https://aikstockdata.com/download"), " · ",
+      sourceLink("원본 다운로드", "https://aikstockdata.com/downloads"), " · ",
       sourceLink("자료 이용조건", "https://aikstockdata.com/licenses/aiksd-public-1.1.txt")));
 }

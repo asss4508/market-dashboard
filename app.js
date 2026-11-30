@@ -243,6 +243,8 @@ function breadth() {
   const indices = ["equal_weight", "large_cap", "small_cap"];
   const observed = [...counts, "breadth_total", "breadth_up_pct", ...extremes];
   const scope = "코스피·코스닥·코넥스 수록 종목 · 종가 기준";
+  const kosdaqDates = new Set((findSeries("kosdaq_ecos")?.points || []).map(p => p.date));
+  const sessions = (findSeries("kospi_ecos")?.points || []).map(p => p.date).filter(day => kosdaqDates.has(day));
   const source = "한국주식데이터 집계 · 원천 금융위원회 공공데이터포털";
   const available = ids => ids.filter(id => findSeries(id)?.points?.length);
   const pending = [...average, ...indices].filter(id => !available([id]).length);
@@ -250,7 +252,7 @@ function breadth() {
     chart(spec("breadth-advance", "상승·하락·보합 종목 수", counts, { subtitle: scope, span: "span-12", allowIndexed: false, footnote: source })),
     chart(spec("breadth-share", "상승 종목 비율", ["breadth_up_pct"], { subtitle: "보합을 포함한 집계 종목 중 상승한 비율", allowIndexed: false })),
     chart(spec("breadth-high-low", "52주 신고가·신저가", extremes, { subtitle: "종가 기준 · 당일 체결 및 200거래일 이상 이력 보유 종목", allowIndexed: false })),
-    marketAveragePanel((findSeries("kospi_ecos")?.points || []).map(p => p.date)),
+    marketAveragePanel(sessions),
     available(average).length > 0 && chart(spec("breadth-ma", "이동평균 상회 비율", available(average))),
     available(indices).length > 0 && chart(spec("breadth-index", "동일가중·규모별 지수", available(indices))),
     renderAvailability("시장확산도 관측일과 수집 시각", observed, state.dashboard, {
