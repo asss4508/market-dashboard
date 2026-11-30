@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 from collect import ecos_observations
 from data_pipeline import CollectionError, Dashboard, KST
-from derivatives import derive_monthly_turnover_pcr
+from derivatives import derive_monthly_option_ratios
 
 
 class DerivativesTest(unittest.TestCase):
@@ -69,15 +69,25 @@ class DerivativesTest(unittest.TestCase):
         self.dashboard.success("index_option_call_turnover_monthly", [
             ("2026-09-30", 0), ("2026-10-31", 2.291591),
         ])
-        derive_monthly_turnover_pcr(self.dashboard)
+        derive_monthly_option_ratios(self.dashboard)
         observations = self.dashboard.observations["index_option_turnover_pcr_monthly"]
         self.assertEqual(set(observations), {"2026-10-31"})
         self.assertAlmostEqual(observations["2026-10-31"]["value"], 2630211 / 2291591, places=6)
 
         # Revised denominator zero cannot leave the older, now invalid ratio.
         self.dashboard.success("index_option_call_turnover_monthly", [("2026-10-31", 0)])
-        derive_monthly_turnover_pcr(self.dashboard)
+        derive_monthly_option_ratios(self.dashboard)
         self.assertEqual(self.dashboard.observations["index_option_turnover_pcr_monthly"], {})
+
+    def test_revised_zero_call_volume_removes_the_stored_volume_ratio(self):
+        day = "2026-10-31"
+        self.dashboard.success("index_option_put_volume_monthly", [(day, 100)])
+        self.dashboard.success("index_option_call_volume_monthly", [(day, 200)])
+        derive_monthly_option_ratios(self.dashboard)
+        self.assertEqual(self.dashboard.observations["index_option_volume_pcr_monthly"][day]["value"], 0.5)
+        self.dashboard.success("index_option_call_volume_monthly", [(day, 0)])
+        derive_monthly_option_ratios(self.dashboard)
+        self.assertEqual(self.dashboard.observations["index_option_volume_pcr_monthly"], {})
 
     def test_negative_volume_and_amount_are_rejected(self):
         for key in ("index_futures_daily_average_monthly", "index_futures_notional_monthly",

@@ -3,14 +3,15 @@
 export const PAGES = {
   overview: { label: "전체 개요", description: "지금의 시장 판단과 그 근거, 판단이 달라질 조건을 먼저 확인합니다." },
   flows: { label: "투자자 수급", description: "코스피·코스닥의 기관, 외국인, 개인 순매수 흐름과 거래대금을 비교합니다." },
-  liquidity: { label: "유동성", description: "예탁금, 신용융자, 반대매매로 시장 자금과 레버리지 흐름을 확인합니다." },
+  liquidity: { label: "유동성", description: "예탁금·신용융자와 함께 CMA 잔고, MMF 순자산총액, 광의통화 M2를 확인합니다." },
   breadth: { label: "시장확산도", description: "상승·하락 종목 수, 신고·신저가, 이동평균 상회 비율과 규모별 지수를 비교합니다." },
   valuation: { label: "밸류에이션", description: "이익과 순자산 대비 가격, 배당수익률, 이익 전망의 변화를 확인합니다." },
-  derivatives: { label: "선물·옵션", description: "코스피 200 선물, 옵션, 프로그램매매와 변동성의 흐름을 관찰합니다." },
+  derivatives: { label: "한국 선물·옵션", description: "국내 주가지수 선물·옵션의 월별 거래와 코스피 200 일별 지표의 공표 현황을 확인합니다." },
+  "us-derivatives": { label: "미국 선물·옵션", description: "S&P 500 지수옵션의 콜·풋 거래와 S&P 500·나스닥 100 선물의 주체별 포지션을 비교합니다." },
   macro: { label: "매크로", description: "환율, 국채·회사채 금리, 통화량과 주식시장의 관계를 확인합니다." },
   backtest: { label: "백테스트", description: "지표 조건이 성립한 날 이후 코스피 수익률 분포와 표본을 확인합니다." },
   etf: { label: "ETF 변화", description: "기간별 수익률을 비교하고, 각 ETF의 구성종목과 최근 편입·편출을 확인합니다." },
-  charts: { label: "전체 차트", description: "지수, 신용융자, 예탁금, 반대매매, 투자자 수급, 미국채, 환율 차트를 모았습니다." },
+  charts: { label: "전체 차트", description: "국내 지수와 수급, 환율·미국채 및 CMA·MMF·M2 등 유동성 차트를 모았습니다." },
 };
 
 export const FX = ["usdkrw", "eurkrw", "jpykrw100", "cnykrw"];

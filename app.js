@@ -1,6 +1,9 @@
 import { badge, byId, create, direction, empty, koreaDate, quantity, signed, sourceLink, timestamp, toDay, valid } from "./ui/dom.mjs";
 import { chartCard, clearSharedDate, destroyPlots } from "./ui/charts.mjs";
 import { renderEtf } from "./ui/etf.mjs";
+import { marketAveragePanel } from "./ui/breadth-ma.mjs";
+import { renderUsDerivatives, usBounds } from "./ui/us-derivatives.mjs";
+import { renderPersonalKrx } from "./ui/krx-personal.mjs";
 import { seriesFreshness } from "./ui/freshness.mjs";
 import { renderAvailability } from "./ui/availability.mjs";
 import { personalFlows } from "./ui/personal-flows.mjs";
@@ -14,6 +17,11 @@ const state = {
   dashboard: emptyDashboard, etf: null, etfReturns: null, etfOverlap: null, intraday: null, research: null, analytics: null,
   config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
 };
+const liquidityBalances = [
+  { key: "liquidity-cma", title: "CMA 계좌잔고", ids: ["cma"], subtitle: "일별 · 개인과 기관의 CMA 잔고 합계 · 조원" },
+  { key: "liquidity-mmf", title: "MMF 순자산총액", ids: ["mmf"], subtitle: "일별 · 공모·사모 단기금융펀드 · 조원" },
+  { key: "liquidity-m2", title: "광의통화 M2", ids: ["kr_m2"], subtitle: "월별 · 한국은행 원계열 평잔 · 조원" },
+];
 const allChartSpecs = [
   { key: "kospi", title: "코스피", ids: ["kospi"], technical: true },
   { key: "kosdaq", title: "코스닥", ids: ["kosdaq"], technical: true },
@@ -23,6 +31,7 @@ const allChartSpecs = [
   { key: "flow", title: "투자자별 매매동향", ids: FLOWS, cumulative: true, subtitle: "코스피+코스닥 합산 · 조회 구간 누적 순매수" },
   { key: "us10y", title: "미국 10년물 국채금리", ids: ["us10y"] },
   { key: "fx", title: "원화 환율", ids: FX, exclusive: true },
+  ...liquidityBalances,
 ];
 
 const personal = personalFlows(() => {
@@ -218,7 +227,7 @@ function liquidity() {
     chart(spec("liquidity-margin", "신용거래융자 잔고", CREDIT)),
     chart(spec("liquidity-forced", "일별 반대매매 금액", ["forced_sales"])),
     featureCharts("liquidity-leverage", "신용융자 / 투자자예탁금", ["creditDeposit"]),
-    chart(spec("liquidity-cma", "CMA·MMF 잔고", ["cma", "mmf"])),
+    ...liquidityBalances.map(chart),
     chart(spec("liquidity-kofr", "KOFR · 익일물 RP 금리", ["kr_rp"], {
       allowIndexed: false, subtitle: "국채·통안증권 담보 원화 익일물 RP 실거래 기반 · 연율",
     })),
@@ -228,35 +237,28 @@ function liquidity() {
 }
 
 function breadth() {
-  const counts = ["advancers", "decliners", "new_high52", "new_low52"];
+  const counts = ["breadth_up", "breadth_down", "breadth_flat"];
+  const extremes = ["breadth_high52", "breadth_low52"];
   const average = ["above_ma20", "above_ma60", "above_ma120", "above_ma200"];
   const indices = ["equal_weight", "large_cap", "small_cap"];
-  const cards = [
-    ["breadth-advance", "상승·하락 종목 수", counts.slice(0, 2)],
-    ["breadth-high-low", "52주 신고가·신저가", counts.slice(2)],
-    ["breadth-ma", "이동평균 상회 비율", average],
-    ["breadth-index", "동일가중·규모별 지수", indices],
-  ];
-  const prices = ["kospi_ecos", "kosdaq_ecos"].map(findSeries);
-  const datedPrices = prices.map(line => new Map((line?.points || []).map(p => [p.date, p.value])));
-  const sessions = [...new Set(datedPrices.flatMap(m => [...m.keys()]))].sort();
-  const strength = prices.map((line, index) => {
-    const points = [];
-    let run = 0;
-    for (const [i, date] of sessions.entries()) {
-      run = datedPrices.every(m => valid(m.get(date)) && m.get(date) > 0) ? run + 1 : 0;
-      points.push({ date, value: run > 20 ? (datedPrices[index].get(date) / datedPrices[index].get(sessions[i - 20]) - 1) * 100 : null });
-    }
-    return { id: "strength-" + index, label: line?.label, source: line?.source, unit: "%", points, color: index + 1 };
-  });
+  const observed = [...counts, "breadth_total", "breadth_up_pct", ...extremes];
+  const scope = "코스피·코스닥·코넥스 수록 종목 · 종가 기준";
+  const source = "한국주식데이터 집계 · 원천 금융위원회 공공데이터포털";
+  const available = ids => ids.filter(id => findSeries(id)?.points?.length);
+  const pending = [...average, ...indices].filter(id => !available([id]).length);
   return [
-    strength.every(line => line.points.some(p => valid(p.value))) && chart({ key: "breadth-markets", title: "코스피와 코스닥의 20거래일 수익률",
-      lines: strength, span: "span-12", allowIndexed: false, subtitle: "두 지수가 함께 상승하는지, 어느 시장이 앞서는지 비교합니다.",
-      footnote: "한국은행 ECOS 종가 기준입니다. 두 시장 중 한쪽의 종가가 빠진 구간은 비워 둡니다. 개별 상승 종목 수는 아래에서 별도로 확인합니다." }),
-    renderAvailability("시장확산도 · 연결에 필요한 자료", [...counts, ...average, ...indices], state.dashboard, {
-      message: "현재 공개 사이트에는 종목별 원자료가 연결되지 않았습니다. 상승·하락 종목 수는 전종목 시세가, 이동평균 상회 비율과 신고가·신저가는 당시 상장 목록과 수정주가 이력이 필요합니다. API 이용 승인과 공개 재배포 허용 범위는 별도입니다. 원자료가 연결되면 아래 지표를 계산해 표시합니다.",
+    chart(spec("breadth-advance", "상승·하락·보합 종목 수", counts, { subtitle: scope, span: "span-12", allowIndexed: false, footnote: source })),
+    chart(spec("breadth-share", "상승 종목 비율", ["breadth_up_pct"], { subtitle: "보합을 포함한 집계 종목 중 상승한 비율", allowIndexed: false })),
+    chart(spec("breadth-high-low", "52주 신고가·신저가", extremes, { subtitle: "종가 기준 · 당일 체결 및 200거래일 이상 이력 보유 종목", allowIndexed: false })),
+    marketAveragePanel((findSeries("kospi_ecos")?.points || []).map(p => p.date)),
+    available(average).length > 0 && chart(spec("breadth-ma", "이동평균 상회 비율", available(average))),
+    available(indices).length > 0 && chart(spec("breadth-index", "동일가중·규모별 지수", available(indices))),
+    renderAvailability("시장확산도 관측일과 수집 시각", observed, state.dashboard, {
+      message: "관측일은 종가 기준 거래일입니다. 원천은 통상 다음 거래일 저녁에 공개하며, 매시간 새 공표분을 확인합니다.",
     }),
-    ...cards.filter(([, , ids]) => ids.some((id) => findSeries(id)?.points?.length)).map(([key, title, ids]) => chart(spec(key, title, ids))),
+    pending.length > 0 && create("details", { className: "card card-pad span-12" },
+      create("summary", { text: "추가 지표의 자료 요건" }),
+      ...pending.map(id => create("p", {}, create("strong", { text: findSeries(id)?.label || id }), " · " + whyMissing(id)))),
   ];
 }
 
@@ -266,7 +268,32 @@ function valuations() {
   const monthlyPer = "kospi_per_monthly";
   const monthlyDividend = "kospi_dividend_monthly";
   const monthlySubtitle = "ECOS 월별 공표 · 관측일은 보고월 말일";
+  const medianPer = ["kospi_pe_ttm_median", "kosdaq_pe_ttm_median"];
+  const medianPbr = ["kospi_pb_median", "kosdaq_pb_median"];
+  const sampleText = ids => ids.map(id => {
+    const point = findSeries(id)?.points?.at(-1);
+    const basis = point?.valuationBasis;
+    return findSeries(id)?.scope + " " + (basis ? basis.sampleCount + "/" + basis.tradedCount + "종목 (" + point.date + ")" : "표본 대기");
+  }).join(" · ");
+  const estimates = [["kospi_per_price_estimate", "추정 PER", "이익을 고정하고 지수의 등락률을 월간 PER에 곱합니다."],
+    ["kospi_dividend_price_estimate", "추정 배당수익률", "배당을 고정하고 지수의 가격 배율로 월간 배당수익률을 나눕니다."]];
   return [
+    chart(spec("valuation-daily-pe", "일별 종목 TTM PER 중앙값", medianPer, {
+      subtitle: "체결 종목 중 흑자·양의 PER 표본 · " + sampleText(medianPer),
+      footnote: "각 종목의 시가총액을 최근 4분기 순이익으로 나눈 뒤 중앙값을 구합니다. 수록된 종목에 동일한 가중치를 둡니다.",
+    })),
+    chart(spec("valuation-daily-pb", "일별 종목 PBR 중앙값", medianPbr, {
+      subtitle: "체결 종목 중 양의 자본·PBR 표본 · " + sampleText(medianPbr),
+      footnote: "시가총액과 최근 정기보고서 자본총계로 계산한 종목 배수입니다. 한국주식데이터 · 금융감독원 DART · 금융위원회 공공데이터포털.",
+    })),
+    renderSeriesTable("일별 종목 배수 · 시장 지수와 별도 집계", [...medianPer, ...medianPbr], state.dashboard),
+    ...estimates.map(([id, label, formula]) => {
+      const basis = findSeries(id)?.points?.at(-1)?.valuationBasis;
+      return chart(spec("valuation-" + id, "코스피 일별 가격반영 " + label, [id], {
+        subtitle: basis ? "최근 추정의 기준월 " + basis.month.slice(0,7) + " · 기준 종가 " + quantity(basis.close, "pt") : "기준월 확인 대기",
+        footnote: formula + " 기준월 이후 이익·배당·구성 변화를 반영하지 않은 추정치입니다.",
+      }));
+    }),
     chart(spec("valuation-monthly-per", "월별 코스피 공표 PER", [monthlyPer], {
       subtitle: monthlySubtitle, footnote: "ECOS 공표값을 표시합니다. 세부 PER 산정 기준은 확인이 필요합니다.",
     })),
@@ -274,7 +301,11 @@ function valuations() {
     renderSeriesTable("코스피 월별 공표 밸류에이션", [monthlyPer, monthlyDividend], state.dashboard),
     multiples.some(id => findSeries(id)?.points?.length) && chart(spec("valuation-multiples", "PER · PBR", multiples)),
     rates.some(id => findSeries(id)?.points?.length) && chart(spec("valuation-rates", "배당수익률 · 이익 전망 변화", rates)),
-    renderSeriesTable("밸류에이션 자료", [...multiples, ...rates], state.dashboard),
+    [...multiples, ...rates].some(id => findSeries(id)?.points?.length) &&
+      renderSeriesTable("추가 밸류에이션 지표", [...multiples, ...rates].filter(id => findSeries(id)?.points?.length), state.dashboard),
+    create("details", { className: "card card-pad span-12" },
+      create("summary", { text: "공식 일별 지수 배수와 이익 전망 자료" }),
+      create("p", { text: "공식 일별 지수 PER·PBR, 12개월 선행 PER와 EPS 전망 변화는 공개 제공 가능한 시계열이 확보되면 표시합니다." })),
   ];
 }
 
@@ -302,7 +333,15 @@ function derivatives() {
     subtitle: "ECOS 월별 체결 계약 수 · 만기 구분 없이 공표",
     footnote: "관측일은 보고월 말일입니다. 미결제약정과 투자자 포지션을 뜻하지 않습니다.",
   };
+  const published = findSeries(monthlyFutures);
   return [
+    create("article", { className: "card card-pad span-12" },
+      create("h3", { text: "한국 파생상품 공표 현황" }),
+      create("p", { text: "주가지수선물 월간 거래량 기준일 " + (published?.asOf || "미확보") +
+        " · 마지막 조회 " + timestamp(published?.lastAttemptAt) + " (한국시간)" }),
+      create("p", { className: "meta" }, "국내 원천은 매시 17분에 조회하도록 예약되어 있습니다. 월간 거래량은 한국은행의 새 통계가 공표되면 바뀝니다. ",
+        sourceLink("한국은행 ECOS", published?.source?.url))),
+    renderPersonalKrx(),
     chart(spec("derivatives-monthly-futures", "월별 주가지수선물 거래량", [monthlyFutures], monthlyVolume)),
     chart(spec("derivatives-monthly-options", "월별 주가지수옵션 콜·풋 거래량", monthlyOptions, monthlyVolume)),
     chart(spec("derivatives-monthly-pcr", "월별 주가지수옵션 거래량 PCR", [monthlyPcr], {
@@ -320,9 +359,10 @@ function derivatives() {
       allowIndexed: false, subtitle: "같은 달 풋 거래대금 ÷ 콜 거래대금 · 계약 수 기준 PCR과 별도" })),
     renderSeriesTable("선물·옵션 월별 공표 자료", [monthlyFutures, ...monthlyOptions, monthlyPcr, ...monthlyAverages,
       ...monthlyAmounts, "index_futures_notional_monthly", "index_option_turnover_pcr_monthly"], state.dashboard),
-    renderAvailability("일별 선물·옵션 · 연결 상태", dailyIds, state.dashboard, {
+    create("details", { className: "card card-pad span-12" }, create("summary", { text: "공개 일별 지표의 출처와 연결 상태" }),
+      renderAvailability("일별 선물·옵션 · 연결 상태", dailyIds, state.dashboard, {
       message: "일별 미결제약정·투자자 포지션·VKOSPI에는 공개 제공이 허용된 별도 원천이 필요합니다. 위의 월별 거래 통계로 대신 계산하지 않습니다. 각 항목의 원천과 필요한 자료를 아래에 표시합니다.",
-    }),
+    })),
     ...dailyCards.filter(([, , ids]) => ids.some((id) => findSeries(id)?.points?.length)).map(([key, title, ids]) => chart(spec(key, title, ids, { allowIndexed: false }))),
   ];
 }
@@ -352,8 +392,65 @@ const pagesById = {
   overview, flows, liquidity, breadth, valuation: valuations, derivatives, macro,
   backtest: () => renderBacktest(state.research, {}, true),
   etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError, state.etfOverlap),
+  "us-derivatives": () => renderUsDerivatives(usData, usError, chart, () => loadUs(true)),
   charts: () => allChartSpecs.map(chart),
 };
+
+const HOUR = 60 * 60 * 1000;
+let usData = null, usError = null, usLoading = false, nextUsRead = 0;
+let marketLoading = false, nextMarketRead = 0, marketRefreshError = null;
+
+function readingControls() {
+  return byId("drawer").open || !byId("date-form").hidden ||
+    document.activeElement?.matches("#view input:not([type=checkbox]), #view select, #view textarea, #view [contenteditable=true]");
+}
+
+async function loadUs(force = false) {
+  if (usLoading || (!force && Date.now() < nextUsRead)) return;
+  usLoading = true;
+  const result = await fetchData("data/us-derivatives.json", data => data?.schemaVersion === 1 &&
+    ["spx_options", "sp500_futures", "nasdaq100_futures"].every(id => Array.isArray(data.series?.[id]?.points)));
+  usLoading = false;
+  if (usData && state.page === "us-derivatives" && readingControls()) return;
+  const changed = !usData || usData.attemptedAt !== result.value?.attemptedAt || usError !== result.error;
+  usData = result.value || usData;
+  usError = result.error;
+  nextUsRead = Date.now() + (result.error ? 60000 : HOUR);
+  if (state.page === "us-derivatives" && !state.busy && (changed || !usData)) {
+    updateRangeBounds();
+    renderView();
+  }
+}
+
+function dashboardFile() {
+  return fetchData("data/dashboard.json", data => data?.schemaVersion === 1 && data.series &&
+    Array.isArray(data.catalog) && Array.isArray(data.diagnostics));
+}
+
+async function refreshOpenMarket() {
+  if (state.busy || document.hidden || readingControls()) return;
+  if (state.page === "us-derivatives") void loadUs();
+  if (marketLoading || Date.now() < nextMarketRead) return;
+  marketLoading = true;
+  const result = await dashboardFile();
+  marketLoading = false;
+  if (readingControls()) return;
+  nextMarketRead = Date.now() + (result.error ? 60000 : HOUR);
+  const previousError = marketRefreshError;
+  marketRefreshError = result.error;
+  if (!result.value || result.value.generatedAt === state.dashboard.generatedAt) {
+    if (previousError !== marketRefreshError) renderDataWarnings();
+    return;
+  }
+  state.dashboard = result.value;
+  state.errors = state.errors.filter(message => !message.startsWith("dashboard.json"));
+  rebuildAnalysis();
+  renderShellData();
+  if (state.page !== "us-derivatives" && state.page !== "etf") {
+    updateRangeBounds();
+    renderView();
+  }
+}
 
 let etfLoading = false;
 async function loadEtfs() {
@@ -383,12 +480,13 @@ function renderView() {
   byId("page-description").textContent = page.description;
   panel.setAttribute("aria-labelledby", "tab-" + state.page);
   const waitingForEtfs = state.page === "etf" && etfLoading;
-  panel.setAttribute("aria-busy", String(state.busy || waitingForEtfs));
+  const waitingForUs = state.page === "us-derivatives" && usLoading && !usData;
+  panel.setAttribute("aria-busy", String(state.busy || waitingForEtfs || waitingForUs));
   byId("time-toolbar").hidden = state.page === "etf" || state.page === "backtest";
   byId("scale-mode").hidden = byId("time-toolbar").hidden;
   byId("config-open").hidden = state.page !== "overview" && state.page !== "backtest";
   byId("view-modes").hidden = byId("scale-mode").hidden && byId("config-open").hidden;
-  if (state.busy || waitingForEtfs) {
+  if (state.busy || waitingForEtfs || waitingForUs) {
     const waiting = empty(waitingForEtfs ? "운용사별 보유종목을 불러오는 중입니다." : "데이터를 불러오는 중입니다.");
     waiting.classList.add("span-12");
     panel.replaceChildren(waiting);
@@ -399,12 +497,28 @@ function renderView() {
 }
 
 function fullBounds() {
+  if (state.page === "us-derivatives") {
+    const bounds = usBounds(usData);
+    if (bounds) return bounds;
+  }
   const active = [...Object.values(state.dashboard.series), ...Object.values(personal.series || {})].filter(series => series.points.length);
   if (!active.length) return { from: koreaDate(), to: koreaDate() };
   return {
     from: active.map((line) => line.points[0].date).sort()[0],
     to: active.map((line) => line.points.at(-1).date).sort().at(-1),
   };
+}
+
+function updateRangeBounds() {
+  state.bounds = fullBounds();
+  const { from, to } = state.bounds;
+  if (state.preset || !state.range || state.range.to < from || state.range.from > to) {
+    state.preset ||= "1Y";
+    const months = presets[state.preset];
+    state.range = { from: months ? [from, monthCutoff(to, months)].sort().at(-1) : from, to };
+  } else {
+    state.range = { from: state.range.from < from ? from : state.range.from, to: state.range.to > to ? to : state.range.to };
+  }
 }
 
 function monthCutoff(end, months) {
@@ -418,9 +532,7 @@ function monthCutoff(end, months) {
 function selectRange(id) {
   if (!state.bounds) return;
   state.preset = id;
-  const { from, to } = state.bounds;
-  const dates = presets[id] ? [from, monthCutoff(to, presets[id])].sort() : [from];
-  state.range = { from: dates.at(-1), to };
+  updateRangeBounds();
   renderView();
 }
 
@@ -574,7 +686,7 @@ function freshnessNotice() {
 function renderDataWarnings() {
   const statuses = HEADLINES.map(([id]) => seriesFreshness(findSeries(id)).code);
   const attention = statuses.filter((status) => status !== "current").length;
-  const messages = [freshnessNotice(), ...state.errors].filter(Boolean);
+  const messages = [freshnessNotice(), ...state.errors, marketRefreshError && "시간별 자료 재조회가 지연되어 마지막으로 읽은 자료를 표시합니다."].filter(Boolean);
   const publication = byId("last-updated");
   publication.classList.toggle("warning-text", attention > 0 || messages.length > 0);
   const warning = byId("load-warning");
@@ -585,12 +697,15 @@ function renderDataWarnings() {
 function renderShellData() {
   byId("market-tiles").replaceChildren(...HEADLINES.map(([id, label]) => appendHeadline(id, label)));
   byId("last-updated").textContent = state.dashboard.generatedAt
-    ? "파일 생성 " + timestamp(state.dashboard.generatedAt) + " KST" : "기존 보관 자료";
+    ? "매시 17분 조회 예정 · 파일 생성 " + timestamp(state.dashboard.generatedAt) + " KST" : "기존 보관 자료";
   renderDataWarnings();
 }
 
 function selectPage(page, changeUrl) {
+  const previousPage = state.page;
   state.page = Object.hasOwn(PAGES, page) ? page : "overview";
+  if (state.page === "us-derivatives") void loadUs();
+  if (!state.busy && previousPage !== state.page && [previousPage, state.page].includes("us-derivatives")) updateRangeBounds();
   if (state.page === "flows" || state.page === "charts") void personal.refresh();
   if (state.page === "etf") void loadEtfs();
   if (changeUrl && location.hash !== "#" + state.page) history.replaceState(null, "", "#" + state.page);
@@ -703,13 +818,16 @@ async function main() {
   window.addEventListener("focus", refreshVisibleFlows);
   document.addEventListener("visibilitychange", refreshVisibleFlows);
   window.setInterval(refreshVisibleFlows, 60000);
+  window.addEventListener("focus", refreshOpenMarket);
+  document.addEventListener("visibilitychange", refreshOpenMarket);
+  window.setInterval(refreshOpenMarket, 60000);
   const [dashboard, intraday, analytics] = await Promise.all([
-    fetchData("data/dashboard.json", (data) => data?.schemaVersion === 1 && data.series && Array.isArray(data.catalog)
-      && Array.isArray(data.diagnostics)),
+    dashboardFile(),
     fetchData("data/intraday-status.json", (data) => data?.schemaVersion === 1 && typeof data.status === "string"),
     import("./lib/analytics.mjs").catch(() => null),
   ]);
   state.dashboard = dashboard.value || await loadOriginalData();
+  nextMarketRead = Date.now() + (dashboard.error ? 60000 : HOUR);
   state.intraday = intraday.value;
   state.analytics = analytics;
   state.errors = [dashboard.error && dashboard.error + " 기존 보관 자료를 표시합니다.",

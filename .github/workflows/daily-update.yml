@@ -2,12 +2,18 @@ name: Daily market data update
 
 on:
   schedule:
-    - cron: "17 7 * * *" # KST 16:17
-    - cron: "23 10 * * *" # KST 19:23
-    - cron: "41 22 * * *" # KST 07:41
-    - cron: "13 0 * * 1-5" # KST 09:13
+    # Disjoint UTC slots cover every hour, including weekends.
+    - cron: "17 7,22 * * *" # Include ETFs at 16:17 and 07:17 KST
+    - cron: "17 10 * * *" # Include ETFs at 19:17 KST
+    - cron: "17 0 * * 1-5" # Include ETFs at 09:17 KST on weekdays
+    - cron: "17 0 * * 0,6"
+    - cron: "17 1-6,8-9,11-21,23 * * *"
   workflow_dispatch:
     inputs:
+      macro_only:
+        description: "Refresh domestic macro and both derivatives markets without ETF collection"
+        type: boolean
+        default: false
       backfill:
         description: "Refresh available history from 2016"
         type: boolean
@@ -25,6 +31,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      INCLUDE_ETFS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.macro_only) || github.event.schedule == '17 7,22 * * *' || github.event.schedule == '17 10 * * *' || github.event.schedule == '17 0 * * 1-5' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,16 +62,22 @@ jobs:
           else
             python scripts/collect.py
           fi
+      - name: Refresh US futures and options disclosures
+        id: us_derivatives
+        continue-on-error: true
+        run: python scripts/collect_us_derivatives.py
       - name: Collect verified ETF portfolios
+        if: env.INCLUDE_ETFS == 'true'
         id: etf
         continue-on-error: true
         run: python scripts/collect_etf.py
       - name: Recover missing active ETF disclosures
+        if: env.INCLUDE_ETFS == 'true'
         id: etf_history
         continue-on-error: true
         env:
           BACKFILL: ${{ inputs.backfill || 'false' }}
-          EVENING_RUN: ${{ github.event.schedule == '23 10 * * *' }}
+          EVENING_RUN: ${{ github.event.schedule == '17 10 * * *' }}
         run: |
           if [ "$BACKFILL" = "true" ] || { [ "$EVENING_RUN" = "true" ] && [ "$(TZ=Asia/Seoul date +%u)" = "6" ]; }; then
             python scripts/backfill_etf_baskets.py
@@ -71,6 +85,7 @@ jobs:
             python scripts/backfill_etf_baskets.py --sessions 3
           fi
       - name: Refresh ETF performance from issuer NAVs
+        if: env.INCLUDE_ETFS == 'true'
         id: returns
         continue-on-error: true
         run: python scripts/collect_etf_returns.py
@@ -99,6 +114,7 @@ jobs:
           git pull --rebase origin "$TARGET_BRANCH"
           git push origin "HEAD:$TARGET_BRANCH"
       - uses: actions/upload-artifact@v4
+        if: env.INCLUDE_ETFS == 'true'
         with:
           name: verified-public-data
           path: data/
@@ -107,12 +123,17 @@ jobs:
         if: always()
         env:
           MARKET_OUTCOME: ${{ steps.market.outcome }}
+          US_DERIVATIVES_OUTCOME: ${{ steps.us_derivatives.outcome }}
           ETF_OUTCOME: ${{ steps.etf.outcome }}
           ETF_HISTORY_OUTCOME: ${{ steps.etf_history.outcome }}
           ETF_RETURN_OUTCOME: ${{ steps.returns.outcome }}
         run: |
           python scripts/verify_data.py --markdown >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MARKET_OUTCOME" != "success" ] || [ "$ETF_OUTCOME" != "success" ] || [ "$ETF_HISTORY_OUTCOME" != "success" ] || [ "$ETF_RETURN_OUTCOME" != "success" ]; then
-            echo "Some sources failed; dated observations are preserved. Inspect public diagnostics."
+          if [ "$MARKET_OUTCOME" != success ] || [ "$US_DERIVATIVES_OUTCOME" != success ]; then
+            echo "Market collection had source failures; inspect the dated observations and diagnostics."
+            exit 1
+          fi
+          if [ "$INCLUDE_ETFS" = true ] && [[ "$ETF_OUTCOME/$ETF_HISTORY_OUTCOME/$ETF_RETURN_OUTCOME" != success/success/success ]]; then
+            echo "ETF collection had source failures; dated observations are preserved."
             exit 1
           fi

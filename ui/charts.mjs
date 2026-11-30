@@ -276,8 +276,8 @@ function wirePlot(plot, onZoom) {
     if (!onZoom || !plot.state.zoomActive || !event.deltaY || !plot.days.length) return;
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
     const delta = Math.max(-240, Math.min(240, event.deltaY * unit));
-    const changed = zoomAt(plot, pointerDay(plot.chart, event), Math.exp(delta * 0.0025));
-    if (changed) event.preventDefault();
+    event.preventDefault();
+    zoomAt(plot, pointerDay(plot.chart, event), Math.exp(delta * 0.0025));
   }, { passive: false });
   canvas.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {

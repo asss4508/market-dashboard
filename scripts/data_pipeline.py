@@ -44,6 +44,7 @@ ECOS_BONDS = Source("한국은행 ECOS · 금융투자협회", ECOS.url, ECOS.ac
 ECOS_KOFR = Source("한국은행 ECOS · 한국예탁결제원", ECOS.url, ECOS.access, "ECOS 외부 작성 통계 · 출처 표시 및 비상업 이용")
 ECOS_CPI = Source("한국은행 ECOS · 국가데이터처", ECOS.url, ECOS.access, "ECOS 외부 작성 통계 · 출처 표시 및 비상업 이용")
 ECOS_FX = Source("한국은행 ECOS", ECOS.url, ECOS.access, "ECOS 환율 통계 · 출처 표시")
+AIK_SCREEN = Source("한국주식데이터 · 금융감독원 DART · 금융위원회", "https://aikstockdata.com/data/public/screen.json", "거래일별 종목 배수 공개 파일", "aiksd-public-1.1 · 출처 표시 및 비영리 이용")
 KOFIA = Source("금융투자협회 · 금융위원회", "https://www.data.go.kr/data/15094809/openapi.do", "공공데이터포털 Open API", "이용허락범위 제한 없음")
 KRX_ARCHIVE = Source("한국거래소 · 기존 보관 이력", "https://data.krx.co.kr/", "기존 대시보드 기록", "기존 보관 이력 · 신규 직접 수집은 재배포 권한 필요")
 KRX = Source("한국거래소", "https://data.krx.co.kr/", "공식 시세 및 통계 조회", "신규 데이터의 공개 재배포 승인 필요")
@@ -128,11 +129,22 @@ REGISTRY = {
     "kosdaq_marketcap_monthly": Indicator("코스닥 시가총액 · 월", "국내 지수", "억원", "코스닥", "ECOS 901Y014 월별 코스닥 시가총액(천원을 억원으로 변환)", ECOS_MARKET, "monthly", 45),
     "kospi_per_monthly": Indicator("코스피 공표 PER · 월", "밸류에이션", "배", "코스피", "ECOS 주요금융통계의 월별 KOSPI 주가이익비율", ECOS_MARKET, "monthly", 45, "이익 산정의 상세 기준을 확보하지 않아 TTM·12M Forward PER로 분류하지 않습니다."),
     "kospi_dividend_monthly": Indicator("코스피 배당수익률 · 월", "밸류에이션", "%", "코스피", "ECOS 주요금융통계의 월별 KOSPI 배당수익률", ECOS_MARKET, "monthly", 45),
+    "kospi_close_monthly": Indicator("코스피 월말 종가", "밸류에이션", "pt", "코스피", "ECOS 901Y014 KOSPI 종가", ECOS_MARKET, "monthly", 45),
+    "kospi_per_price_estimate": Indicator("코스피 가격반영 추정 PER", "밸류에이션", "배", "코스피", "공표 월간 PER × 당일 종가 / 기준월 종가", ECOS_MARKET, limitation="기준월 이후 이익과 구성 변화를 고정한 가격 효과 추정치입니다."),
+    "kospi_dividend_price_estimate": Indicator("코스피 가격반영 추정 배당수익률", "밸류에이션", "%", "코스피", "공표 월간 배당수익률 × 기준월 종가 / 당일 종가", ECOS_MARKET, limitation="기준월 이후 배당과 구성 변화를 고정한 가격 효과 추정치입니다."),
     "index_futures_volume_monthly": Indicator("주가지수선물 거래량 · 월", "선물옵션", "계약", "주가지수선물 합계", "ECOS 주가지수선물 거래의 월별 계약수", ECOS_MARKET, "monthly", 45, "월별 거래량이며 미결제약정·롤오버가 아닙니다. 상품별·만기별 구성은 제공되지 않습니다."),
     "index_option_call_volume_monthly": Indicator("주가지수 콜옵션 거래량 · 월", "선물옵션", "계약", "주가지수옵션 합계", "ECOS 주가지수옵션 거래의 월별 CALL 계약수", ECOS_MARKET, "monthly", 45, "월별 거래량이며 미결제약정이 아닙니다. 상품별·만기별 구성은 제공되지 않습니다."),
     "index_option_put_volume_monthly": Indicator("주가지수 풋옵션 거래량 · 월", "선물옵션", "계약", "주가지수옵션 합계", "ECOS 주가지수옵션 거래의 월별 PUT 계약수", ECOS_MARKET, "monthly", 45, "월별 거래량이며 미결제약정이 아닙니다. 상품별·만기별 구성은 제공되지 않습니다."),
     "index_option_volume_pcr_monthly": Indicator("주가지수옵션 거래량 P/C · 월", "선물옵션", "배", "주가지수옵션 합계", "같은 기준월 ECOS PUT 계약수 / CALL 계약수", ECOS_MARKET, "monthly", 45, "풋/콜 월 거래량 비율입니다. 미결제약정 비율 또는 일별 지표가 아닙니다."),
 }
+
+for market_code, market_label in (("kospi", "코스피"), ("kosdaq", "코스닥")):
+    for measure, label in (("pe_ttm", "TTM PER"), ("pb", "PBR")):
+        REGISTRY[f"{market_code}_{measure}_median"] = Indicator(
+            f"{market_label} 종목 {label} 중앙값", "밸류에이션", "배", market_label,
+            f"해당일 체결 및 유효한 양수 {label}을 가진 {market_label} 종목의 단순 중앙값",
+            AIK_SCREEN, limitation="종목당 동일 가중치이며 유효 표본의 구성은 거래일마다 바뀝니다.",
+        )
 
 
 for identifier, label, category, unit, scope, definition, limitation in (
@@ -208,6 +220,22 @@ for key in ("institution_net", "individual_net"):
         "기존 보관 일별 이력을 유지합니다. ECOS 일별 주식시장 통계에는 이 투자자 구분이 없어 "
         "새 일별 관측을 연결하지 못했습니다. ECOS 월별 공표 수급은 별도 계열로 제공합니다."
     ))
+
+
+BREADTH_SOURCE = Source("한국주식데이터 · 금융위원회 공공데이터포털", "https://aikstockdata.com/market",
+                        "공개 일별 시장 집계 · today.json", "aiksd-public-1.1 · 출처 표시 및 비영리 이용")
+for key, label, detail in (
+    ("breadth_up", "상승 종목 수", "직전 종가보다 상승한 종목"),
+    ("breadth_down", "하락 종목 수", "직전 종가보다 하락한 종목"),
+    ("breadth_flat", "보합 종목 수", "종가가 직전 종가와 같은 종목"),
+    ("breadth_total", "집계 종목 수", "공급자의 상승·하락·보합 합계"),
+    ("breadth_up_pct", "상승 종목 비율", "상승 종목 수 ÷ 보합을 포함한 집계 종목 수 × 100"),
+    ("breadth_high52", "52주 신고가 종목 수", "종가 기준, 당일 체결 및 200거래일 이상 이력"),
+    ("breadth_low52", "52주 신저가 종목 수", "종가 기준, 당일 체결 및 200거래일 이상 이력"),
+):
+    REGISTRY[key] = Indicator(label, "시장 폭", "%" if key == "breadth_up_pct" else "개",
+                              "한국주식데이터 수록 KOSPI·KOSDAQ·KONEX", detail, BREADTH_SOURCE)
+    NONNEGATIVE_SERIES.add(key)
 
 
 LEGACY_FILES = {
@@ -298,6 +326,9 @@ class Dashboard:
                 continue
             for point in series.get("points", []):
                 self.put(key, point["date"], point["value"], point["collectedAt"], point["availableAt"])
+                if (key.endswith(("_median", "_price_estimate")) and point.get("valuationBasis")
+                        and point["date"] in self.observations[key]):
+                    self.observations[key][point["date"]]["valuationBasis"] = point["valuationBasis"]
             self.attempts[key] = (series.get("lastAttemptAt"), series.get("error"))
             if key in historical_diagnostics:
                 self.diagnostics[key] = historical_diagnostics[key]

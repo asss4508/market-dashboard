@@ -9,6 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def verify():
+    us = json.loads((ROOT / 'data/us-derivatives.json').read_bytes())
+    assert us['schemaVersion'] == 1 and set(us['series']) == {'spx_options', 'sp500_futures', 'nasdaq100_futures'}
+    for key, series in us['series'].items():
+        dates = [date.fromisoformat(p['date']).isoformat() for p in series['points']]
+        assert dates == sorted(set(dates)) and series['asOf'] == (dates[-1] if dates else None), key
+        assert series['status'] in ('current', 'cached', 'unavailable') and series['sourceUrl'].startswith('https://'), key
+        for p in series['points']:
+            fields = ('callVolume', 'putVolume', 'callOi', 'putOi') if key == 'spx_options' else ('openInterest',)
+            assert all(p[name] is None or (type(p[name]) is int and p[name] >= 0) for name in fields), key
     dashboard = json.loads((ROOT / 'data/dashboard.json').read_text(encoding='utf-8'))
     count = 0
     for key, series in dashboard['series'].items():

@@ -57,6 +57,16 @@ def exercise(page):
     canvas.focus()
     page.keyboard.press("End")
     assert window()[1] == end[1] and span(window()) == span(selected)
+    page.keyboard.press("Home")
+    full = window()
+    canvas.hover()
+    y_at_limit = page.evaluate("window.scrollY")
+    page.mouse.wheel(0, 640)
+    page.wait_for_timeout(200)
+    assert window() == full and page.evaluate("window.scrollY") == y_at_limit
+    page.keyboard.press("Escape")
+    page.mouse.wheel(0, 320)
+    page.wait_for_function("(y) => window.scrollY > y", arg=y_at_limit)
     assert not errors, errors
     print("PASS", initial, zoomed, later, earlier, end, selected)
 

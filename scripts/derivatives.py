@@ -97,13 +97,12 @@ DERIVATIVE_LIMITATIONS = {
 }
 
 
-def derive_monthly_turnover_pcr(dashboard):
-    """Use only matching months; a missing/zero CALL amount has no ratio."""
-    # A later source revision to zero must also remove a previously valid ratio.
-    dashboard.observations["index_option_turnover_pcr_monthly"] = {}
-    dashboard.combine(
-        "index_option_turnover_pcr_monthly",
-        "index_option_put_turnover_monthly",
-        "index_option_call_turnover_monthly",
-        lambda put, call: put / call if call > 0 else float("nan"),
-    )
+def derive_monthly_option_ratios(dashboard):
+    """Rebuild both ratios so revised or missing inputs cannot leave stale values."""
+    for measure in ("volume", "turnover"):
+        ratio = f"index_option_{measure}_pcr_monthly"
+        dashboard.observations[ratio] = {}
+        dashboard.combine(
+            ratio, f"index_option_put_{measure}_monthly", f"index_option_call_{measure}_monthly",
+            lambda put, call: put / call if call > 0 else float("nan"),
+        )

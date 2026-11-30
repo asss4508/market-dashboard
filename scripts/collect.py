@@ -11,13 +11,15 @@ from datetime import date, timedelta
 from urllib.parse import unquote
 
 import requests
+from breadth import collect_breadth
 from requests.adapters import HTTPAdapter, Retry
 
 from data_pipeline import (
     ROOT, Dashboard, CollectionError, REGISTRY, finite_number, period_end,
 )
-from derivatives import ECOS_DERIVATIVE_SERIES, ECOS_DERIVATIVE_UNITS, derive_monthly_turnover_pcr
+from derivatives import ECOS_DERIVATIVE_SERIES, ECOS_DERIVATIVE_UNITS, derive_monthly_option_ratios
 from fsc_cds import collect as collect_fsc_cds
+from valuation import collect_screen, update_price_estimates
 
 
 ECOS_URL = "https://ecos.bok.or.kr/api/StatisticSearch"
@@ -52,6 +54,7 @@ ECOS_SERIES = {
     "kr_gdp": ("200Y104", "1400", 1000),
     "kospi_per_monthly": ("901Y014", "1110000", 1),
     "kospi_dividend_monthly": ("901Y014", "1100000", 1),
+    "kospi_close_monthly": ("901Y014", "1070000", 1),
     "index_futures_volume_monthly": ("901Y057", "S25A", 1),
     "index_option_call_volume_monthly": ("901Y058", "S26BA", 1),
     "index_option_put_volume_monthly": ("901Y058", "S26CA", 1),
@@ -157,6 +160,7 @@ def ecos_observations(client, key, token, start, end):
     rows = []
     accepted_units = {"kr_m2": "십억원", "kr_gdp": "십억원", "kr_cpi": "2020=100",
                       "kospi_per_monthly": "배", "kospi_dividend_monthly": "%",
+                      "kospi_close_monthly": "1980.01.04=100",
                       "kosdaq_marketcap_monthly": "천원",
                       "index_futures_volume_monthly": "계약",
                       "index_option_call_volume_monthly": "계약",
@@ -319,6 +323,7 @@ def safely_collect(dashboard, keys, fetch):
 
 
 def run_sources(dashboard, client, backfill):
+    collect_breadth(dashboard, client, backfill)
     ecos_key = os.environ.get("ECOS_API_KEY", "").strip()
     kofia_key = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
     end = dashboard.today
@@ -368,13 +373,15 @@ def main():
     dashboard = Dashboard()
     if not args.seed_only:
         raw_dir = ROOT / "outputs" / "raw" / dashboard.now.strftime("%Y%m%dT%H%M%S%z")
-        run_sources(dashboard, SourceClient(raw_dir), args.backfill)
+        client = SourceClient(raw_dir)
+        run_sources(dashboard, client, args.backfill)
+        collect_screen(dashboard, client)
+    update_price_estimates(dashboard)
     dashboard.combine("foreign_net_ecos", "foreign_net_kospi", "foreign_net_kosdaq", operator.add)
     dashboard.combine("kr_term_spread", "kr10y", "kr3y", basis_points)
     dashboard.combine("kr_credit_spread", "kr_aa3y", "kr3y", basis_points)
     dashboard.combine("kr_us10y_spread", "kr10y", "us10y", basis_points)
-    dashboard.combine("index_option_volume_pcr_monthly", "index_option_put_volume_monthly", "index_option_call_volume_monthly", lambda put, call: put / call if call > 0 else float("nan"))
-    derive_monthly_turnover_pcr(dashboard)
+    derive_monthly_option_ratios(dashboard)
     data = dashboard.write()
     for key in sorted(dashboard.failed_keys):
         print(f"::warning title={key}::{dashboard.diagnostics[key]['code']}")
