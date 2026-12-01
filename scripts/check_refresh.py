@@ -24,12 +24,12 @@ def attempt_time(value):
         return None
 
 
-def refresh_check(payload, now=None, not_before_hour=16):
+def refresh_check(payload, now=None, not_before_hour=16, *, cutoff=None):
     now = (now or datetime.now(KST)).astimezone(KST)
-    cutoff = now.replace(hour=not_before_hour, minute=0, second=0, microsecond=0)
-    # Before the after-close window, only require today's scheduled collection.
-    if now < cutoff:
-        cutoff = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if cutoff is None:
+        cutoff = now.replace(hour=not_before_hour, minute=0, second=0, microsecond=0)
+        if now < cutoff:
+            cutoff = now.replace(hour=0, minute=0, second=0, microsecond=0)
     latest_allowed = now + timedelta(minutes=5)
     payload = payload if isinstance(payload, dict) else {}
     series = payload.get('series')
@@ -73,6 +73,39 @@ def refresh_check(payload, now=None, not_before_hour=16):
     return result
 
 
+def all_menus_check(directory, now=None):
+    now = (now or datetime.now(KST)).astimezone(KST)
+    # Allow a late start and time to commit the collected results.
+    due = now - timedelta(minutes=25)
+    cutoff = due.replace(minute=17, second=0, microsecond=0)
+    if cutoff > due:
+        cutoff -= timedelta(hours=1)
+
+    def read(name):
+        try:
+            data = json.loads((directory / name).read_bytes())
+            return data if isinstance(data, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    market = read("dashboard.json")
+    result = refresh_check(market, now, cutoff=cutoff)
+    if result["needsRetry"]:
+        return result
+    market_series = market["series"]
+    stamps = {key: market_series.get(key, {}).get("lastAttemptAt") for key in (
+        "breadth_up", "kospi_pe_ttm_median", "kr_m2", "index_futures_volume_monthly")}
+    us = read("us-derivatives.json").get("series", {})
+    stamps.update({key: us.get(key, {}).get("checkedAt") for key in ("spx_options", "sp500_futures", "nasdaq100_futures")})
+    for name in ("etf-changes", "etf-returns", "research"):
+        stamps[name] = read(name + ".json").get("generatedAt")
+    for name, stamp in stamps.items():
+        observed = attempt_time(stamp)
+        if observed is None or not cutoff <= observed <= now + timedelta(minutes=5):
+            return {"needsRetry": True, "reason": "hourly_refresh_missing", "source": name, "lastAttemptAt": stamp}
+    return result
+
+
 def dispatch_check(payload):
     """A failed status query is unknown, not proof that no collector is running."""
     runs = payload.get('workflow_runs') if isinstance(payload, dict) else None
@@ -92,12 +125,16 @@ if __name__ == '__main__':
     parser.add_argument('file', type=Path)
     parser.add_argument('--github-output', type=Path)
     parser.add_argument('--check-runs', action='store_true', help='validate the workflow-runs API response before dispatch')
+    parser.add_argument('--all-menus', action='store_true', help='check each published data family against the most recent due hourly slot')
     args = parser.parse_args()
-    try:
-        payload = json.loads(args.file.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        payload = {}
-    result = dispatch_check(payload) if args.check_runs else refresh_check(payload)
+    if args.all_menus:
+        result = all_menus_check(args.file)
+    else:
+        try:
+            payload = json.loads(args.file.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            payload = {}
+        result = dispatch_check(payload) if args.check_runs else refresh_check(payload)
     if args.github_output:
         with args.github_output.open('a', encoding='utf-8') as stream:
             output, field = ('can_dispatch', 'canDispatch') if args.check_runs else ('needs_retry', 'needsRetry')

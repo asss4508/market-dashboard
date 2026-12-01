@@ -72,17 +72,18 @@ export function weightRange(rows) {
   return range + (rows.length > 1 ? " · " + weights.length + "/" + rows.length + "개 ETF" : "");
 }
 
+let periodPreference = "day", weekPreference = false;
 export function overlapPanel(data) {
-  let key = "day", page = 0, selected = [], search = "";
-  const alsoWeek = create("input", { type: "checkbox" });
+  let key = periodPreference, page = 0, selected = [], search = "";
+  const alsoWeek = create("input", { type: "checkbox", checked: weekPreference });
   const weekFilter = create("label", { className: "overlap-week-filter", hidden: true }, alsoWeek, "최근 1주에도 겹친 종목만");
-  alsoWeek.onchange = () => { page = 0; draw(); };
+  alsoWeek.onchange = () => { weekPreference = alsoWeek.checked; page = 0; draw(); };
   const count = create("p", { className: "overlap-count", role: "status" });
   const windowText = create("p", { className: "meta" });
   const buttons = Object.entries(periods).map(([value, name]) => {
     const button = create("button", { type: "button", text: name, "aria-pressed": String(value === key) });
     button.onclick = () => {
-      key = value; page = 0;
+      periodPreference = key = value; page = 0;
       buttons.forEach((b,i) => b.setAttribute("aria-pressed", String(Object.keys(periods)[i] === key)));
       draw();
     };

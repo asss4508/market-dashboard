@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from check_refresh import KST, REQUIRED_SERIES, dispatch_check, refresh_check
+from check_refresh import KST, REQUIRED_SERIES, all_menus_check, dispatch_check, refresh_check
 
 
 class RefreshTests(unittest.TestCase):
@@ -40,6 +40,24 @@ class RefreshTests(unittest.TestCase):
         payload['series']['monthly'] = {'asOf': '2026-09-30', 'frequency': 'monthly'}
         self.assertFalse(refresh_check(payload, self.now)['needsRetry'])
         self.assertEqual(refresh_check(payload, self.now)['lastAttemptAt'], '2026-11-27T16:17:00+09:00')
+
+    def test_hourly_watchdog_checks_etf_and_derivatives_independently(self):
+        stamp = '2026-11-27T22:18:00+09:00'
+        market = self.payload(stamp)
+        for key in ('breadth_up', 'kospi_pe_ttm_median', 'kr_m2', 'index_futures_volume_monthly'):
+            market['series'][key] = {'lastAttemptAt': stamp}
+        us = {'series': {key: {'checkedAt': stamp} for key in ('spx_options', 'sp500_futures', 'nasdaq100_futures')}}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def save(name, data):
+                (root / (name + '.json')).write_text(json.dumps(data), encoding='utf-8')
+            save('dashboard', market)
+            save('us-derivatives', us)
+            for name in ('etf-changes', 'etf-returns', 'research'):
+                save(name, {'generatedAt': stamp})
+            self.assertFalse(all_menus_check(root, self.now)['needsRetry'])
+            save('etf-returns', {'generatedAt': '2026-11-27T20:19:00+09:00'})
+            self.assertEqual(all_menus_check(root, self.now)['source'], 'etf-returns')
 
     def test_absent_invalid_future_and_previous_day_attempts_are_retried(self):
         for stamp in (None, '', '2026-11-27T19:23:00', '2026-11-26T23:30:00+09:00',

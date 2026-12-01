@@ -2,12 +2,9 @@ name: Daily market data update
 
 on:
   schedule:
-    # Disjoint UTC slots cover every hour, including weekends.
-    - cron: "17 7,22 * * *" # Include ETFs at 16:17 and 07:17 KST
-    - cron: "17 10 * * *" # Include ETFs at 19:17 KST
-    - cron: "17 0 * * 1-5" # Include ETFs at 09:17 KST on weekdays
-    - cron: "17 0 * * 0,6"
-    - cron: "17 1-6,8-9,11-21,23 * * *"
+    # Each slot runs every collector. The 19:17 KST slot also repairs the weekly archive on Saturday.
+    - cron: "17 0-9,11-23 * * *"
+    - cron: "17 10 * * *"
   workflow_dispatch:
     inputs:
       macro_only:
@@ -32,11 +29,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      INCLUDE_ETFS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.macro_only) || github.event.schedule == '17 7,22 * * *' || github.event.schedule == '17 10 * * *' || github.event.schedule == '17 0 * * 1-5' }}
+      INCLUDE_ETFS: ${{ github.event_name != 'workflow_dispatch' || !inputs.macro_only }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -114,7 +112,7 @@ jobs:
           git pull --rebase origin "$TARGET_BRANCH"
           git push origin "HEAD:$TARGET_BRANCH"
       - uses: actions/upload-artifact@v4
-        if: env.INCLUDE_ETFS == 'true'
+        if: github.event_name == 'workflow_dispatch' && !inputs.macro_only
         with:
           name: verified-public-data
           path: data/

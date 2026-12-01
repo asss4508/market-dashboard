@@ -1,7 +1,7 @@
-name: Retry a missed daily collection
+name: Retry a missed hourly collection
 on:
   schedule:
-    - cron: "47 13 * * *" # KST 22:47
+    - cron: "47 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -17,23 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check_refresh.py
+            /data/dashboard.json
+            /data/research.json
+            /data/us-derivatives.json
+            /data/etf-changes.json
+            /data/etf-returns.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check the last recorded collection
         id: freshness
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          if ! timeout 30s gh api "repos/$REPOSITORY/contents/data/dashboard.json" \
-            --method GET -f ref="$DEFAULT_BRANCH" -H 'Accept: application/vnd.github.raw+json' \
-            > "$RUNNER_TEMP/market-refresh.json" 2> "$RUNNER_TEMP/market-refresh-fetch-error.txt"; then
-            echo '{}' > "$RUNNER_TEMP/market-refresh.json"
-            echo '::warning::Latest collection metadata could not be fetched; freshness is unknown.'
-          fi
-          python scripts/check_refresh.py "$RUNNER_TEMP/market-refresh.json" --github-output "$GITHUB_OUTPUT"
+        run: python scripts/check_refresh.py data --all-menus --github-output "$GITHUB_OUTPUT"
       - name: Check whether the daily collector is already active
         id: collector
         if: steps.freshness.outputs.needs_retry == 'true'

@@ -401,10 +401,22 @@ const pagesById = {
 const HOUR = 60 * 60 * 1000;
 let usData = null, usError = null, usLoading = false, nextUsRead = 0;
 let marketLoading = false, nextMarketRead = 0, marketRefreshError = null;
+let etfLoading = false, nextEtfRead = 0;
 
-function readingControls() {
-  return byId("drawer").open || !byId("date-form").hidden ||
-    document.activeElement?.matches("#view input:not([type=checkbox]), #view select, #view textarea, #view [contenteditable=true]");
+function refreshCurrentView() {
+  const panel = byId("view");
+  const active = document.activeElement;
+  const editable = panel.contains(active) && active.matches("input:not([type=file]),select,textarea");
+  const index = editable ? [...panel.querySelectorAll("input:not([type=file]),select,textarea")].indexOf(active) : -1;
+  const cursor = editable && active.selectionStart != null ? [active.selectionStart, active.selectionEnd] : null;
+  renderView();
+  if (index >= 0) {
+    const replacement = panel.querySelectorAll("input:not([type=file]),select,textarea")[index];
+    if (replacement?.type === active.type && replacement.getAttribute("aria-label") === active.getAttribute("aria-label")) {
+      replacement.focus({ preventScroll: true });
+      if (cursor) replacement.setSelectionRange(...cursor);
+    }
+  }
 }
 
 async function loadUs(force = false) {
@@ -413,14 +425,13 @@ async function loadUs(force = false) {
   const result = await fetchData("data/us-derivatives.json", data => data?.schemaVersion === 1 &&
     ["spx_options", "sp500_futures", "nasdaq100_futures"].every(id => Array.isArray(data.series?.[id]?.points)));
   usLoading = false;
-  if (usData && state.page === "us-derivatives" && readingControls()) return;
   const changed = !usData || usData.attemptedAt !== result.value?.attemptedAt || usError !== result.error;
   usData = result.value || usData;
   usError = result.error;
   nextUsRead = Date.now() + (result.error ? 60000 : HOUR);
   if (state.page === "us-derivatives" && !state.busy && (changed || !usData)) {
     updateRangeBounds();
-    renderView();
+    refreshCurrentView();
   }
 }
 
@@ -430,47 +441,65 @@ function dashboardFile() {
 }
 
 async function refreshOpenMarket() {
-  if (state.busy || document.hidden || readingControls()) return;
+  if (state.busy || document.hidden) return;
   if (state.page === "us-derivatives") void loadUs();
+  if (state.page === "etf") void loadEtfs();
   if (marketLoading || Date.now() < nextMarketRead) return;
   marketLoading = true;
-  const result = await dashboardFile();
+  const [result, intraday] = await Promise.all([dashboardFile(), intradayFile()]);
   marketLoading = false;
-  if (readingControls()) return;
-  nextMarketRead = Date.now() + (result.error ? 60000 : HOUR);
+  nextMarketRead = Date.now() + (result.error || intraday.error ? 60000 : HOUR);
   const previousError = marketRefreshError;
-  marketRefreshError = result.error;
-  if (!result.value || result.value.generatedAt === state.dashboard.generatedAt) {
-    if (previousError !== marketRefreshError) renderDataWarnings();
-    return;
+  marketRefreshError = result.error || intraday.error;
+  const availabilityChanged = intraday.value && JSON.stringify(state.intraday) !== JSON.stringify(intraday.value);
+  if (intraday.value) {
+    state.intraday = intraday.value;
+    state.errors = state.errors.filter(message => !message.startsWith("intraday-status.json"));
   }
-  state.dashboard = result.value;
-  state.errors = state.errors.filter(message => !message.startsWith("dashboard.json"));
-  rebuildAnalysis();
-  renderShellData();
-  if (state.page !== "us-derivatives" && state.page !== "etf") {
+  const marketChanged = result.value && result.value.generatedAt !== state.dashboard.generatedAt;
+  if (marketChanged) {
+    state.dashboard = result.value;
+    state.errors = state.errors.filter(message => !message.startsWith("dashboard.json"));
+    rebuildAnalysis();
+    renderShellData();
+  } else {
+    if (previousError !== marketRefreshError) renderDataWarnings();
+  }
+  if ((availabilityChanged || marketChanged || previousError !== marketRefreshError) &&
+      byId("drawer").open && byId("dialog-title").textContent === "데이터 상태") openStatus();
+  if (marketChanged && state.page !== "us-derivatives" && state.page !== "etf") {
     updateRangeBounds();
-    renderView();
+    refreshCurrentView();
   }
 }
 
-let etfLoading = false;
+function intradayFile() {
+  return fetchData("data/intraday-status.json", data => data?.schemaVersion === 1 && typeof data.status === "string");
+}
+
 async function loadEtfs() {
-  if (etfLoading || (state.etf && state.etfReturns && state.etfOverlap)) return;
+  if (etfLoading || Date.now() < nextEtfRead) return;
   etfLoading = true;
   const [result, performance, overlap] = await Promise.all([
-    state.etf ? { value: state.etf } : fetchData("data/etf-changes.json", data => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
-    state.etfReturns ? { value: state.etfReturns } : fetchData("data/etf-returns.json", data => data?.schemaVersion === 1 && data.funds && typeof data.funds === "object"),
-    state.etfOverlap ? { value: state.etfOverlap } : fetchData("data/etf-overlap.json", data =>
+    fetchData("data/etf-changes.json", data => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
+    fetchData("data/etf-returns.json", data => data?.schemaVersion === 1 && data.funds && typeof data.funds === "object"),
+    fetchData("data/etf-overlap.json", data =>
       data?.schemaVersion === 1 && ["day", "week", "month"].every(key => Array.isArray(data.periods?.[key]?.items))),
   ]);
-  state.etfReturns = performance.value;
-  state.etfOverlap = overlap.value;
+  const error = [result.error, performance.error, overlap.error].filter(Boolean).join(" ") || null;
+  nextEtfRead = Date.now() + (error ? 60000 : HOUR);
+  let changed = error !== state.etfError || !state.etf;
+  if (!error || !state.etf || !state.etfReturns || !state.etfOverlap) {
+    for (const [key, file] of [["etf", result], ["etfReturns", performance], ["etfOverlap", overlap]]) {
+      if (!file.value) continue;
+      changed ||= JSON.stringify(state[key]) !== JSON.stringify(file.value);
+      state[key] = file.value;
+    }
+  }
   state.etfReturnsError = performance.error;
-  state.etf = result.value;
-  state.etfError = result.error;
+  state.etfError = error;
   etfLoading = false;
-  if (state.page === "etf") renderView();
+  if (state.page === "etf" && changed) refreshCurrentView();
 }
 
 function renderView() {
@@ -481,7 +510,7 @@ function renderView() {
   byId("page-title").textContent = page.label;
   byId("page-description").textContent = page.description;
   panel.setAttribute("aria-labelledby", "tab-" + state.page);
-  const waitingForEtfs = state.page === "etf" && etfLoading;
+  const waitingForEtfs = state.page === "etf" && etfLoading && !state.etf;
   const waitingForUs = state.page === "us-derivatives" && usLoading && !usData;
   panel.setAttribute("aria-busy", String(state.busy || waitingForEtfs || waitingForUs));
   byId("time-toolbar").hidden = state.page === "etf" || state.page === "backtest";
@@ -664,9 +693,21 @@ function renderMethods() {
 }
 
 function openStatus() {
+  const body = byId("dialog-body");
+  const reopen = byId("drawer").open && byId("dialog-title").textContent === "데이터 상태";
+  const search = reopen ? body.querySelector("input[type=search]")?.value : "";
+  const scope = reopen ? body.querySelector("select")?.value : "";
+  const focusTag = reopen && body.contains(document.activeElement) ? document.activeElement.tagName : "";
   openDialog("데이터 상태", renderStatus(state.dashboard, {
-    errors: state.errors, intraday: state.intraday, freshness: freshnessNotice(),
+    errors: [...state.errors, marketRefreshError].filter(Boolean), intraday: state.intraday, freshness: freshnessNotice(),
   }));
+  if (reopen) {
+    const field = body.querySelector("input"), select = body.querySelector("select");
+    field.value = search || "";
+    select.value = scope || "";
+    field.dispatchEvent(new Event("input"));
+    if (focusTag === "INPUT" || focusTag === "SELECT") (focusTag === "INPUT" ? field : select).focus({ preventScroll: true });
+  }
 }
 
 const koreaCalendar = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" });
@@ -710,6 +751,7 @@ function selectPage(page, changeUrl) {
   if (!state.busy && previousPage !== state.page && [previousPage, state.page].includes("us-derivatives")) updateRangeBounds();
   if (state.page === "flows" || state.page === "charts") void personal.refresh();
   if (state.page === "etf") void loadEtfs();
+  if (!state.busy) void refreshOpenMarket();
   if (changeUrl && location.hash !== "#" + state.page) history.replaceState(null, "", "#" + state.page);
   for (const tab of byId("navigation").children) {
     const active = tab.dataset.page === state.page;
@@ -825,11 +867,11 @@ async function main() {
   window.setInterval(refreshOpenMarket, 60000);
   const [dashboard, intraday, analytics] = await Promise.all([
     dashboardFile(),
-    fetchData("data/intraday-status.json", (data) => data?.schemaVersion === 1 && typeof data.status === "string"),
+    intradayFile(),
     import("./lib/analytics.mjs").catch(() => null),
   ]);
   state.dashboard = dashboard.value || await loadOriginalData();
-  nextMarketRead = Date.now() + (dashboard.error ? 60000 : HOUR);
+  nextMarketRead = Date.now() + (dashboard.error || intraday.error ? 60000 : HOUR);
   state.intraday = intraday.value;
   state.analytics = analytics;
   state.errors = [dashboard.error && dashboard.error + " 기존 보관 자료를 표시합니다.",

@@ -44,6 +44,42 @@ def check(page, url, records):
     assert not errors, errors
 
 
+def check_hourly_etf_and_status(page, url, root):
+    files = ["etf-changes.json", "etf-returns.json", "etf-overlap.json"]
+    reads = []
+    page.on("request", lambda request: reads.append(request.url.rsplit("/", 1)[-1]))
+    page.clock.install()
+    page.goto(url + "/#etf", wait_until="networkidle")
+    query = page.get_by_role("searchbox", name="순위에서 ETF 검색")
+    query.fill("TIME")
+    month = page.locator(".etf-overlap").get_by_role("button", name="1달", exact=True)
+    month.click()
+    portfolio = json.loads((root / "data/etf-changes.json").read_bytes())
+    portfolio["generatedAt"] = "2025-03-01T00:01:02Z"
+    page.route("**/data/etf-changes.json", lambda route: route.fulfill(json=portfolio))
+    page.clock.fast_forward(61 * 60000)
+    expect(page.locator(".etf-overview .card-head")).to_contain_text("2025. 03. 01.")
+    expect(query).to_have_value("TIME")
+    expect(month).to_have_attribute("aria-pressed", "true")
+    assert all(reads.count(name) >= 2 for name in files)
+    page.get_by_role("tab", name="백테스트").click()
+    page.get_by_role("button", name="데이터 상태", exact=True).click()
+    where = page.get_by_role("searchbox", name="지표 검색")
+    where.fill("코스피")
+    availability = {"schemaVersion": 1, "status": "missing", "message": "fixture: refreshed availability"}
+    page.route("**/data/intraday-status.json", lambda route: route.fulfill(json=availability))
+    page.clock.fast_forward(61 * 60000)
+    expect(page.get_by_role("dialog")).to_contain_text(availability["message"])
+    expect(where).to_have_value("코스피")
+    page.get_by_role("button", name="닫기", exact=True).click()
+    before = reads.count(files[0])
+    page.get_by_role("tab", name="ETF 변화").click()
+    page.wait_for_load_state("networkidle")
+    assert reads.count(files[0]) == before + 1
+    expect(query).to_have_value("TIME")
+    expect(month).to_have_attribute("aria-pressed", "true")
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     handler = functools.partial(SimpleHTTPRequestHandler, directory=str(root))
@@ -52,6 +88,8 @@ if __name__ == "__main__":
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with p.chromium.launch(executable_path=os.getenv("CHART_TEST_CHROMIUM")) as browser:
-                check(browser.new_page(), f"http://127.0.0.1:{server.server_port}", records)
+                url = f"http://127.0.0.1:{server.server_port}"
+                check(browser.new_page(), url, records)
+                check_hourly_etf_and_status(browser.new_page(), url, root)
         finally:
             server.shutdown()

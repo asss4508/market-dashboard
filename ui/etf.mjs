@@ -120,6 +120,7 @@ export function renderEtf(data, fetchError, returns, returnsError, overlap) {
       metrics("두 날짜 비교 가능", comparable.length + "개"),
       metrics("최신 비교 기준일", comparable.map(fund => fund.comparison.to).sort().at(-1) || "자료 대기")));
   const failed = funds.map(fund => etfCheck(fund, issuesById.get(fund.id))).filter(check => check.failed);
+  if (fetchError) overview.append(create("p", { className: "notice warning", text: fetchError + " 마지막으로 읽은 자료를 표시합니다." }));
   if (failed.length) overview.append(create("p", { className: "meta etf-refresh-note",
     text: "이번 공시 조회 실패 " + failed.length + "개 ETF · 이 중 " + failed.filter(check => check.sameDate).length
       + "개는 조회 대상일의 전체 보유내역을 이미 보관하고 있습니다." }));
