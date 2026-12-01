@@ -29,6 +29,10 @@ class ReturnTests(unittest.TestCase):
         self.assertEqual(refreshed["asOf"], dates[3])
         self.assertEqual(refreshed["funds"]["a"]["status"], "cached")
         self.assertEqual(refreshed["alternateDates"][dates[1]]["funds"]["a"]["asOf"], dates[1])
+        lagging = {"a": (dates[1], {dates[1]: 10}), "b": histories["b"]}
+        same = snapshots(dates, lagging, {}, refreshed, universe)
+        self.assertEqual(same["asOf"], dates[3])
+        self.assertEqual(same["funds"]["a"]["error"], "older_disclosure")
 
     def test_inception_exact_date_short_history_and_possible_unit_change(self):
         sessions = ["2026-01-05", "2026-06-19", "2026-06-22", "2026-06-23"]

@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from build_etf_overlap import basket, build, prior_month, security_key
+from build_etf_overlap import basket, build, issuer_session, prior_month, security_key
 
 
 DAYS = ["2026-10-27", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30"]
@@ -16,6 +16,18 @@ def row(q, w=1):
 
 
 class OverlapTest(unittest.TestCase):
+    def test_intraday_requires_two_issuers_and_immediately_adjacent_baskets(self):
+        pair = {"strategy": "액티브", "latest": {"complete": True, "date": "2026-12-01"},
+                "previous": {"complete": True, "date": "2026-11-30"}}
+        rows = [dict(pair, issuer="A"), dict(pair, issuer="B")]
+        self.assertEqual(issuer_session(rows, "2026-11-30", "2026-12-01"), "2026-12-01")
+        for series, close, publication in [
+            ([rows[0], rows[0]], "2026-11-30", "2026-12-01"),
+            (rows, "2026-11-30", "2026-11-30"),
+            (rows, "2026-11-27", "2026-12-01"),
+        ]:
+            self.assertIsNone(issuer_session(series, close, publication))
+
     def setUp(self):
         self.funds = [fund("111110", "A"), fund("111120", "A"), fund("222220", "B"),
                       fund("333330", "C"), fund("444440", "P", "패시브")]

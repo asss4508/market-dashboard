@@ -67,6 +67,13 @@ def verify():
         verify_return_window(snapshot, etfs['etfs'], returns['marketSession'])
     overlap = json.loads((ROOT / 'data/etf-overlap.json').read_bytes())
     sessions = [p['date'] for p in dashboard['series']['kospi_ecos']['points']]
+    if overlap.get('sessionBasis') == 'issuer_disclosures' and overlap.get('asOf') not in sessions:
+        from build_etf_overlap import issuer_session
+        from datetime import datetime, timedelta, timezone
+        collection_day = datetime.fromisoformat(etfs['generatedAt']).astimezone(timezone(timedelta(hours=9))).date().isoformat()
+        provisional = issuer_session(etfs['etfs'], sessions[-1], collection_day)
+        assert provisional and overlap['asOf'] == provisional, 'ETF overlapping basket date evidence'
+        sessions = [*sessions, provisional]
     verify_overlap(overlap, etfs['etfs'], sessions)
     return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked,
             'overlapSecurities': {key: len(period['items']) for key, period in overlap['periods'].items()}}

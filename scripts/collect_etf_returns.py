@@ -181,8 +181,9 @@ def snapshots(sessions, fetched, errors, prior, universe=FUNDS):
             last_index = bisect_right(valid_dates, as_of) - 1
             last = valid_dates[last_index] if last_index >= 0 else None
             cached_date = max((d for d in previous_rows if d <= as_of), default=None)
-            if fund in errors and cached_date:
-                row = {**previous_rows[cached_date], "status": "cached", "error": errors[fund]}
+            if cached_date and (fund in errors or not last or cached_date > last):
+                row = {**previous_rows[cached_date], "status": "cached",
+                       "error": errors.get(fund, "older_disclosure")}
             else:
                 row = {"sourceName": issuer, "sourceUrl": url, "asOf": last, "listingDate": listing,
                        "status": "current" if last == as_of else "delayed" if last else "unavailable",

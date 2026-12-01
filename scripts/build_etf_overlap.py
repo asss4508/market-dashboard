@@ -5,7 +5,7 @@ import math
 import re
 from bisect import bisect_right
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -192,9 +192,29 @@ def build(funds, calendar_days, load):
             "verifiedIdentifiers": {"source": IDENTIFIER_SOURCE, "verifiedOn": "2026-11-30", "listings": identifiers}}
 
 
+def issuer_session(funds, last_close, collected_day):
+    """Accept only the immediately following weekday with two independently dated consecutive issuer disclosures."""
+    if not last_close:
+        return None
+    candidate = date.fromisoformat(last_close) + timedelta(days=1)
+    while candidate.weekday() >= 5:
+        candidate += timedelta(days=1)
+    if candidate.isoformat() > collected_day:
+        return None
+    proof = set()
+    for fund in funds:
+        latest, previous = fund.get("latest") or {}, fund.get("previous") or {}
+        if (fund.get("strategy") == "액티브" and fund.get("issuer") and latest.get("complete") is True
+                and previous.get("complete") is True and previous.get("date") == last_close
+                and latest.get("date") == candidate.isoformat()):
+            proof.add(fund["issuer"])
+    return candidate.isoformat() if len(proof) >= 2 else None
+
+
 def collect(root):
     data = root / "data"
-    funds = json.loads((data / "etf-changes.json").read_bytes())["etfs"]
+    disclosure = json.loads((data / "etf-changes.json").read_bytes())
+    funds = disclosure["etfs"]
     sessions = json.loads((data / "dashboard.json").read_bytes())["series"]["kospi_ecos"]["points"]
     paths = {}
     for fund in funds:
@@ -210,7 +230,20 @@ def collect(root):
         path = paths.get((ticker, day))
         return basket(json.loads(path.read_bytes()), day) if path else None
 
-    return build(funds, [p["date"] for p in sessions if valid_number(p.get("value")) and p["value"] > 0], load)
+    days = [p["date"] for p in sessions if valid_number(p.get("value")) and p["value"] > 0]
+    kst = timezone(timedelta(hours=9))
+    publication_day = min(datetime.fromisoformat(disclosure["generatedAt"]).astimezone(kst).date(),
+                          datetime.now(kst).date())
+    candidate = issuer_session(funds, days[-1] if days else None, publication_day.isoformat())
+    if candidate:
+        # The basket date may be available during the session, before ECOS
+        # publishes an index close. Never use it for NAV performance windows.
+        import exchange_calendars
+        if exchange_calendars.get_calendar("XKRX").is_session(candidate):
+            days.append(candidate)
+    result = build(funds, days, load)
+    result["sessionBasis"] = "issuer_disclosures" if candidate and result["asOf"] == candidate else "ecos"
+    return result
 
 
 if __name__ == "__main__":

@@ -110,8 +110,9 @@ export function overlapPanel(data) {
     const observed = coverage.filter(c => c.observedPairs > 0);
     const managers = new Set(observed.map(c => funds.get(c.ticker).issuer));
     const numPairs = observed.reduce((n, c) => n + c.observedPairs, 0);
+    const basis = data?.sessionBasis === "issuer_disclosures" ? "운용사 당일 구성종목 공시 기준 · 종가 발표 전 반영 가능" : "ECOS 거래일과 운용사 구성종목 공시 기준";
     windowText.textContent = period?.from && period.to ? period.from + " → " + period.to +
-      " · 두 운용사 이상에서 연속 거래일 공시를 확인한 최근 날짜 기준. 1주일은 최근 7일, 1달은 최근 1개월입니다." : "해당 기간 공시 대기";
+      " · " + basis + ". 1주일은 최근 7일, 1달은 최근 1개월입니다." : "해당 기간 공시 대기";
     count.textContent = "공통 종목 " + items.length + "개 · 관측 운용사 " + managers.size + "곳 · 비교 가능한 ETF " + observed.length + "개 / 선택 " + funds.size + "개" +
       (period && numPairs < funds.size * pairs ? " · 일부 거래일 공시 미확보" : "");
     coverageDetails.hidden = !period || !funds.size;

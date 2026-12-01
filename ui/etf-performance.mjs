@@ -75,8 +75,12 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
   for (const [day, snapshot] of Object.entries(base?.alternateDates || {})) {
     if (iso(day) && day === snapshot?.asOf && day !== base.asOf && snapshot.funds && snapshot.windows) dates.set(day, snapshot);
   }
+  const latestRankedDate = [...dates.keys()].sort().reverse().find(day => {
+    const snapshot = dates.get(day);
+    return rankedPeriod(funds, snapshot, "week", comparisonWindow(snapshot, "week")).ordered.length > 0;
+  }) || base?.asOf || "";
   if (!selected.pinnedDate || !dates.has(selected.asOf)) {
-    selected.asOf = base?.asOf || "";
+    selected.asOf = latestRankedDate;
     selected.pinnedDate = false;
   }
   const keys = ["week", "month", "year", ...(base?.marketSession > "2026-12-31" ? ["ytd"] : []), "year2026", "inception"];
@@ -93,7 +97,7 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
     datePicker.append(create("option", { value: day, text: label }));
   }
   datePicker.value = selected.asOf;
-  datePicker.onchange = () => { selected.asOf = datePicker.value; selected.pinnedDate = selected.asOf !== base.asOf; update(); };
+  datePicker.onchange = () => { selected.asOf = datePicker.value; selected.pinnedDate = selected.asOf !== latestRankedDate; update(); };
   const heading = create("div", { className: "ep-heading" }, create("div", {},
     create("h3", { text: "ETF 수익률 순위" }),
     create("p", { className: "meta", text: "분배금을 제외한 기준가격(NAV) 등락률입니다. 기간을 눌러 정렬하고 ETF 이름에 마우스를 올려 보유종목을 확인하세요." })),

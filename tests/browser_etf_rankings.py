@@ -16,6 +16,14 @@ def check(page, url, root):
     grid = page.locator(".ep-table")
     rows = grid.locator(":scope > tbody > tr")
     expect(rows).to_have_count(len(funds))
+    picker = page.get_by_role("combobox", name="수익률 비교일")
+    snapshots = [returns, *returns["alternateDates"].values()]
+    ranked_dates = [s["asOf"] for s in snapshots if any(
+        f.get("status") in ("current", "cached") and f.get("asOf") == s["asOf"] and
+        f["periods"]["week"]["end"] == s["asOf"] and f["periods"]["week"]["value"] is not None
+        for f in s["funds"].values())]
+    expect(picker).to_have_value(max(ranked_dates))
+    picker.select_option(returns["asOf"])
     for label, key in [("1개월", "month"), ("1년", "year"), ("2026년", "year2026"), ("상장 이후", "inception"), ("1주", "week")]:
         w = returns["windows"][key]
         expected = {}
@@ -31,7 +39,6 @@ def check(page, url, root):
             names = rows.locator(".etf-holdings-trigger").all_text_contents()
             values = [expected[name] for name in names[:len(expected)]]
             assert values == sorted(expected.values(), reverse=not ascending), (key, ascending)
-    picker = page.get_by_role("combobox", name="수익률 비교일")
     for snapshot in [*returns["alternateDates"].values(), returns]:
         picker.select_option(snapshot["asOf"])
         eligible = sum(p["periods"]["week"]["end"] == snapshot["asOf"] and p["periods"]["week"]["value"] is not None
