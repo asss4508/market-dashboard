@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-02",
+  "collectedAt": "2026-12-02T08:07:09+09:00",
+  "complete": true,
+  "totalRows": 33,
+  "revisionHash": "2485fa9ecf6a06e79bfc7a5ccd86c84841135d7261f26ed87e40f50784758eef",
+  "holdings": [
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "quantity": 24.0,
+      "marketValue": 30240000.0,
+      "weightPct": 4.27,
+      "assetType": "security"
+    },
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "quantity": 182.0,
+      "marketValue": 35162400.0,
+      "weightPct": 4.96,
+      "assetType": "security"
+    },
+    {
+      "code": "036930",
+      "name": "주성엔지니어링",
+      "quantity": 106.0,
+      "marketValue": 17352200.0,
+      "weightPct": 2.45,
+      "assetType": "security"
+    },
+    {
+      "code": "095610",
+      "name": "테스",
+      "quantity": 240.0,
+      "marketValue": 21840000.0,
+      "weightPct": 3.08,
+      "assetType": "security"
+    },
+    {
+      "code": "285A JP Equity",
+      "name": "Kioxia Holdings Corp",
+      "quantity": 122.73,
+      "marketValue": 9662929.0,
+      "weightPct": 1.36,
+      "assetType": "security"
+    },
+    {
+      "code": "5016 JP Equity",
+      "name": "JX Advanced Metals Corp",
+      "quantity": 284.09,
+      "marketValue": 4881663.0,
+      "weightPct": 0.69,
+      "assetType": "security"
+    },
+    {
+      "code": "5801 JP Equity",
+      "name": "Furukawa Electric Co Ltd",
+      "quantity": 306.82,
+      "marketValue": 5171760.0,
+      "weightPct": 0.73,
+      "assetType": "security"
+    },
+    {
+      "code": "6762 JP Equity",
+      "name": "TDK",
+      "quantity": 849.32,
+      "marketValue": 17340634.0,
+      "weightPct": 2.45,
+      "assetType": "security"
+    },
+    {
+      "code": "6981 JP Equity",
+      "name": "MURATA MFG CO",
+      "quantity": 300.0,
+      "marketValue": 13381996.0,
+      "weightPct": 1.89,
+      "assetType": "security"
+    },
+    {
+      "code": "AMAT US Equity",
+      "name": "APPLIED MATERIALS INC",
+      "quantity": 30.68,
+      "marketValue": 13492282.0,
+      "weightPct": 1.9,
+      "assetType": "security"
+    },
+    {
+      "code": "AMD US Equity",
+      "name": "ADVANCED MICRO DEVICES",
+      "quantity": 63.18,
+      "marketValue": 35840690.0,
+      "weightPct": 5.06,
+      "assetType": "security"
+    },
+    {
+      "code": "ARM US Equity",
+      "name": "ARM Holdings PLC",
+      "quantity": 106.14,
+      "marketValue": 24113676.0,
+      "weightPct": 3.4,
+      "assetType": "security"
+    },
+    {
+      "code": "ARQQ US Equity",
+      "name": "Arqit Quantum Inc",
+      "quantity": 530.45,
+      "marketValue": 11494042.0,
+      "weightPct": 1.62,
+      "assetType": "security"
+    },
+    {
+      "code": "AVGO US Equity",
+      "name": "BROADCOM LTD",
+      "quantity": 84.32,
+      "marketValue": 36262172.0,
+      "weightPct": 5.12,
+      "assetType": "security"
+    },
+    {
+      "code": "BTQ US Equity",
+      "name": "BTQ Technologies Corp",
+      "quantity": 7188.64,
+      "marketValue": 17731111.0,
+      "weightPct": 2.5,
+      "assetType": "security"
+    },
+    {
+      "code": "CASH00000001",
+      "name": "설정현금액",
+      "quantity": 716520494.0,
+      "marketValue": 716520494.0,
+      "weightPct": null,
+      "assetType": "settlement"
+    },
+    {
+      "code": "GOOG US Equity",
+      "name": "ALPHABET INC-CL C",
+      "quantity": 37.27,
+      "marketValue": 14420860.0,
+      "weightPct": 2.03,
+      "assetType": "security"
+    },
+    {
+      "code": "GOOGL US Equity",
+      "name": "ALPHABET INC-CL A",
+      "quantity": 105.0,
+      "marketValue": 41098225.0,
+      "weightPct": 5.8,
+      "assetType": "security"
+    },
+    {
+      "code": "INFQ US Equity",
+      "name": "Infleqtion Inc",
+      "quantity": 691.82,
+      "marketValue": 6678835.0,
+      "weightPct": 0.94,
+      "assetType": "security"
+    },
+    {
+      "code": "INTC US Equity",
+      "name": "INTEL Corp",
+      "quantity": 328.18,
+      "marketValue": 25763810.0,
+      "weightPct": 3.64,
+      "assetType": "security"
+    },
+    {
+      "code": "IONQ US Equity",
+      "name": "IonQ Inc",
+      "quantity": 1873.18,
+      "marketValue": 65230470.0,
+      "weightPct": 9.2,
+      "assetType": "security"
+    },
+    {
+      "code": "KRD010010001",
+      "name": "원화현금",
+      "quantity": 7826749.0,
+      "marketValue": 7826749.0,
+      "weightPct": null,
+      "assetType": "cash"
+    },
+    {
+      "code": "LAES US Equity",
+      "name": "SEALSQ Corp",
+      "quantity": 3503.86,
+      "marketValue": 8084855.0,
+      "weightPct": 1.14,
+      "assetType": "security"
+    },
+    {
+      "code": "LRCX US Equity",
+      "name": "LAM RESEARCH",
+      "quantity": 97.05,
+      "marketValue": 25492500.0,
+      "weightPct": 3.6,
+      "assetType": "security"
+    },
+    {
+      "code": "MSFT US Equity",
+      "name": "MICROSOFT",
+      "quantity": 4.77,
+      "marketValue": 3081782.0,
+      "weightPct": 0.43,
+      "assetType": "security"
+    },
+    {
+      "code": "MU US Equity",
+      "name": "MICRON TECH",
+      "quantity": 34.77,
+      "marketValue": 31836072.0,
+      "weightPct": 4.49,
+      "assetType": "security"
+    },
+    {
+      "code": "NVDA US Equity",
+      "name": "NVIDIA Corp",
+      "quantity": 155.45,
+      "marketValue": 31446999.0,
+      "weightPct": 4.44,
+      "assetType": "security"
+    },
+    {
+      "code": "QBTS US Equity",
+      "name": "D-Wave Quantum Inc",
+      "quantity": 2963.18,
+      "marketValue": 31907320.0,
+      "weightPct": 4.5,
+      "assetType": "security"
+    },
+    {
+      "code": "QNT US Equity",
+      "name": "Quantinuum Inc",
+      "quantity": 512.05,
+      "marketValue": 25090140.0,
+      "weightPct": 3.54,
+      "assetType": "security"
+    },
+    {
+      "code": "QUBT US Equity",
+      "name": "Quantum Computing Inc",
+      "quantity": 2605.68,
+      "marketValue": 17518838.0,
+      "weightPct": 2.47,
+      "assetType": "security"
+    },
+    {
+      "code": "RGTI US Equity",
+      "name": "Rigetti Computing Inc",
+      "quantity": 2960.68,
+      "marketValue": 34982065.0,
+      "weightPct": 4.94,
+      "assetType": "security"
+    },
+    {
+      "code": "TSM US Equity",
+      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
+      "quantity": 93.18,
+      "marketValue": 45147308.0,
+      "weightPct": 6.37,
+      "assetType": "security"
+    },
+    {
+      "code": "XNDU US Equity",
+      "name": "Xanadu Quantum Technologies Ltd",
+      "quantity": 2425.0,
+      "marketValue": 6946111.0,
+      "weightPct": 0.98,
+      "assetType": "security"
+    }
+  ]
+}
