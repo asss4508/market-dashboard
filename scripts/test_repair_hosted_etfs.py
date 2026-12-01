@@ -34,6 +34,8 @@ class LocalRepairTests(unittest.TestCase):
         public = {"etf-changes": {"etfs": [basket], "errors": []},
                   "etf-returns": {"asOf": earlier, "coverage": 1, "funds": {"123450": {"error": None}}}}
         self.assertTrue(needs_repair(public, earlier, current))
+        # Exchange-closed weekday with the previous disclosure already collected.
+        self.assertFalse(needs_repair(public, earlier, date(2026, 12, 25)))
         basket["latest"]["date"] = current.isoformat()
         self.assertFalse(needs_repair(public, earlier, current))
         public["etf-changes"]["errors"].append({"code": "http_403"})

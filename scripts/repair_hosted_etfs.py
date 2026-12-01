@@ -11,6 +11,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import exchange_calendars
+
 
 REPO = "https://github.com/asss4508/market-dashboard.git"
 BRANCH = "master"
@@ -43,13 +45,11 @@ def needs_repair(data, last_session, today):
         return True
     tracked = [f for f in baskets["etfs"] if f["status"] != "link_only"]
     current = max(((f["latest"] or {}).get("date", "") for f in tracked), default="")
-    # Before the next working day or on holidays there may be no publication.
-    # The post-collection improvement check prevents empty Git commits.
     if any((f["latest"] or {}).get("date", "") < last_session for f in tracked):
         return True
     reference = windows(returns).get(last_session)
     return (not reference or reference["coverage"] < len(tracked) or
-            (today.weekday() < 5 and current < today.isoformat()))
+            (current < today.isoformat() and exchange_calendars.get_calendar("XKRX").is_session(today.isoformat())))
 
 
 def improvement(before, after, new_paths):
