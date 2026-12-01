@@ -48,7 +48,8 @@ def needs_repair(data, last_session, today):
     if any((f["latest"] or {}).get("date", "") < last_session for f in tracked):
         return True
     reference = windows(returns).get(last_session)
-    return (not reference or reference["coverage"] < len(tracked) or
+    eligible_nav = sum((f.get("listingDate") or "") <= last_session for f in returns["funds"].values())
+    return (not reference or reference["coverage"] < eligible_nav or
             (current < today.isoformat() and exchange_calendars.get_calendar("XKRX").is_session(today.isoformat())))
 
 
