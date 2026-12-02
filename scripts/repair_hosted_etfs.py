@@ -24,7 +24,8 @@ HISTORY = re.compile(r"data/etf-history/([0-9]{4}[0-9A-Z][0-9])/(\d{4}-\d\d-\d\d
 
 def command(args, workdir, env, timeout=120, allowed=(0,), capture=False):
     result = subprocess.run(args, cwd=workdir, env=env, stdin=subprocess.DEVNULL,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if result.returncode not in allowed:
         # Collector HTTP diagnostics can contain URLs. Avoid persisting command output.
         raise RuntimeError(f"{Path(args[0]).name} {Path(args[1]).name} returned {result.returncode}")
