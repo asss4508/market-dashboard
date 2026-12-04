@@ -134,6 +134,12 @@ dl { margin: 0; }
 .page-heading h2 { font-size: clamp(23px, 3.4vw, 31px); line-height: 1.22; font-weight: 750; letter-spacing: -.065em; }
 .page-heading p { color: var(--muted); font-size: 14px; margin-top: 6px; max-width: 68ch; }
 .view-modes, .range-controls, .action-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.intraday-panel { margin-bottom: 14px; }
+.intraday-links { display: flex; flex-wrap: wrap; gap: 7px 22px; margin: 9px 0; font-size: 14px; }
+.intraday-panel summary { cursor: pointer; font-size: 14px; font-weight: 650; color: var(--accent); }
+.intraday-panel details { border-top: 1px solid var(--border); padding-top: 9px; }
+.intraday-panel iframe { display: block; width: 100%; height: clamp(320px, 48vh, 480px); border: 0; margin-top: 10px; }
+.tradingview-widget-copyright { margin-top: 5px; color: var(--muted); font-size: 13px; }
 .button, .segmented button { min-height: 34px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .button:hover:enabled, .segmented button:hover:enabled { background: var(--active-bg); }
 .button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }

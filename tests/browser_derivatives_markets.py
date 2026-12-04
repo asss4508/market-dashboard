@@ -30,7 +30,8 @@ def check(page, url, records):
     period = page.locator("#period-label").inner_text()
     expect(page.locator("#period-label")).to_contain_text(max(s["asOf"] for s in series.values() if s["asOf"]))
     market_reads, us_reads = reads.count("dashboard.json"), reads.count("us-derivatives.json")
-    page.clock.fast_forward(61 * 60000)
+    with page.expect_request("**/data/dashboard.json"), page.expect_request("**/data/us-derivatives.json"):
+        page.clock.fast_forward(61 * 60000)
     page.wait_for_load_state("networkidle")
     assert reads.count("dashboard.json") > market_reads and reads.count("us-derivatives.json") > us_reads
     expect(page.locator("#period-label")).to_have_text(period)
@@ -49,6 +50,8 @@ def check_hourly_etf_and_status(page, url, root):
     reads = []
     page.on("request", lambda request: reads.append(request.url.rsplit("/", 1)[-1]))
     page.clock.install()
+    versions = {"market": "a" * 64, "etf": "b" * 64, "us": "c" * 64}
+    page.route("**/data/publication.json", lambda route: route.fulfill(json=versions))
     page.goto(url + "/#etf", wait_until="networkidle")
     query = page.get_by_role("searchbox", name="순위에서 ETF 검색")
     query.fill("TIME")
@@ -57,7 +60,8 @@ def check_hourly_etf_and_status(page, url, root):
     portfolio = json.loads((root / "data/etf-changes.json").read_bytes())
     portfolio["generatedAt"] = "2025-03-01T00:01:02Z"
     page.route("**/data/etf-changes.json", lambda route: route.fulfill(json=portfolio))
-    page.clock.fast_forward(61 * 60000)
+    versions["etf"] = "d" * 64
+    page.clock.fast_forward(2 * 60000)
     expect(page.locator(".etf-overview .card-head")).to_contain_text("2025. 03. 01.")
     expect(query).to_have_value("TIME")
     expect(month).to_have_attribute("aria-pressed", "true")

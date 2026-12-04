@@ -47,6 +47,21 @@
         <button class="button" type="button" id="config-open">가중치 설정</button>
       </div>
     </div>
+    <section id="intraday-panel" class="card card-pad intraday-panel" aria-labelledby="intraday-heading" hidden>
+      <h3 id="intraday-heading">장중 시세</h3>
+      <p class="meta">코스피와 코스닥 분봉은 TradingView에서 새 창으로 열립니다. 시세의 기준 시각과 지연 여부는 각 차트에 표시됩니다.</p>
+      <div class="intraday-links">
+        <a href="https://kr.tradingview.com/chart/?symbol=KRX%3AKOSPI&amp;interval=5" target="_blank" rel="noopener noreferrer">코스피 장중 차트 ↗</a>
+        <a href="https://kr.tradingview.com/chart/?symbol=KRX%3AKOSDAQ&amp;interval=5" target="_blank" rel="noopener noreferrer">코스닥 장중 차트 ↗</a>
+      </div>
+      <details id="intraday-fx">
+        <summary>원/달러 환율 5분봉</summary>
+        <p class="meta">1달러당 원화 · ICE 참고 환율 · 한국시간 · 외환시장 운영 중 갱신</p>
+        <p class="meta">일별 시장 점수는 확정된 일별 지표로 계산합니다.</p>
+        <div id="intraday-fx-chart"></div>
+        <div class="tradingview-widget-copyright"><a href="https://kr.tradingview.com/symbols/USDKRW/?exchange=FX_IDC" target="_blank" rel="noopener nofollow"><span class="blue-text">USDKRW 차트</span></a><span class="trademark"> by TradingView</span></div>
+      </details>
+    </section>
     <div class="view-toolbar" id="time-toolbar">
       <div class="range-controls">
         <span class="toolbar-label">조회 기간</span>

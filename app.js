@@ -402,6 +402,22 @@ const HOUR = 60 * 60 * 1000;
 let usData = null, usError = null, usLoading = false, nextUsRead = 0;
 let marketLoading = false, nextMarketRead = 0, marketRefreshError = null;
 let etfLoading = false, nextEtfRead = 0;
+let publication = null, publicationRequest = null, nextPublicationRead = 0;
+
+function checkPublication() {
+  if (publicationRequest) return publicationRequest;
+  if (Date.now() < nextPublicationRead) return;
+  nextPublicationRead = Date.now() + 60000;
+  publicationRequest = fetchData("data/publication.json", data =>
+    ["market", "etf", "us"].every(key => /^[0-9a-f]{64}$/.test(data?.[key]))).then(({ value }) => {
+    if (!value) return;
+    if (publication && publication.market !== value.market) nextMarketRead = 0;
+    if (publication && publication.etf !== value.etf) nextEtfRead = 0;
+    if (publication && publication.us !== value.us) nextUsRead = 0;
+    publication = value;
+  }).finally(() => { publicationRequest = null; });
+  return publicationRequest;
+}
 
 function refreshCurrentView() {
   const panel = byId("view");
@@ -442,6 +458,7 @@ function dashboardFile() {
 
 async function refreshOpenMarket() {
   if (state.busy || document.hidden) return;
+  await checkPublication();
   if (state.page === "us-derivatives") void loadUs();
   if (state.page === "etf") void loadEtfs();
   if (marketLoading || Date.now() < nextMarketRead) return;
@@ -504,6 +521,7 @@ async function loadEtfs() {
 
 function renderView() {
   const panel = byId("view");
+  updateIntradayPanel();
   destroyPlots(panel);
   clearSharedDate();
   const page = PAGES[state.page];
@@ -525,6 +543,29 @@ function renderView() {
     panel.replaceChildren(...[pagesById[state.page]()].flat().filter(Boolean));
   }
   renderRangeControls();
+}
+
+function updateIntradayPanel() {
+  const panel = byId("intraday-panel");
+  const details = byId("intraday-fx");
+  const container = byId("intraday-fx-chart");
+  panel.hidden = state.page !== "overview";
+  if (panel.hidden) details.open = false;
+  if (!details.open) {
+    container.replaceChildren();
+    return;
+  }
+  const chartTheme = document.documentElement.dataset.theme;
+  if (container.firstElementChild?.dataset.theme === chartTheme) return;
+  // Load the provider's hosted iframe on its own origin, outside the dashboard's personal data store.
+  const options = {
+    symbol: "FX_IDC:USDKRW", interval: "5", timezone: "Asia/Seoul", theme: chartTheme,
+    autosize: true, allow_symbol_change: false, hide_side_toolbar: true, withdateranges: true,
+    utm_source: location.hostname, utm_medium: "widget_new", utm_campaign: "advanced-chart",
+    "page-uri": location.host + location.pathname,
+  };
+  const src = "https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=kr#" + encodeURIComponent(JSON.stringify(options));
+  container.replaceChildren(create("iframe", { src, title: "TradingView 원/달러 환율 5분봉", "data-theme": chartTheme }));
 }
 
 function fullBounds() {
@@ -831,6 +872,7 @@ function initializeControls() {
     renderTheme();
     renderView();
   });
+  byId("intraday-fx").addEventListener("toggle", updateIntradayPanel);
   byId("data-status").addEventListener("click", openStatus);
   byId("load-warning").setAttribute("role", "status");
   window.addEventListener("focus", () => {
@@ -869,6 +911,7 @@ async function main() {
     dashboardFile(),
     intradayFile(),
     import("./lib/analytics.mjs").catch(() => null),
+    checkPublication(),
   ]);
   state.dashboard = dashboard.value || await loadOriginalData();
   nextMarketRead = Date.now() + (dashboard.error || intraday.error ? 60000 : HOUR);

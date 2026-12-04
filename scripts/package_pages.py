@@ -1,5 +1,7 @@
 """Only copy deliberately public website files to the hosting artifact."""
 from pathlib import Path
+from hashlib import sha256
+import json
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,18 @@ for name in ('ui', 'lib', 'vendor', 'data'):
     if source.exists():
         shutil.copytree(source, target / name, dirs_exist_ok=True)
 (target / '.nojekyll').write_text('', encoding='utf-8')
+groups = {
+    'market': ('dashboard', 'intraday-status'),
+    'etf': ('etf-changes', 'etf-returns', 'etf-overlap'),
+    'us': ('us-derivatives',),
+}
+versions = {}
+for group, files in groups.items():
+    digest = sha256()
+    for name in files:
+        digest.update(sha256((target / 'data' / (name + '.json')).read_bytes()).digest())
+    versions[group] = digest.hexdigest()
+(target / 'data' / 'publication.json').write_text(json.dumps(versions), encoding='utf-8')
 for path in target.rglob('*'):
     assert not any(part.startswith('.env') or part in ('outputs', 'work', '.git') for part in path.relative_to(target).parts)
 print('Public site artifact ready.')
