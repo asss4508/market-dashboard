@@ -59,7 +59,8 @@ def collect_midas(session, as_of):
                "fund_code": params["fund_code"], "period": "", "nonce": params["nonce"]}
     response = session.post(ENDPOINT, data=payload, timeout=(6, 20))
     response.raise_for_status()
-    data = response.json()
+    # The issuer serves UTF-8 JSON with an optional byte order mark.
+    data = json.loads(response.content)
     if data.get("success") is not True or not isinstance(data.get("data"), str):
         raise ValueError("MIDAS NAV request failed")
     return LISTING.isoformat(), parse_nav_table(data["data"], target)

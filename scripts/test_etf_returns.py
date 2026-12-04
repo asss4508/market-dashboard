@@ -1,9 +1,34 @@
+import json
 import unittest
+from unittest.mock import Mock
+
+from requests import Response
 
 from collect_etf_returns import discontinuities, metrics, snapshots, windows
+from etf_returns_midas import ENDPOINT, collect_midas
 
 
 class ReturnTests(unittest.TestCase):
+    def test_midas_accepts_public_nav_json_with_utf8_bom(self):
+        session = Mock()
+        config = json.dumps({"fund_code": "81642", "ajaxurl": ENDPOINT, "nonce": "fixture"})
+        session.get.return_value.content = (
+            f'<script>var ma_params = {config};</script>'
+            '<ul class="basicTab"><li class="on" data-code="54851"></li></ul>'
+        ).encode()
+        table = ('<table summary="수익률 데이터"><thead><tr><th>일자</th><th>펀드(원)</th></tr>'
+                 '<tr><th>기준가격</th><th>전일대비</th></tr></thead><tbody><tr>'
+                 '<td>2026-12-03</td><td>10,000</td><td>0</td><td>0</td><td>0</td>'
+                 '</tr></tbody></table>')
+        response = Response()
+        response.status_code = 200
+        response.encoding = "utf-8"
+        response._content = json.dumps({"success": True, "data": table}).encode("utf-8-sig")
+        session.post.return_value = response
+        listing, nav = collect_midas(session, "2026-12-03")
+        self.assertEqual(listing, "2026-05-19")
+        self.assertEqual(nav, {"2026-12-03": 10000.0})
+
     def test_calendar_windows_roll_back_on_market_closures(self):
         sessions = ["2025-11-27", "2025-12-30", "2026-10-27", "2026-11-19", "2026-11-26", "2026-11-27"]
         actual = windows("2026-11-27", sessions)

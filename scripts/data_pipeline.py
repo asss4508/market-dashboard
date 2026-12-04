@@ -361,7 +361,15 @@ class Dashboard:
             return history_start
         revision_days = {"daily": 45, "monthly": 550, "quarterly": 1100}[REGISTRY[key].frequency]
         latest = date.fromisoformat(max(self.observations[key]))
-        return max(history_start, latest - timedelta(days=revision_days))
+        start = latest - timedelta(days=revision_days)
+        if key == "kospi_close_monthly":
+            # Recover missing closing levels for previously collected valuation months.
+            multiple_months = (self.observations["kospi_per_monthly"].keys()
+                               | self.observations["kospi_dividend_monthly"].keys())
+            missing = multiple_months - self.observations[key].keys()
+            if missing:
+                start = min(start, date.fromisoformat(min(missing)))
+        return max(history_start, start)
 
     def success(self, key, observations):
         if not observations:

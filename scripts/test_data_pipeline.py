@@ -1,7 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -55,6 +55,17 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(recovered["series"]["kr3y"]["status"], "closed")
         self.assertEqual(recovered["series"]["kr3y"]["collectedAt"], original["collectedAt"])
         self.assertEqual(recovered["diagnostics"], [])
+
+    def test_monthly_close_request_repairs_missing_valuation_anchors(self):
+        dashboard = self.dashboard(27)
+        last = "2026-10-31"
+        for key in ("kospi_per_monthly", "kospi_close_monthly"):
+            dashboard.success(key, [("2016-01-31", 10), (last, 12)])
+        dashboard.success("kospi_dividend_monthly", [("2016-02-29", 2)])
+        self.assertEqual(dashboard.since("kospi_close_monthly", False), date(2016, 2, 29))
+        dashboard.success("kospi_close_monthly", [("2016-02-29", 100)])
+        self.assertEqual(dashboard.since("kospi_close_monthly", False),
+                         date.fromisoformat(last) - timedelta(days=550))
 
     def test_spread_compares_only_dates_with_both_official_values(self):
         dashboard = self.dashboard(27)
