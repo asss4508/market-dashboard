@@ -195,9 +195,16 @@ def tiger(reader, day, at):
                 for r in reference]
     def positions(items):
         return {(r["code"], r["quantity"], r["marketValue"]) for r in items}
-    if positions(rows) != positions(official):
+    compared = rows
+    if len(rows) == len(official) + 1 and not any(r["code"] == "KRD010010001" for r in official):
+        # The dated chart can omit a negative KRW deposit shown at face value
+        # in the full workbook. Keep it in the published basket and weight sum.
+        compared = [r for r in rows if not (
+            r["code"] == "KRD010010001" and r["name"] == "원화예금" and r["assetType"] == "cash"
+            and r["marketValue"] == r["quantity"] and (r["quantity"] or 0) < 0 and (r["weightPct"] or 0) < 0)]
+    if len(compared) != len(official) or positions(compared) != positions(official):
         raise InvalidBasket("issuer date cross-check failed")
-    return snapshot(day, rows, len(reference), at)
+    return snapshot(day, rows, len(rows), at)
 
 
 def time_table(reader, day, fund="time"):

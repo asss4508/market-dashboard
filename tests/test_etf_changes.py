@@ -145,6 +145,35 @@ class BasketTests(unittest.TestCase):
         with patch.object(etf, "time_table", return_value=[]):
             self.assertIsNone(etf.tiger(Issuer(), NEXT, "at"))
 
+    def test_tiger_retains_workbook_negative_won_deposit_only_when_all_dated_positions_match(self):
+        class Issuer:
+            cash_name = "원화예금"
+            chart_quantity = 10
+
+            def get(self, fund, day, url, params):
+                if url == etf.TIGER_CHART:
+                    return json.dumps({"rtnData": [{
+                        "ksdFund": "KR70204S0006", "wkdate": DAY.strftime("%Y%m%d"),
+                        "memItemname": "주식", "memItemcode": "000001", "stockQty": self.chart_quantity,
+                        "stockPrc": 10010, "stockRate": 100.1,
+                    }]}).encode()
+                cells = [(1, "000001", "주식", 10, 10010, 100.1, "-"),
+                         (2, "KRD010010001", self.cash_name, -10, -10, -0.1, "-")]
+                return ("<table>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>"
+                                             for row in cells) + "</table>").encode()
+
+        issuer = Issuer()
+        with patch.object(etf, "time_table", return_value=[object()]):
+            item = etf.tiger(issuer, NEXT, "at")
+            self.assertEqual(item["totalRows"], 2)
+            self.assertEqual(item["holdings"][1]["marketValue"], -10)
+            issuer.cash_name = "주식"
+            with self.assertRaisesRegex(etf.InvalidBasket, "date cross-check"):
+                etf.tiger(issuer, NEXT, "at")
+            issuer.cash_name, issuer.chart_quantity = "원화예금", 11
+            with self.assertRaisesRegex(etf.InvalidBasket, "date cross-check"):
+                etf.tiger(issuer, NEXT, "at")
+
 
 if __name__ == "__main__":
     unittest.main()
