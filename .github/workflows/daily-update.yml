@@ -112,7 +112,7 @@ jobs:
           git pull --rebase origin "$TARGET_BRANCH"
           git push origin "HEAD:$TARGET_BRANCH"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && !inputs.macro_only
+        if: github.event_name == 'workflow_dispatch' && inputs.backfill && !inputs.macro_only
         with:
           name: verified-public-data
           path: data/

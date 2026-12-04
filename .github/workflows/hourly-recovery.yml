@@ -1,0 +1,40 @@
+name: Keep hourly market collection running
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "32 */4 * * *"
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: market-hourly-recovery-clock
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 325
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/recover_hourly.py
+            /scripts/check_refresh.py
+      - name: Check latest full collection
+        run: python3 scripts/recover_hourly.py
+        id: first_check
+        continue-on-error: true
+      - name: Recheck from the cloud every five minutes
+        run: |
+          until_time=$((SECONDS + 18000))
+          while (( SECONDS < until_time )); do
+            sleep 300
+            python3 scripts/recover_hourly.py || echo "::warning::Unable to verify collection. Retry in five minutes."
+          done
+      - name: Arm the next hourly recovery session
+        run: gh workflow run hourly-recovery.yml --repo "$GITHUB_REPOSITORY" --ref master
