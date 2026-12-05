@@ -45,7 +45,9 @@ KRX 직접 수집 자료의 신규 공개 재배포는 API 이용 승인과 별�
 
 ### 개인용 기관·개인 일별 수급
 
-`python scripts/refresh_personal_flows.py`는 Npay 증권 투자자 동향의 KRX 시장별 일자 표를 읽습니다. 개인과 7개 기관 구분의 매수금액·매도금액을 검산하고 두 시장에 모두 있는 거래일로 합계를 냅니다. 결과는 Git에서 제외된 `outputs/personal-flows/index.html`에 저장됩니다. GitHub Pages에는 원문 링크만 제공합니다.
+`python scripts/refresh_personal_flows.py`는 코스피·코스닥 기관과 개인의 순매수를 두 이력으로 수집합니다. Npay 일별 표에서는 개인과 7개 기관 구분의 매수·매도금액을 검산합니다. 장 마감 이력에서는 다음 금융의 원 단위 금액을 트레이더AI의 KRX 기준 백만원 단위 금액과 비교합니다. 두 시장 모두에서 거래일과 투자자별 금액이 공표 정밀도(±50만원) 범위 안에서 일치해야 저장합니다. [Npay 증권](https://stock.naver.com/market/stock/kr/trend/trader) · [다음 금융](https://finance.daum.net/domestic/investors) · [트레이더AI](https://trader.ai.kr/market/investor-flow)
+
+자료원에 따라 같은 날 금액에 차이가 있어 두 이력은 Git에서 제외된 `outputs/personal-flows/npay-krx.json`, `daum-traderai-eod.json`으로 각각 보관합니다. 수집기는 코스피 종가가 있는 날짜와 XKRX 거래소 달력(설치된 경우)을 대조합니다. 두 이력이 최신이면 Npay를 우선하고, 한쪽만 최신이면 해당 이력 전체를 `daily.json`에 반영합니다. 모두 실패하면 마지막 검증 파일을 보존합니다. 결과와 출처는 같은 폴더의 `index.html`, 또는 대시보드의 **수급 → 개인 수급 폴더 연결**에서 확인할 수 있습니다.
 
 Windows 작업 스케줄러의 `Korea Market Personal Investor Flows`가 이 PC에서 매일 한국시간 07:30, 19:30, 21:30에 실행됩니다. 로그인 중 놓친 실행을 보완하며, 오류가 나면 15분 간격으로 최대 세 번 재시도합니다. 수집기는 최근 검증한 거래일보다 45일 앞부터 다시 읽습니다.
 

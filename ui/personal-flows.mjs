@@ -1,13 +1,19 @@
 import { create, koreaDate, sourceLink, toDay } from "./dom.mjs";
 
-const source = { name: "Npay 증권 · 이 기기", url: "https://stock.naver.com/market/stock/kr/trend/trader",
+const npay = { name: "Npay 증권 · 이 기기", url: "https://stock.naver.com/market/stock/kr/trend/trader",
   access: "개인용 파일 · KRX 시장 기준", license: "이 브라우저에서만 표시" };
+const eod = { name: "다음 금융 · 트레이더AI 마감 대조", url: "https://finance.daum.net/domestic/investors",
+  access: "개인용 파일 · 두 원문의 KRX 일별 순매수 대조", license: "이 브라우저에서만 표시" };
+const eodReference = "https://trader.ai.kr/market/investor-flow";
 const metrics = [["institution", "기관"], ["individual", "개인"]];
 
 export function personalSeries(data, collectedAt, today = koreaDate()) {
   if (!data || Array.isArray(data) || typeof data !== "object") throw Error();
   const days = Object.keys(data).sort();
   if (!days.length || days.length > 30000) throw Error();
+  const sources = new Set(days.map(day => data[day]?.source ?? "npay-krx"));
+  if (sources.size !== 1 || !["npay-krx", "daum-traderai-eod"].includes([...sources][0])) throw Error();
+  const source = sources.has("daum-traderai-eod") ? eod : npay;
   const series = {};
   for (const [key, label] of metrics) {
     const id = key + "_net_personal";
@@ -103,6 +109,7 @@ export function personalFlows(onChange) {
     } catch { /* A browser without persistent handles can still open a file. */ }
   }
   function panel() {
+    const source = series?.institution_net_personal.source;
     const displayed = series ? "마지막으로 읽은 개인 수급 기준일 " + series.institution_net_personal.asOf + "." : "현재 공개 이력을 표시합니다.";
     const status = create("p", { className: "meta", role: "status", text: note ? note + " " + displayed : (series
       ? (folder ? "폴더 연결됨 · 이 탭을 다시 열면 갱신된 파일을 읽습니다." : "파일을 한 번 불러왔습니다. 새 자료는 파일을 다시 선택하세요.")
@@ -162,7 +169,9 @@ export function personalFlows(onChange) {
     };
     return create("article", { className: "card card-pad span-12" }, create("h3", { text: "기관·개인 일별 수급" }), status,
       create("div", { className: "action-row" }, folder && note && retry, typeof window.showDirectoryPicker === "function" && choose,
-        openFile, file, (series || folder) && disconnect, sourceLink("Npay 증권 원문", source.url)));
+        openFile, file, (series || folder) && disconnect,
+        source === eod ? sourceLink("다음 금융 원문", eod.url) : sourceLink("Npay 증권 원문", npay.url),
+        source === eod && sourceLink("트레이더AI 대조 원문", eodReference)));
   }
   return { panel, refresh, restore, get series() { return series; } };
 }
