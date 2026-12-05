@@ -1,4 +1,5 @@
-import { badge, cardHeading, create, direction, downloadCsv, empty, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { badge, cardHeading, create, direction, downloadCsv, empty, sourceLink, table, timestamp, valid } from "./dom.mjs";
+import { etfPercent } from "./etf-format.mjs";
 import { renderEtfPerformance } from "./etf-performance.mjs";
 import { overlapPanel } from "./etf-overlap.mjs";
 import { holdingsTrigger } from "./etf-holdings.mjs";
@@ -90,8 +91,8 @@ function renderRows(results, rows, emptyMessage, page = 0) {
     rows.slice(start, start + size).map(({ change, fund }) => [
       create("span", {}, create("strong", { text: change.name || change.code }), create("small", {}, badge(change.kind, KINDS[change.kind]), " ", change.code)),
       create("span", {}, fund.name, create("small", { text: fund.comparison.from + " → " + fund.comparison.to })),
-      quantity(change.previousWeight, "%") + " → " + quantity(change.newWeight, "%"),
-      create("strong", { className: direction(change.deltaPp), text: signed(change.deltaPp, "%p") }),
+      etfPercent(change.previousWeight) + " → " + etfPercent(change.newWeight),
+      create("strong", { className: direction(change.deltaPp), text: etfPercent(change.deltaPp, "%p", true) }),
     ]),
     { numeric: [2, 3], label: results.title },
   ) : empty(emptyMessage));

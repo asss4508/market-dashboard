@@ -35,7 +35,7 @@ test("공통 종목은 선택된 액티브 ETF에서 운용사별로 다시 집�
   assert.equal(res.items.length,17);
   assert.equal(res.coverage.length,4);
   assert.deepEqual(res.items[0].groups,{increase:["C"],decrease:[],mixed:["A","B"]});
-  assert.equal(weightRange(res.items[0].byIssuer.get("B")),"-1.1%p ~ +1.09%p · 2/2개 ETF");
+  assert.equal(weightRange(res.items[0].byIssuer.get("B")),"-1.10%p ~ +1.09%p · 2/2개 ETF");
   assert.equal(weightRange(res.items[0].byIssuer.get("C")),"기간 비중 미확보");
   const partial = selectedOverlap(period,funds.slice(0,2),"종목 12");
   assert.equal(partial.items.length,1);

@@ -1,8 +1,9 @@
-import { create, direction, signed, sourceLink } from "./dom.mjs";
+import { create, direction, sourceLink } from "./dom.mjs";
+import { etfPercent } from "./etf-format.mjs";
 
 const periods = { week: "1주", month: "1개월", year: "1년", ytd: "올해", year2026: "2026년", inception: "상장 이후" };
 const byName = (a, b) => a.name.localeCompare(b.name, "ko") || a.ticker.localeCompare(b.ticker);
-const fmt = value => signed(value, "%", 2);
+const fmt = value => etfPercent(value, "%", true);
 const iso = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 const periodValue = (data, fund, key) => data?.funds?.[fund.ticker]?.periods?.[key];
@@ -186,7 +187,7 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
     const tiedFunds = ordered.filter(row => row.value === leader.value);
     const peers = ordered.filter(row => row.fund.sector === leader.fund.sector && row.fund.ticker !== leader.fund.ticker);
     const relative = peers.length && key !== "inception" ?
-      "같은 테마의 다른 ETF " + peers.length + "개 중앙값 대비 " + signed(leader.value - median(peers.map(row => row.value)), "%p", 2) :
+      "같은 테마의 다른 ETF " + peers.length + "개 중앙값 대비 " + etfPercent(leader.value - median(peers.map(row => row.value)), "%p", true) :
       leader.fund.sector || "";
     const otherKey = key === "week" ? "month" : "week";
     const otherRank = periodsRanked[otherKey].ranks.get(leader.fund.ticker);

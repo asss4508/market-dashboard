@@ -1,4 +1,5 @@
 import { create, direction, empty, quantity, signed, table, valid } from "./dom.mjs";
+import { etfPercent } from "./etf-format.mjs";
 
 const periods = { day: "하루", week: "1주일", month: "1달" };
 const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase("ko").replace(/\s+/g, "");
@@ -30,9 +31,12 @@ export function selectedOverlap(period, selected, search = "") {
   return { items, coverage, funds };
 }
 
-const pair = (from, to, unit) => [from,to].map(v => valid(v) ? quantity(v, unit) : "—").join(" → ");
+const pair = (from, to, unit) => [from,to].map(v => {
+  if (!valid(v)) return "—";
+  return unit ? etfPercent(v) : quantity(v);
+}).join(" → ");
 const changeCell = (delta, unit) => create("strong", {
-  className: valid(delta) ? direction(delta) : "", text: valid(delta) ? signed(delta, unit) : "—",
+  className: valid(delta) ? direction(delta) : "", text: !valid(delta) ? "—" : unit ? etfPercent(delta, unit, true) : signed(delta),
 });
 const observedCell = (from, to, delta, unit) => create("span", {},
   changeCell(delta, unit ? "%p" : ""), create("small", { text: pair(from, to, unit) }));
@@ -68,7 +72,7 @@ export function weightRange(rows) {
   const weights = rows.map(row => row.change.deltaPp).filter(valid);
   if (!weights.length) return "기간 비중 미확보";
   const low = Math.min(...weights), high = Math.max(...weights);
-  const first = signed(low, "%p"), last = signed(high, "%p");
+  const first = etfPercent(low, "%p", true), last = etfPercent(high, "%p", true);
   const range = first === last ? first : first + " ~ " + last;
   return range + (rows.length > 1 ? " · " + weights.length + "/" + rows.length + "개 ETF" : "");
 }

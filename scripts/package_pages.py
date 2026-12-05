@@ -21,6 +21,15 @@ for name in ('ui', 'lib', 'vendor', 'data'):
     if source.exists():
         shutil.copytree(source, target / name, dirs_exist_ok=True)
 (target / '.nojekyll').write_text('', encoding='utf-8')
+imports = {}
+for module in sorted((target / 'ui').glob('etf*.mjs')):
+    url = './' + module.relative_to(target).as_posix()
+    version = sha256(module.read_bytes()).hexdigest()[:16]
+    imports[url] = f'{url}?v={version}'
+index = target / 'index.html'
+html = index.read_text(encoding='utf-8')
+import_map = json.dumps({'imports': imports})
+index.write_text(html.replace('<head>', f'<head>\n  <script type="importmap">{import_map}</script>', 1), encoding='utf-8')
 groups = {
     'market': ('dashboard', 'intraday-status'),
     'etf': ('etf-changes', 'etf-returns', 'etf-overlap'),
