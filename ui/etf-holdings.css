@@ -53,6 +53,12 @@
 }
 .etf-holdings-popover > header p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
 .etf-holdings-popover > header .button { flex: none; }
+.etf-holdings-trigger small { display: block; color: var(--muted); font-weight: 450; }
+.etf-manager-panel { padding: 9px 16px; border-bottom: 1px solid var(--border); }
+.etf-fund-managers dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; }
+.etf-fund-managers dt, .etf-fund-managers small { color: var(--muted); }
+.etf-fund-managers dd { margin: 0; font-weight: 620; }
+.etf-fund-managers small { display: block; margin-top: 5px; }
 .etf-holdings-popover .etf-holdings-scroll {
   display: block;
   overflow: auto;

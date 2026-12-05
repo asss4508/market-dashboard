@@ -32,7 +32,7 @@ import_map = json.dumps({'imports': imports})
 index.write_text(html.replace('<head>', f'<head>\n  <script type="importmap">{import_map}</script>', 1), encoding='utf-8')
 groups = {
     'market': ('dashboard', 'intraday-status'),
-    'etf': ('etf-changes', 'etf-returns', 'etf-overlap'),
+    'etf': ('etf-changes', 'etf-returns', 'etf-overlap', 'etf-managers'),
     'us': ('us-derivatives',),
 }
 versions = {}

@@ -101,7 +101,7 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
   datePicker.onchange = () => { selected.asOf = datePicker.value; selected.pinnedDate = selected.asOf !== latestRankedDate; update(); };
   const heading = create("div", { className: "ep-heading" }, create("div", {},
     create("h3", { text: "ETF 수익률 순위" }),
-    create("p", { className: "meta", text: "분배금을 제외한 기준가격(NAV) 등락률입니다. 기간을 눌러 정렬하고 ETF 이름에 마우스를 올려 보유종목을 확인하세요." })),
+    create("p", { className: "meta", text: "분배금을 제외한 기준가격(NAV) 등락률입니다. ETF 또는 운용사 이름에 마우스를 올리면 운용역과 구성종목을 볼 수 있습니다." })),
     dates.size > 1 ? create("label", { className: "ep-asof" }, "수익률 비교일 ", datePicker) :
       base?.asOf && create("span", { className: "ep-asof", text: "수익률 비교일 " + base.asOf }));
   const search = create("input", { type: "search", value: selected.query, placeholder: "ETF 이름 · 종목코드", "aria-label": "순위에서 ETF 검색" });
@@ -162,9 +162,9 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
       button.title = w ? (w.start || "각 ETF 상장일") + " ~ " + w.end : "비교 기준 대기";
     }
     body.replaceChildren(...orderedFunds.map(fund => create("tr", {},
-      create("th", { scope: "row" }, holdingPreview(fund), create("small", {}, [fund.ticker, fund.issuer, fund.sector].filter(Boolean).join(" · "),
-        (data?.funds?.[fund.ticker]?.sourceUrl || base?.funds?.[fund.ticker]?.sourceUrl) && [" · ",
-          sourceLink("기준가 원문", data?.funds?.[fund.ticker]?.sourceUrl || base.funds[fund.ticker].sourceUrl)]),
+      create("th", { scope: "row" }, holdingPreview(fund),
+        (data?.funds?.[fund.ticker]?.sourceUrl || base?.funds?.[fund.ticker]?.sourceUrl) && create("small", {},
+          sourceLink("기준가 원문", data?.funds?.[fund.ticker]?.sourceUrl || base.funds[fund.ticker].sourceUrl)),
         data?.funds?.[fund.ticker]?.status === "cached" && create("small", { text: "보관 수익률 · " + data.funds[fund.ticker].asOf + " 기준" }),
         data?.funds?.[fund.ticker]?.status === "delayed" && create("small", { text: "별도 관측일 · " + data.funds[fund.ticker].asOf })),
       ...keys.map(k => {

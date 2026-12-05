@@ -3,6 +3,30 @@ import { etfPercent } from "./etf-format.mjs";
 
 let active = null;
 let sequence = 0;
+let managersRequest;
+let managersReadAt = 0;
+
+function loadManagers() {
+  if (!managersRequest || Date.now() - managersReadAt > 3_600_000) {
+    managersReadAt = Date.now();
+    managersRequest = fetch(new URL("../data/etf-managers.json", import.meta.url), { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw Error("ETF manager disclosures unavailable");
+        return response.json();
+      }).catch(error => { managersRequest = null; throw error; });
+  }
+  return managersRequest;
+}
+
+function managersSection(record, unconfirmed) {
+  const names = list => list?.length ? list.join(" · ") : Array.isArray(list) ? "미지정" : "공시에서 확인되지 않음";
+  return create("div", { className: "etf-fund-managers" },
+    create("dl", {},
+      create("dt", { text: "책임운용역" }), create("dd", { text: names(record?.lead) }),
+      create("dt", { text: "부책임운용역" }), create("dd", { text: names(record?.deputy) })),
+    record && create("small", {}, "공시 기준 " + record.asOf + " · ", sourceLink("운용인력 공시 원문 ↗", record.url),
+      unconfirmed && " · 최근 재확인 대기"));
+}
 
 function holdingsList(fund) {
   const snapshot = fund.latest;
@@ -51,7 +75,9 @@ function position(trigger, panel) {
 
 export function holdingsTrigger(fund) {
   const trigger = create("button", { type: "button", className: "etf-holdings-trigger",
-    "aria-label": fund.name + " 구성종목", "aria-haspopup": "dialog", "aria-expanded": "false", text: fund.name });
+    "aria-label": fund.name + " 구성종목", "aria-haspopup": "dialog", "aria-expanded": "false" },
+    create("span", { text: fund.name }),
+    create("small", { text: [fund.ticker, fund.issuer, fund.sector].filter(Boolean).join(" · ") }));
   let restoringFocus = false;
 
   function show() {
@@ -67,10 +93,11 @@ export function holdingsTrigger(fund) {
     const snapshot = fund.latest;
     const meta = [fund.issuer, snapshot?.date && "보유 공시 " + snapshot.date,
       snapshot?.complete && snapshot.holdings?.length && snapshot.holdings.length + "개 구성 항목"].filter(Boolean).join(" · ");
+    const managers = create("div", { role: "status", className: "etf-manager-panel", text: "운용인력 공시 불러오는 중…" });
     const panel = create("section", { id, className: "etf-holdings-popover", role: "dialog",
       "aria-labelledby": title.id },
       create("header", {}, create("div", {}, title, create("p", { text: meta })), closeButton),
-      holdingsList(fund),
+      managers, holdingsList(fund),
       fund.sourceUrl && create("footer", {}, sourceLink("운용사 공시 원문 ↗", fund.sourceUrl)));
     // Place it next to the trigger in the tab order. The native top layer also
     // keeps the popup outside the ranking table's scroll clipping.
@@ -85,6 +112,13 @@ export function holdingsTrigger(fund) {
     trigger.setAttribute("aria-expanded", "true");
     trigger.setAttribute("aria-controls", id);
     position(trigger, panel);
+    loadManagers().then(disclosures => {
+      if (!panel.isConnected) return;
+      managers.replaceChildren(managersSection(disclosures.funds[fund.ticker], disclosures.unconfirmed.includes(fund.ticker)));
+      position(trigger, panel);
+    }).catch(() => {
+      if (panel.isConnected) managers.textContent = "운용인력 공시를 불러오지 못했습니다.";
+    });
     let timer;
     const controller = new AbortController();
     const signal = controller.signal;

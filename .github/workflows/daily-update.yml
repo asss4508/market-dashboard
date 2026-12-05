@@ -87,6 +87,9 @@ jobs:
         id: returns
         continue-on-error: true
         run: python scripts/collect_etf_returns.py
+      - name: Check ETF portfolio manager disclosures once per day
+        if: env.INCLUDE_ETFS == 'true'
+        run: python scripts/collect_etf_managers.py
       - name: Refresh availability status
         run: python scripts/collect_intraday.py
       - name: Diagnose KRX login without printing credentials
