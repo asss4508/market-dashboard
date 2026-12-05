@@ -24,8 +24,8 @@ test("공통 종목은 선택된 액티브 ETF에서 운용사별로 다시 집�
   const funds = [fund("a","A"),fund("b1","B"),fund("b2","B"),fund("c","C"),fund("d","D","패시브")];
   const changes = [
     {ticker:"a",increases:2,decreases:1,deltaPp:-0.5},
-    {ticker:"b1",increases:1,decreases:0,deltaPp:-1},
-    {ticker:"b2",increases:0,decreases:2,deltaPp:0.3},
+    {ticker:"b1",increases:1,decreases:0,deltaPp:-1.09678},
+    {ticker:"b2",increases:0,decreases:2,deltaPp:1.09234},
     {ticker:"c",increases:1,decreases:0,deltaPp:null},
     {ticker:"d",increases:0,decreases:3,deltaPp:-0.6},
   ];
@@ -35,7 +35,7 @@ test("공통 종목은 선택된 액티브 ETF에서 운용사별로 다시 집�
   assert.equal(res.items.length,17);
   assert.equal(res.coverage.length,4);
   assert.deepEqual(res.items[0].groups,{increase:["C"],decrease:[],mixed:["A","B"]});
-  assert.equal(weightRange(res.items[0].byIssuer.get("B")),"-1%p ~ +0.3%p · 2/2개 ETF");
+  assert.equal(weightRange(res.items[0].byIssuer.get("B")),"-1.1%p ~ +1.09%p · 2/2개 ETF");
   assert.equal(weightRange(res.items[0].byIssuer.get("C")),"기간 비중 미확보");
   const partial = selectedOverlap(period,funds.slice(0,2),"종목 12");
   assert.equal(partial.items.length,1);

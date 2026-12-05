@@ -20,7 +20,7 @@ function holdingsList(fund) {
     const name = create("span", { className: "etf-holdings-security" },
       create("strong", { text: row.name }),
       create("small", { text: [kind, row.code].filter(Boolean).join(" · ") }));
-    const weight = Number.isFinite(row.weightPct) ? quantity(row.weightPct, "%", 4) : "미공표";
+    const weight = Number.isFinite(row.weightPct) ? quantity(row.weightPct, "%") : "미공표";
     return [name, create("span", { className: "etf-holdings-weight", text: weight })];
   });
   return table(["구성 항목", "비중"], rows, {

@@ -30,9 +30,9 @@ export function selectedOverlap(period, selected, search = "") {
   return { items, coverage, funds };
 }
 
-const pair = (from, to, unit) => [from,to].map(v => valid(v) ? quantity(v, unit, 4) : "—").join(" → ");
+const pair = (from, to, unit) => [from,to].map(v => valid(v) ? quantity(v, unit) : "—").join(" → ");
 const changeCell = (delta, unit) => create("strong", {
-  className: valid(delta) ? direction(delta) : "", text: valid(delta) ? signed(delta, unit, 4) : "—",
+  className: valid(delta) ? direction(delta) : "", text: valid(delta) ? signed(delta, unit) : "—",
 });
 const observedCell = (from, to, delta, unit) => create("span", {},
   changeCell(delta, unit ? "%p" : ""), create("small", { text: pair(from, to, unit) }));
@@ -68,7 +68,8 @@ export function weightRange(rows) {
   const weights = rows.map(row => row.change.deltaPp).filter(valid);
   if (!weights.length) return "기간 비중 미확보";
   const low = Math.min(...weights), high = Math.max(...weights);
-  const range = low === high ? signed(low, "%p", 4) : signed(low, "%p", 4) + " ~ " + signed(high, "%p", 4);
+  const first = signed(low, "%p"), last = signed(high, "%p");
+  const range = first === last ? first : first + " ~ " + last;
   return range + (rows.length > 1 ? " · " + weights.length + "/" + rows.length + "개 ETF" : "");
 }
 

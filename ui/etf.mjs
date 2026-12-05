@@ -90,8 +90,8 @@ function renderRows(results, rows, emptyMessage, page = 0) {
     rows.slice(start, start + size).map(({ change, fund }) => [
       create("span", {}, create("strong", { text: change.name || change.code }), create("small", {}, badge(change.kind, KINDS[change.kind]), " ", change.code)),
       create("span", {}, fund.name, create("small", { text: fund.comparison.from + " → " + fund.comparison.to })),
-      quantity(change.previousWeight, "%", 4) + " → " + quantity(change.newWeight, "%", 4),
-      create("strong", { className: direction(change.deltaPp), text: signed(change.deltaPp, "%p", 4) }),
+      quantity(change.previousWeight, "%") + " → " + quantity(change.newWeight, "%"),
+      create("strong", { className: direction(change.deltaPp), text: signed(change.deltaPp, "%p") }),
     ]),
     { numeric: [2, 3], label: results.title },
   ) : empty(emptyMessage));
