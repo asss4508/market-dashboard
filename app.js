@@ -3,7 +3,7 @@ import { chartCard, clearSharedDate, destroyPlots } from "./ui/charts.mjs";
 import { renderEtf } from "./ui/etf.mjs";
 import { marketAveragePanel } from "./ui/breadth-ma.mjs";
 import { renderUsDerivatives, usBounds } from "./ui/us-derivatives.mjs";
-import { renderPersonalKrx } from "./ui/krx-personal.mjs";
+import { renderPersonalKrx, refreshPersonalKrx } from "./ui/krx-personal.mjs";
 import { seriesFreshness } from "./ui/freshness.mjs";
 import { renderAvailability } from "./ui/availability.mjs";
 import { personalFlows } from "./ui/personal-flows.mjs";
@@ -791,6 +791,7 @@ function selectPage(page, changeUrl) {
   if (state.page === "us-derivatives") void loadUs();
   if (!state.busy && previousPage !== state.page && [previousPage, state.page].includes("us-derivatives")) updateRangeBounds();
   if (state.page === "flows" || state.page === "charts") void personal.refresh();
+  if (state.page === "derivatives") void refreshPersonalKrx();
   if (state.page === "etf") void loadEtfs();
   if (!state.busy) void refreshOpenMarket();
   if (changeUrl && location.hash !== "#" + state.page) history.replaceState(null, "", "#" + state.page);
@@ -900,6 +901,7 @@ async function main() {
   void personal.restore();
   function refreshVisibleFlows() {
     if (!document.hidden && ["flows", "charts"].includes(state.page)) void personal.refresh();
+    if (!document.hidden && state.page === "derivatives") void refreshPersonalKrx();
   }
   window.addEventListener("focus", refreshVisibleFlows);
   document.addEventListener("visibilitychange", refreshVisibleFlows);

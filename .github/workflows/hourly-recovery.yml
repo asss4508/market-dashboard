@@ -25,6 +25,7 @@ jobs:
           sparse-checkout: |
             /scripts/recover_hourly.py
             /scripts/check_refresh.py
+            /scripts/check_publication.py
       - name: Check latest full collection
         run: python3 scripts/recover_hourly.py
         id: first_check
@@ -35,6 +36,7 @@ jobs:
           while (( SECONDS < until_time )); do
             sleep 300
             python3 scripts/recover_hourly.py || echo "::warning::Unable to verify collection. Retry in five minutes."
+            python3 scripts/check_publication.py || echo "::warning::Public release check unavailable. Retry in five minutes."
           done
       - name: Arm the next hourly recovery session
         run: gh workflow run hourly-recovery.yml --repo "$GITHUB_REPOSITORY" --ref master

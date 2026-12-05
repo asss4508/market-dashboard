@@ -81,6 +81,9 @@ def exercise_summary(page):
             ([day,value]) => ({date:'2026-11-' + day,value}))});
           const lines = [make('A', [[10,1000],[11,10],[12,20],[13,30],[14,2000]]),
             make('B', [[10,50],[11,5],[12,null]]), make('C', [[10,90]])];
+          lines[0].source = {name:'FRED',url:'https://fred.stlouisfed.org/series/DGS2'};
+          lines[0].deliverySources = {treasury:{name:'Treasury',url:'https://home.treasury.gov/'}};
+          lines[0].points[3].deliverySource = 'treasury';
           const range={from:'2026-11-11',to:'2026-11-13'};
           for (const mode of ['indexed','cumulative']) {
             const card=chartCard({key:'test-'+mode,title:'Test', lines:lines.map(
@@ -93,6 +96,14 @@ def exercise_summary(page):
         card = page.locator('[data-test-mode="indexed"]').last
         summary = card.locator(".chart-meta")
         assert "300 지수" in summary.inner_text()
+        assert summary.get_by_role("link", name="Treasury").get_attribute("href") == "https://home.treasury.gov/"
+        if chart_available:
+            canvas = card.locator("canvas").first
+            canvas.focus()
+            canvas.press("ArrowRight")
+            assert "Treasury" in card.locator(".chart-readout").inner_text()
+            canvas.press("ArrowLeft")
+            assert "FRED" in card.locator(".chart-readout").inner_text()
         assert "차트 마지막 날 자료 없음" in summary.inner_text()
         assert "구간 자료 없음 · 이전 관측 2026-11-10" in summary.inner_text()
         assert card.locator("canvas").is_visible() == chart_available

@@ -1,5 +1,10 @@
 ﻿import { koreaDate, toDay, valid } from "./dom.mjs";
 
+export function observationSource(line, point) {
+  if (point === undefined) return line?.latestDeliverySource || line?.source;
+  return line?.deliverySources?.[point?.deliverySource] || line?.source;
+}
+
 export const PAGES = {
   overview: { label: "전체 개요", description: "지금의 시장 판단과 그 근거, 판단이 달라질 조건을 먼저 확인합니다." },
   flows: { label: "투자자 수급", description: "코스피·코스닥의 기관, 외국인, 개인 순매수 흐름과 거래대금을 비교합니다." },

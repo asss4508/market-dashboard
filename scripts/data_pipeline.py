@@ -49,6 +49,8 @@ KOFIA = Source("금융투자협회 · 금융위원회", "https://www.data.go.kr/
 KRX_ARCHIVE = Source("한국거래소 · 기존 보관 이력", "https://data.krx.co.kr/", "기존 대시보드 기록", "기존 보관 이력 · 신규 직접 수집은 재배포 권한 필요")
 KRX = Source("한국거래소", "https://data.krx.co.kr/", "공식 시세 및 통계 조회", "신규 데이터의 공개 재배포 승인 필요")
 DERIVED = Source("공식 관측값으로 계산", "https://ecos.bok.or.kr/", "동일 기준일 관측값 비교", "기초 통계의 출처 및 이용 조건 적용")
+TREASURY = Source("미국 재무부", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve", "공개 일별 명목 고정만기 수익률 XML", "미국 재무부 통계 · 출처 표시")
+TREASURY_TENORS = {"us2y": "BC_2YEAR", "us10y": "BC_10YEAR"}
 
 
 def fred_source(code):
@@ -326,6 +328,9 @@ class Dashboard:
                 continue
             for point in series.get("points", []):
                 self.put(key, point["date"], point["value"], point["collectedAt"], point["availableAt"])
+                if (key in TREASURY_TENORS and point.get("deliverySource") == "treasury"
+                        and point["date"] in self.observations[key]):
+                    self.observations[key][point["date"]]["deliverySource"] = "treasury"
                 if (key.endswith(("_median", "_price_estimate")) and point.get("valuationBasis")
                         and point["date"] in self.observations[key]):
                     self.observations[key][point["date"]]["valuationBasis"] = point["valuationBasis"]
@@ -441,6 +446,12 @@ class Dashboard:
                 "lastAttemptAt": attempt_at, "status": status,
                 "expectedLagDays": spec.expected_lag, "error": error,
             }
+            if key in TREASURY_TENORS:
+                routes = {"fred": vars(spec.source).copy(), "treasury": vars(TREASURY).copy()}
+                series[key]["deliverySources"] = routes
+                series[key]["latestDeliverySource"] = (
+                    routes[points[-1].get("deliverySource", "fred")] if points else None
+                )
             catalog.append({
                 "id": key, "label": spec.label, "category": spec.category, "unit": spec.unit,
                 "definition": spec.definition, "sourceUrl": spec.source.url, "access": spec.source.access,

@@ -1,6 +1,6 @@
 import { freshnessLabels, seriesFreshness } from "./freshness.mjs";
 import { badge, cardHeading, create, direction, empty, format, quantity, signed, sourceLink, table, timestamp, valid } from "./dom.mjs";
-import { SCORE_LABELS } from "./market.mjs";
+import { observationSource, SCORE_LABELS } from "./market.mjs";
 
 function trgm(value) {
   return String(value || "").replaceAll("_", " ");
@@ -171,6 +171,7 @@ export function renderSeriesTable(title, ids, dashboard) {
     const entry = map.get(id);
     const freshness = seriesFreshness(line);
     const point = line?.points?.at(-1);
+    const source = observationSource(line);
     return [
       create("strong", { text: line?.label || entry?.label || trgm(id) }),
       quantity(point?.value, line?.unit),
@@ -178,7 +179,7 @@ export function renderSeriesTable(title, ids, dashboard) {
       create("span", {}, badge(freshness.badgeCode, freshness.label),
         (line?.error || entry?.limitation) && create("small", { text: line?.error || entry?.limitation })),
       create("span", {},
-        sourceLink(line?.source?.name || "자료 출처", line?.source?.url || entry?.sourceUrl),
+        sourceLink(source?.name || "자료 출처", source?.url || entry?.sourceUrl),
         (line?.definition || entry?.definition) && create("small", { text: line?.definition || entry?.definition })),
     ];
   });
@@ -260,6 +261,7 @@ export function renderStatus(dashboard, extra) {
 
   const catalog = dashboard.catalog.map(item => ({
     item, line: dashboard.series[item.id], status: seriesFreshness(dashboard.series[item.id]),
+    source: observationSource(dashboard.series[item.id]),
   }));
   const counts = new Map();
   for (const { status } of catalog) counts.set(status.code, (counts.get(status.code) || 0) + 1);
@@ -280,9 +282,9 @@ export function renderStatus(dashboard, extra) {
     const key = search.value.trim().toLocaleLowerCase("ko");
     const groups = new Map();
     for (const entry of catalog) {
-      const { item, line, status } = entry;
+      const { item, line, status, source } = entry;
       if (scope.value && scope.value !== status.code) continue;
-      if (![item.id, item.label, item.category, line?.scope, line?.source?.name]
+      if (![item.id, item.label, item.category, line?.scope, line?.source?.name, source?.name]
         .some(value => value?.toLocaleLowerCase("ko").includes(key))) continue;
       const category = item.category || "기타";
       if (!groups.has(category)) groups.set(category, []);
@@ -294,14 +296,14 @@ export function renderStatus(dashboard, extra) {
       const summary = create("summary", {}, create("strong", { text: category }),
         create("span", { className: "meta", text: "공표 범위 내 " + healthy + " · 그 외 " + (total - healthy) }));
       const panel = create("details", { open: groups.size === 1 || Boolean(key || scope.value) }, summary);
-      const tableRows = entries.map(({ item, line, status }) => [
+      const tableRows = entries.map(({ item, line, status, source }) => [
         create("span", {}, item.label, create("small", { text: line?.scope })),
         create("span", {}, status.date || "—", status.date && valid(status.limit) && create("small", {
           text: status.age + "일 전 · 기준 " + status.limit + "일 이내",
         })),
         create("span", {}, badge(status.badgeCode, status.label), line?.error && create("small", { text: line.error })),
-        create("span", {}, sourceLink(line?.source?.name || "공식 출처", line?.source?.url || item.sourceUrl),
-          create("small", { text: [item.access, item.license].filter(Boolean).join(" · ") })),
+        create("span", {}, sourceLink(source?.name || "공식 출처", source?.url || item.sourceUrl),
+          create("small", { text: [source?.access || item.access, source?.license || item.license].filter(Boolean).join(" · ") })),
         line?.lastAttemptAt ? timestamp(line.lastAttemptAt) : "시도 기록 없음",
       ]);
       panel.append(table(["지표", "최근 관측일", "상태", "출처와 이용 범위", "최근 수집 시도 (한국)"], tableRows, { label: category + " 자료 상태" }));

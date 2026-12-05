@@ -21,6 +21,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/check_refresh.py
+            /scripts/recover_hourly.py
+            /scripts/check_publication.py
             /data/dashboard.json
             /data/research.json
             /data/us-derivatives.json
@@ -60,3 +62,8 @@ jobs:
             exit 1
           fi
           echo 'A required source attempt was missing or had a transient failure. Dispatched one retry of the daily collector.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the data actually served by Pages
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_publication.py

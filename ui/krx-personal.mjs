@@ -1,4 +1,5 @@
 import { create, koreaDate, quantity, sourceLink, table } from "./dom.mjs";
+import { savedDirectory } from "./personal-flows.mjs";
 
 const optionFields = ["call_oi", "put_oi", "call_volume", "put_volume"];
 const futureFields = ["futures_oi", "futures_volume"];
@@ -61,39 +62,97 @@ export function parseLocalKrx(text, today = koreaDate()) {
   }));
 }
 
-// Only the current tab holds the parsed private observations. Drop the file reference after reading.
+// Only the directory handle persists. Parsed observations stay in this tab.
 let groups = [], selectedId = "", page = 0, generation = 0, lastError = "", redraw;
+let directory = null, restored = false, reading = false, fileStamp = "";
+const storageKey = "krx-derivatives";
+async function readCsv(file, token, force = false) {
+  if (file.size > limit) throw Error("8 MiB 이하의 CSV 파일을 선택해 주세요.");
+  const stamp = file.lastModified + "/" + file.size;
+  if (!force && stamp === fileStamp && !lastError) return;
+  const next = parseLocalKrx(await file.text());
+  if (generation !== token) return;
+  groups = next;
+  fileStamp = stamp;
+  page = 0;
+  lastError = "";
+}
+
+export async function refreshPersonalKrx() {
+  if (reading) return;
+  const token = generation;
+  const previousGroups = groups, previousError = lastError, previousDirectory = directory;
+  reading = true;
+  try {
+    if (!restored) {
+      restored = true;
+      const handle = await savedDirectory("get", undefined, storageKey).catch(() => null);
+      if (token !== generation) return;
+      directory = handle;
+    }
+    if (!directory) return;
+    if (await directory.queryPermission({ mode: "read" }) !== "granted") {
+      throw Error("폴더 연결을 눌러 이 브라우저의 읽기 권한을 확인해 주세요.");
+    }
+    const handle = await directory.getFileHandle("krx-expiry.csv");
+    await readCsv(await handle.getFile(), token);
+  } catch (error) {
+    if (token === generation) lastError = error.name === "Error" ? error.message : "krx-expiry.csv를 읽지 못했습니다. 연결한 폴더를 확인해 주세요.";
+  } finally {
+    reading = false;
+    if (token === generation && (previousGroups !== groups || previousError !== lastError || previousDirectory !== directory)) redraw?.();
+  }
+}
 export function renderPersonalKrx() {
   const file = create("input", { type: "file", accept: ".csv,text/csv", "aria-label": "개인 KRX CSV 선택" });
   const clear = create("button", { type: "button", className: "button", text: "개인 자료 지우기" });
+  const connect = create("button", { type: "button", className: "button", text: "KRX 폴더 연결", hidden: !window.showDirectoryPicker });
   const note = create("p", { className: "meta", role: "status" });
   const body = create("div");
   const card = create("article", { className: "card card-pad span-12" },
     create("h3", { text: "개인 KRX 일별 선물·옵션" }),
-    create("p", { className: "meta", text: "개인 수집 파일 krx-expiry.csv를 이 탭 안에서 열어 거래일·장 구분별로 조회합니다. 새 파일을 열면 자료가 교체되고 탭을 닫거나 새로고침하면 지워집니다." }),
-    create("div", { className: "action-row" }, file, clear), note, body);
+    create("p", { className: "meta", text: "이 PC의 outputs/krx 폴더를 연결하면 이 화면에서 매분 최신 krx-expiry.csv를 확인합니다. CSV 한 개만 열 수도 있습니다." }),
+    create("div", { className: "action-row" }, connect, file, clear), note, body);
+  connect.onclick = async () => {
+    const token = ++generation;
+    try {
+      const handle = await window.showDirectoryPicker({ mode: "read", id: "krx-derivatives" });
+      const csv = await handle.getFileHandle("krx-expiry.csv");
+      await readCsv(await csv.getFile(), token, true);
+      if (token !== generation) return;
+      directory = handle;
+      restored = true;
+      await savedDirectory("put", handle, storageKey).catch(() => {});
+    } catch (error) {
+      if (token === generation && error.name !== "AbortError") lastError = "krx-expiry.csv가 있는 폴더를 선택하고 읽기를 허용해 주세요.";
+    }
+    redraw();
+  };
   file.onchange = async () => {
     const candidate = file.files?.[0];
     if (!candidate) return;
     const current = ++generation;
     file.value = "";
     try {
-      if (candidate.size > limit) throw Error("8 MiB 이하의 CSV 파일을 선택해 주세요.");
-      const parsed = parseLocalKrx(await candidate.text());
+      await readCsv(candidate, current, true);
       if (current !== generation) return;
-      groups = parsed;
-      page = 0;
-      lastError = "";
+      directory = null;
+      restored = true;
+      await savedDirectory("delete", undefined, storageKey).catch(() => {});
     } catch (error) {
       if (current !== generation) return;
       lastError = error instanceof Error && error.name === "Error" ? error.message : "CSV를 열지 못했습니다.";
     }
     redraw();
   };
-  clear.onclick = () => { generation++; groups = []; selectedId = ""; page = 0; lastError = ""; redraw(); };
+  clear.onclick = () => {
+    generation++; directory = null; restored = true; groups = []; selectedId = ""; fileStamp = ""; page = 0; lastError = "";
+    void savedDirectory("delete", undefined, storageKey).catch(() => {});
+    redraw();
+  };
   redraw = () => {
-    clear.hidden = !groups.length;
-    note.textContent = lastError;
+    clear.hidden = !groups.length && !directory;
+    note.textContent = lastError || (directory ? "폴더 연결됨 · 이 기기에서 자동 확인 중" : "");
     body.replaceChildren();
     if (!groups.length) return;
     const group = groups.find(g => g.id === selectedId) || groups[0];

@@ -158,11 +158,44 @@ def exercise(browser, url, day):
         assert method == "GET" and body is None and urlsplit(request_url).netloc == urlsplit(url).netloc
         assert not urlsplit(request_url).query and "daily.json" not in request_url
         path = urlsplit(request_url).path
-        assert path == "/" or (root / path.lstrip("/")).is_file()
+        # The Pages packaging step emits the release marker outside the source tree.
+        assert path in {"/", "/data/publication.json"} or (root / path.lstrip("/")).is_file()
         assert not any(value in request_url + json.dumps(headers) for value in sentinels)
     assert not sockets and not errors, (sockets, errors)
     context.close()
     print(f"PASS file, invalid input, disconnect, OPFS reconnect/refresh and {len(requests)} local-only requests")
+
+
+def check_derivatives_folder(browser, url):
+    context = browser.new_context()
+    context.add_init_script("""window.showDirectoryPicker = async () =>
+      (await navigator.storage.getDirectory()).getDirectoryHandle('test-krx', {create:true});""")
+    page = context.new_page()
+    page.goto(url + "/#derivatives", wait_until="networkidle")
+    panel = page.locator("article").filter(has=page.get_by_role("heading", name="개인 KRX 일별 선물·옵션"))
+    def write_csv(day):
+        csv = ("date,product,scope,session,call_oi,put_oi,call_volume,put_volume,futures_oi,futures_volume,oi_date,oi_timing,source_url\n" +
+               day + ",KOSPI200_FUTURES,sample,regular,,,,,32,70,,reported-unspecified,")
+        page.evaluate("""async text => {
+          const dir = await window.showDirectoryPicker();
+          const handle = await dir.getFileHandle('krx-expiry.csv', {create:true});
+          const file = await handle.createWritable();
+          await file.write(text); await file.close();
+        }""", csv)
+    write_csv("2020-01-02")
+    panel.get_by_role("button", name="KRX 폴더 연결").click()
+    expect(panel).to_contain_text("2020-01-02")
+    page.reload()
+    expect(panel).to_contain_text("2020-01-02")
+    write_csv("2020-01-03")
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(panel).to_contain_text("2020-01-03")
+    panel.get_by_role("button", name="개인 자료 지우기").click()
+    expect(panel.get_by_role("table")).to_have_count(0)
+    page.reload()
+    expect(panel.get_by_role("button", name="KRX 폴더 연결")).to_be_visible()
+    expect(panel.get_by_role("table")).to_have_count(0)
+    context.close()
 
 
 if __name__ == "__main__":
@@ -176,6 +209,7 @@ if __name__ == "__main__":
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(executable_path=os.getenv("CHART_TEST_CHROMIUM"))
                 exercise(browser, f"http://127.0.0.1:{server.server_port}", observed_day)
+                check_derivatives_folder(browser, f"http://127.0.0.1:{server.server_port}")
                 browser.close()
         finally:
             server.shutdown()

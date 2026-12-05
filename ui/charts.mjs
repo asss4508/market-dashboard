@@ -1,5 +1,7 @@
 ﻿import { byId, create, dateString, downloadCsv, empty, format, quantity, sourceLink, toDay, valid } from "./dom.mjs";
 
+import { observationSource } from "./market.mjs";
+
 const colors = () => getComputedStyle(document.documentElement);
 const instances = new Set();
 const rangeViews = new Set();
@@ -47,7 +49,8 @@ function formatReadout(plot) {
   const values = plot.chart.data.datasets.flatMap((line, i) => {
     if (!plot.chart.isDatasetVisible(i)) return [];
     const point = line.points.get(sharedDay);
-    return point == null ? [] : [line.label + " " + quantity(point, line.displayUnit, line.digits)];
+    const delivery = line.deliveryNames?.get(sharedDay);
+    return point == null ? [] : [line.label + " " + quantity(point, line.displayUnit, line.digits) + (delivery ? " · " + delivery : "")];
   });
   plot.readout.textContent = dateString(sharedDay) + " · " + (values.join("  /  ") || "해당 날짜 관측 없음");
 }
@@ -366,7 +369,8 @@ function displayData(lines, dateRange, opts) {
     return {
       id: line.id,
       label: line.label,
-      source: line.source,
+      source: observationSource(line, raw.findLast((p) => valid(p.value)) || null),
+      deliveryNames: line.deliverySources && new Map(raw.map(p => [toDay(p.date), observationSource(line, p)?.name])),
       priorDate: !raw.some((p) => valid(p.value)) ? line.points.findLast((p) => p.date < dateRange.from && valid(p.value))?.date : null,
       cumulative: line.cumulative,
       indexDate: base ? indexDate : null,

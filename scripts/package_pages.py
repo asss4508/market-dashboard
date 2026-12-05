@@ -2,6 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 import json
+import subprocess
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,8 @@ groups = {
     'us': ('us-derivatives',),
 }
 versions = {}
+versions['dataTree'] = subprocess.check_output(
+    ['git', 'rev-parse', 'HEAD:data'], cwd=ROOT, text=True).strip()
 for group, files in groups.items():
     digest = sha256()
     for name in files:

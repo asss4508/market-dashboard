@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectFlow, comparisonLabel, withPersonalHistory } from '../ui/market.mjs';
+import { selectFlow, comparisonLabel, withPersonalHistory, observationSource } from '../ui/market.mjs';
+
+test('yield provenance follows the displayed observation, including primary-only history', () => {
+  const fred = {name:'FRED'}, treasury = {name:'미국 재무부'};
+  const series = {source:fred, deliverySources:{fred, treasury}, latestDeliverySource:treasury};
+  assert.equal(observationSource(series), treasury);
+  assert.equal(observationSource(series, {deliverySource:'treasury'}), treasury);
+  assert.equal(observationSource(series, {date:'2026-12-01'}), fred);
+  assert.equal(observationSource({source:fred}), fred);
+});
 
 function line(id, date, extra={}) {
   return {id, unit:'억원', scope:'코스피+코스닥', frequency:'daily',

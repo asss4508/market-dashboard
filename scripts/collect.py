@@ -19,6 +19,7 @@ from data_pipeline import (
 )
 from derivatives import ECOS_DERIVATIVE_SERIES, ECOS_DERIVATIVE_UNITS, derive_monthly_option_ratios
 from fsc_cds import collect as collect_fsc_cds
+from treasury_yields import supplement_yields
 from valuation import collect_screen, update_price_estimates
 
 
@@ -331,6 +332,7 @@ def run_sources(dashboard, client, backfill):
     for key in FRED_SERIES:
         start = dashboard.since(key, backfill)
         safely_collect(dashboard, [key], lambda: {key: fred_observations(client, key, start, end)})
+    supplement_yields(dashboard, client)
     for key in ECOS_SERIES:
         start = dashboard.since(key, backfill)
         safely_collect(dashboard, [key], lambda: {key: ecos_observations(client, key, ecos_key, start, end)})

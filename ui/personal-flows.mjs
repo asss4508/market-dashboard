@@ -28,7 +28,7 @@ export function personalSeries(data, collectedAt, today = koreaDate()) {
 }
 
 // Remember only the permission-bearing directory handle. Observations stay in memory.
-async function savedDirectory(operation, handle) {
+export async function savedDirectory(operation, handle, key = "folder") {
   const db = await new Promise((resolve, reject) => {
     const open = indexedDB.open("kr-market-personal-folder", 1);
     open.onupgradeneeded = () => open.result.createObjectStore("settings");
@@ -39,7 +39,7 @@ async function savedDirectory(operation, handle) {
     return await new Promise((resolve, reject) => {
       const tx = db.transaction("settings", operation === "get" ? "readonly" : "readwrite");
       const s = tx.objectStore("settings");
-      const request = operation === "get" ? s.get("folder") : operation === "put" ? s.put(handle, "folder") : s.delete("folder");
+      const request = operation === "get" ? s.get(key) : operation === "put" ? s.put(handle, key) : s.delete(key);
       tx.oncomplete = () => resolve(request.result);
       tx.onabort = () => reject(tx.error);
     });
