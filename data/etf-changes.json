@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T03:07:29+09:00",
+  "generatedAt": "2026-12-06T03:47:37+09:00",
   "etfs": [
     {
       "id": "tiger",
@@ -38496,9 +38496,9 @@
       "issuer": "신한자산운용",
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
-      "status": "delayed",
+      "status": "current",
       "scope": "holdings-per-cu",
-      "statusReason": "2026-12-04 · 해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.",
+      "statusReason": null,
       "latest": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-04T08:53:10+09:00",
@@ -39199,9 +39199,9 @@
       "issuer": "신한자산운용",
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
-      "status": "delayed",
+      "status": "current",
       "scope": "holdings-per-cu",
-      "statusReason": "2026-12-04 · 해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.",
+      "statusReason": null,
       "latest": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-04T08:53:10+09:00",
@@ -39782,9 +39782,9 @@
       "issuer": "신한자산운용",
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
-      "status": "delayed",
+      "status": "current",
       "scope": "holdings-per-cu",
-      "statusReason": "2026-12-04 · 해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.",
+      "statusReason": null,
       "latest": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-04T08:53:10+09:00",
@@ -40365,9 +40365,9 @@
       "issuer": "신한자산운용",
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
-      "status": "delayed",
+      "status": "current",
       "scope": "holdings-per-cu",
-      "statusReason": "2026-12-04 · 해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.",
+      "statusReason": null,
       "latest": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-04T08:53:10+09:00",
@@ -45141,38 +45141,6 @@
       "stage": "source",
       "date": "2026-12-04",
       "httpStatus": 403,
-      "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
-    },
-    {
-      "id": "sol429980",
-      "code": "source_timeout",
-      "stage": "source",
-      "date": "2026-12-04",
-      "httpStatus": null,
-      "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
-    },
-    {
-      "id": "sol455860",
-      "code": "source_timeout",
-      "stage": "source",
-      "date": "2026-12-04",
-      "httpStatus": null,
-      "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
-    },
-    {
-      "id": "sol455850",
-      "code": "source_timeout",
-      "stage": "source",
-      "date": "2026-12-04",
-      "httpStatus": null,
-      "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
-    },
-    {
-      "id": "sol464610",
-      "code": "source_timeout",
-      "stage": "source",
-      "date": "2026-12-04",
-      "httpStatus": null,
       "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
     }
   ]
