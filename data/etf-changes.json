@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T11:02:55+09:00",
+  "generatedAt": "2026-12-06T11:22:25+09:00",
   "etfs": [
     {
       "id": "tiger",
@@ -12,9 +12,9 @@
       "issuer": "미래에셋자산운용",
       "sourceName": "미래에셋자산운용",
       "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
-      "status": "current",
+      "status": "delayed",
       "scope": "holdings-per-cu",
-      "statusReason": null,
+      "statusReason": "2026-12-04 · 해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다.",
       "latest": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-04T08:07:16+09:00",
@@ -45041,13 +45041,11 @@
   "errors": [
     {
       "id": "tiger",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
+      "code": "http_error",
+      "stage": "tiger_workbook",
+      "date": "2026-12-04",
+      "httpStatus": 404,
+      "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
     },
     {
       "id": "koact",
@@ -45056,81 +45054,6 @@
       "date": "2026-12-04",
       "httpStatus": 403,
       "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
-    },
-    {
-      "id": "time-1",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-2",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-5",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-6",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-8",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-9",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-11",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-12",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-13",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-15",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-16",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-17",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-19",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-20",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
-    },
-    {
-      "id": "time-25",
-      "code": "no_published_basket",
-      "message": "조회 기간에 검증할 수 있는 공개 구성종목이 없습니다."
     },
     {
       "id": "koact-0219B0",

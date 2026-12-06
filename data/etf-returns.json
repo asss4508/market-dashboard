@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-06T11:04:41+09:00",
+  "generatedAt": "2026-12-06T11:23:27+09:00",
   "marketSession": "2026-12-04",
   "asOf": "2026-12-03",
   "windows": {
@@ -83,7 +83,7 @@
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
       "asOf": "2026-12-03",
       "listingDate": "2026-03-10",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 18.692285,
@@ -121,8 +121,7 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "0163Y0": {
       "sourceName": "삼성액티브자산운용",
@@ -266,7 +265,7 @@
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=1",
       "asOf": "2026-12-03",
       "listingDate": "2021-12-15",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 1.488037,
@@ -304,15 +303,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "426030": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=2",
       "asOf": "2026-12-03",
       "listingDate": "2022-05-11",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 7.529597,
@@ -350,15 +348,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "426020": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=5",
       "asOf": "2026-12-03",
       "listingDate": "2022-05-11",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 2.003424,
@@ -396,15 +393,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "456600": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=6",
       "asOf": "2026-12-03",
       "listingDate": "2023-05-16",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 6.999995,
@@ -442,15 +438,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "494180": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=8",
       "asOf": "2026-12-03",
       "listingDate": "2024-10-29",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 0.642731,
@@ -488,15 +483,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "485810": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=9",
       "asOf": "2026-12-03",
       "listingDate": "2024-07-02",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 0.213279,
@@ -534,15 +528,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "385720": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=11",
       "asOf": "2026-12-03",
       "listingDate": "2021-05-25",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 15.861,
@@ -580,15 +573,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "441800": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=12",
       "asOf": "2026-12-03",
       "listingDate": "2022-09-27",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 11.51984,
@@ -626,15 +618,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "463050": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=13",
       "asOf": "2026-12-03",
       "listingDate": "2023-08-17",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 7.041042,
@@ -672,15 +663,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "495060": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=15",
       "asOf": "2026-12-03",
       "listingDate": "2024-11-04",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 14.274034,
@@ -718,15 +708,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "404120": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=16",
       "asOf": "2026-12-03",
       "listingDate": "2021-10-29",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 20.51378,
@@ -764,15 +753,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "385710": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=17",
       "asOf": "2026-12-03",
       "listingDate": "2021-05-25",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 5.598326,
@@ -810,15 +798,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "0043Y0": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=19",
       "asOf": "2026-12-03",
       "listingDate": "2025-05-13",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 11.60388,
@@ -856,15 +843,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "478150": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=20",
       "asOf": "2026-12-03",
       "listingDate": "2024-04-23",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 4.689333,
@@ -902,15 +888,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "0185L0": {
       "sourceName": "타임폴리오자산운용",
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
       "asOf": "2026-12-03",
       "listingDate": "2026-05-19",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 11.35622,
@@ -948,8 +933,7 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "ValueError"
+      }
     },
     "0219B0": {
       "sourceName": "삼성액티브자산운용",
@@ -1945,7 +1929,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
           "asOf": "2026-12-02",
           "listingDate": "2026-03-10",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 16.617133,
@@ -1983,8 +1967,7 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0163Y0": {
           "sourceName": "삼성액티브자산운용",
@@ -2128,7 +2111,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=1",
           "asOf": "2026-12-02",
           "listingDate": "2021-12-15",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 3.109626,
@@ -2166,15 +2149,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "426030": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=2",
           "asOf": "2026-12-02",
           "listingDate": "2022-05-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 7.793469,
@@ -2212,15 +2194,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "426020": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=5",
           "asOf": "2026-12-02",
           "listingDate": "2022-05-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 1.902144,
@@ -2258,15 +2239,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "456600": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=6",
           "asOf": "2026-12-02",
           "listingDate": "2023-05-16",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 6.804659,
@@ -2304,15 +2284,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "494180": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=8",
           "asOf": "2026-12-02",
           "listingDate": "2024-10-29",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 1.884718,
@@ -2350,15 +2329,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "485810": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=9",
           "asOf": "2026-12-02",
           "listingDate": "2024-07-02",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -2.159968,
@@ -2396,15 +2374,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "385720": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=11",
           "asOf": "2026-12-02",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 12.813833,
@@ -2442,15 +2419,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "441800": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=12",
           "asOf": "2026-12-02",
           "listingDate": "2022-09-27",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 8.565529,
@@ -2488,15 +2464,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "463050": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=13",
           "asOf": "2026-12-02",
           "listingDate": "2023-08-17",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 7.863568,
@@ -2534,15 +2509,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "495060": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=15",
           "asOf": "2026-12-02",
           "listingDate": "2024-11-04",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 11.147701,
@@ -2580,15 +2554,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "404120": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=16",
           "asOf": "2026-12-02",
           "listingDate": "2021-10-29",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 13.0339,
@@ -2626,15 +2599,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "385710": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=17",
           "asOf": "2026-12-02",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 3.819372,
@@ -2672,15 +2644,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0043Y0": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=19",
           "asOf": "2026-12-02",
           "listingDate": "2025-05-13",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.783392,
@@ -2718,15 +2689,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "478150": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=20",
           "asOf": "2026-12-02",
           "listingDate": "2024-04-23",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 3.755259,
@@ -2764,15 +2734,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0185L0": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
           "asOf": "2026-12-02",
           "listingDate": "2026-05-19",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 6.098796,
@@ -2810,8 +2779,7 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0219B0": {
           "sourceName": "삼성액티브자산운용",
@@ -3807,7 +3775,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
           "asOf": "2026-12-04",
           "listingDate": "2026-03-10",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.576195,
@@ -3845,8 +3813,7 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0163Y0": {
           "sourceName": "삼성액티브자산운용",
@@ -3990,7 +3957,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=1",
           "asOf": "2026-12-04",
           "listingDate": "2021-12-15",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -4.236855,
@@ -4028,15 +3995,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "426030": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=2",
           "asOf": "2026-12-04",
           "listingDate": "2022-05-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 10.762871,
@@ -4074,15 +4040,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "426020": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=5",
           "asOf": "2026-12-04",
           "listingDate": "2022-05-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 2.775569,
@@ -4120,15 +4085,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "456600": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=6",
           "asOf": "2026-12-04",
           "listingDate": "2023-05-16",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 9.40774,
@@ -4166,15 +4130,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "494180": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=8",
           "asOf": "2026-12-04",
           "listingDate": "2024-10-29",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.182494,
@@ -4212,15 +4175,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "485810": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=9",
           "asOf": "2026-12-04",
           "listingDate": "2024-07-02",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.974853,
@@ -4258,15 +4220,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "385720": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=11",
           "asOf": "2026-12-04",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.590243,
@@ -4304,15 +4265,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "441800": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=12",
           "asOf": "2026-12-04",
           "listingDate": "2022-09-27",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.102099,
@@ -4350,15 +4310,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "463050": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=13",
           "asOf": "2026-12-04",
           "listingDate": "2023-08-17",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -2.38326,
@@ -4396,15 +4355,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "495060": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=15",
           "asOf": "2026-12-04",
           "listingDate": "2024-11-04",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.505469,
@@ -4442,15 +4400,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "404120": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=16",
           "asOf": "2026-12-04",
           "listingDate": "2021-10-29",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 6.309802,
@@ -4488,15 +4445,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "385710": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=17",
           "asOf": "2026-12-04",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -3.303722,
@@ -4534,15 +4490,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0043Y0": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=19",
           "asOf": "2026-12-04",
           "listingDate": "2025-05-13",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 9.508727,
@@ -4580,15 +4535,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "478150": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=20",
           "asOf": "2026-12-04",
           "listingDate": "2024-04-23",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.375577,
@@ -4626,15 +4580,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0185L0": {
           "sourceName": "타임폴리오자산운용",
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
           "asOf": "2026-12-04",
           "listingDate": "2026-05-19",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 7.671022,
@@ -4672,8 +4625,7 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "ValueError"
+          }
         },
         "0219B0": {
           "sourceName": "삼성액티브자산운용",
