@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-07T07:35:16+09:00",
+  "generatedAt": "2026-12-07T08:08:19+09:00",
   "marketSession": "2026-12-04",
   "asOf": "2026-12-03",
   "windows": {
@@ -37,7 +37,7 @@
       "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
       "asOf": "2026-12-03",
       "listingDate": "2026-06-02",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 16.112306,
@@ -75,8 +75,7 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_404"
+      }
     },
     "0162Y0": {
       "sourceName": "타임폴리오자산운용",
@@ -128,7 +127,7 @@
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU6",
       "asOf": "2026-12-03",
       "listingDate": "2026-03-10",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 18.482662,
@@ -166,8 +165,7 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0220B0": {
       "sourceName": "디에스자산운용",
@@ -940,7 +938,7 @@
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFV4",
       "asOf": "2026-12-03",
       "listingDate": "2026-07-14",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 21.800392,
@@ -978,15 +976,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "462900": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFJ9",
       "asOf": "2026-12-03",
       "listingDate": "2023-08-03",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 11.873389,
@@ -1024,15 +1021,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "482030": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM8",
       "asOf": "2026-12-03",
       "listingDate": "2024-05-14",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 17.428999,
@@ -1070,15 +1066,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0074K0": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFR6",
       "asOf": "2026-12-03",
       "listingDate": "2025-07-08",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 20.175718,
@@ -1116,15 +1111,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0150K0": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFT9",
       "asOf": "2026-12-03",
       "listingDate": "2026-01-13",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 25.807651,
@@ -1162,15 +1156,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0113G0": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFS9",
       "asOf": "2026-12-03",
       "listingDate": "2025-11-11",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 3.133584,
@@ -1208,15 +1201,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "487130": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFN8",
       "asOf": "2026-12-03",
       "listingDate": "2024-07-09",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 25.005933,
@@ -1254,15 +1246,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "476850": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM2",
       "asOf": "2026-12-03",
       "listingDate": "2024-02-27",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 18.512009,
@@ -1300,15 +1291,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0020H0": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFQ5",
       "asOf": "2026-12-03",
       "listingDate": "2025-03-11",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 20.850067,
@@ -1346,15 +1336,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "471040": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFL3",
       "asOf": "2026-12-03",
       "listingDate": "2023-11-21",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 12.40015,
@@ -1392,15 +1381,14 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0174B0": {
       "sourceName": "삼성액티브자산운용",
       "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU5",
       "asOf": "2026-12-03",
       "listingDate": "2026-04-14",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 18.428262,
@@ -1438,8 +1426,7 @@
           "end": "2026-12-03",
           "reason": null
         }
-      },
-      "error": "http_403"
+      }
     },
     "0243M0": {
       "sourceName": "디에스자산운용",
@@ -1883,7 +1870,7 @@
           "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
           "asOf": "2026-12-02",
           "listingDate": "2026-06-02",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 14.000528,
@@ -1921,8 +1908,7 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_404"
+          }
         },
         "0162Y0": {
           "sourceName": "타임폴리오자산운용",
@@ -1974,7 +1960,7 @@
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU6",
           "asOf": "2026-12-02",
           "listingDate": "2026-03-10",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 16.099026,
@@ -2012,8 +1998,7 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0220B0": {
           "sourceName": "디에스자산운용",
@@ -2786,7 +2771,7 @@
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFV4",
           "asOf": "2026-12-02",
           "listingDate": "2026-07-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 19.58464,
@@ -2824,15 +2809,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "462900": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFJ9",
           "asOf": "2026-12-02",
           "listingDate": "2023-08-03",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 11.896561,
@@ -2870,15 +2854,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "482030": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM8",
           "asOf": "2026-12-02",
           "listingDate": "2024-05-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 13.473356,
@@ -2916,15 +2899,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0074K0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFR6",
           "asOf": "2026-12-02",
           "listingDate": "2025-07-08",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 15.949345,
@@ -2962,15 +2944,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0150K0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFT9",
           "asOf": "2026-12-02",
           "listingDate": "2026-01-13",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 20.180958,
@@ -3008,15 +2989,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0113G0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFS9",
           "asOf": "2026-12-02",
           "listingDate": "2025-11-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.018644,
@@ -3054,15 +3034,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "487130": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFN8",
           "asOf": "2026-12-02",
           "listingDate": "2024-07-09",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 18.337566,
@@ -3100,15 +3079,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "476850": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM2",
           "asOf": "2026-12-02",
           "listingDate": "2024-02-27",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 14.657505,
@@ -3146,15 +3124,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0020H0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFQ5",
           "asOf": "2026-12-02",
           "listingDate": "2025-03-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 16.95986,
@@ -3192,15 +3169,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "471040": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFL3",
           "asOf": "2026-12-02",
           "listingDate": "2023-11-21",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 10.470776,
@@ -3238,15 +3214,14 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0174B0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU5",
           "asOf": "2026-12-02",
           "listingDate": "2026-04-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 13.5629,
@@ -3284,8 +3259,7 @@
               "end": "2026-12-02",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0243M0": {
           "sourceName": "디에스자산운용",
@@ -3727,64 +3701,18 @@
         "0204S0": {
           "sourceName": "미래에셋자산운용",
           "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
-          "asOf": "2026-12-03",
-          "listingDate": "2026-06-02",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": 16.112306,
-              "start": "2026-11-26",
-              "end": "2026-12-03",
-              "reason": null
-            },
-            "month": {
-              "value": 6.965754,
-              "start": "2026-11-03",
-              "end": "2026-12-03",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-03",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -24.09333,
-              "start": "2026-06-02",
-              "end": "2026-12-03",
-              "reason": null
-            }
-          },
-          "error": "http_404"
-        },
-        "0162Y0": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
           "asOf": "2026-12-04",
-          "listingDate": "2026-03-10",
+          "listingDate": "2026-06-02",
           "status": "current",
           "periods": {
             "week": {
-              "value": 0.576195,
+              "value": 0.726732,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -4.411717,
+              "value": -4.589337,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
@@ -3808,7 +3736,52 @@
               "reason": "not_listed"
             },
             "inception": {
-              "value": -54.361402,
+              "value": -29.598593,
+              "start": "2026-06-02",
+              "end": "2026-12-04",
+              "reason": null
+            }
+          }
+        },
+        "0162Y0": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
+          "asOf": "2026-12-04",
+          "listingDate": "2026-03-10",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 0.569868,
+              "start": "2026-11-27",
+              "end": "2026-12-04",
+              "reason": null
+            },
+            "month": {
+              "value": -4.417731,
+              "start": "2026-11-04",
+              "end": "2026-12-04",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-04",
+              "end": "2026-12-04",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-04",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-04",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -54.364273,
               "start": "2026-03-10",
               "end": "2026-12-04",
               "reason": null
@@ -3820,7 +3793,7 @@
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU6",
           "asOf": "2026-12-04",
           "listingDate": "2026-03-10",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.981772,
@@ -3858,8 +3831,7 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0220B0": {
           "sourceName": "디에스자산운용",
@@ -3960,37 +3932,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -4.236855,
+              "value": -4.243331,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": 8.203899,
+              "value": 8.196581,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -22.212275,
+              "value": -22.217536,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -24.403548,
+              "value": -24.408661,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -24.403548,
+              "value": -24.408661,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": -7.559221,
+              "value": -7.565473,
               "start": "2021-12-15",
               "end": "2026-12-04",
               "reason": null
@@ -4005,37 +3977,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 10.762871,
+              "value": 10.556812,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -5.191886,
+              "value": -5.368263,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 3.805188,
+              "value": 3.612073,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 7.28609,
+              "value": 7.086499,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 7.28609,
+              "value": 7.086499,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 264.381013,
+              "value": 263.703134,
               "start": "2022-05-11",
               "end": "2026-12-04",
               "reason": null
@@ -4050,37 +4022,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 2.775569,
+              "value": 2.592198,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -3.737963,
+              "value": -3.909713,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 1.64456,
+              "value": 1.463207,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 3.775212,
+              "value": 3.590057,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 3.775212,
+              "value": 3.590057,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 183.246364,
+              "value": 182.740998,
               "start": "2022-05-11",
               "end": "2026-12-04",
               "reason": null
@@ -4095,37 +4067,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 9.40774,
+              "value": 9.220949,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -6.233748,
+              "value": -6.393834,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 24.882257,
+              "value": 24.669046,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 28.382519,
+              "value": 28.163332,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 28.382519,
+              "value": 28.163332,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 341.890175,
+              "value": 341.135738,
               "start": "2023-05-16",
               "end": "2026-12-04",
               "reason": null
@@ -4140,37 +4112,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 0.182494,
+              "value": 0.006179,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -1.53932,
+              "value": -1.712605,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -9.501397,
+              "value": -9.660669,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -7.934252,
+              "value": -8.096282,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -7.934252,
+              "value": -8.096282,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 21.897528,
+              "value": 21.682996,
               "start": "2024-10-29",
               "end": "2026-12-04",
               "reason": null
@@ -4185,37 +4157,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 0.974853,
+              "value": 0.78545,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": 0.000243,
+              "value": -0.187332,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 10.346292,
+              "value": 10.139311,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 11.506648,
+              "value": 11.29749,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 11.506648,
+              "value": 11.29749,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 24.303306,
+              "value": 24.070145,
               "start": "2024-07-02",
               "end": "2026-12-04",
               "reason": null
@@ -4230,37 +4202,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 5.590243,
+              "value": 5.584135,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -10.558367,
+              "value": -10.563542,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 31.321143,
+              "value": 31.313545,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 25.070349,
+              "value": 25.063114,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 25.070349,
+              "value": 25.063114,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 88.745143,
+              "value": 88.734223,
               "start": "2021-05-25",
               "end": "2026-12-04",
               "reason": null
@@ -4275,37 +4247,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 5.102099,
+              "value": 5.095894,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -4.699474,
+              "value": -4.705101,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 19.342069,
+              "value": 19.335023,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 15.469397,
+              "value": 15.46258,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 15.469397,
+              "value": 15.46258,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 136.328788,
+              "value": 136.314835,
               "start": "2022-09-27",
               "end": "2026-12-04",
               "reason": null
@@ -4320,37 +4292,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -2.38326,
+              "value": -2.388753,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": 9.010205,
+              "value": 9.00407,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -46.992728,
+              "value": -46.995712,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -44.491627,
+              "value": -44.494751,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -44.491627,
+              "value": -44.494751,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 9.898619,
+              "value": 9.892434,
               "start": "2023-08-17",
               "end": "2026-12-04",
               "reason": null
@@ -4365,37 +4337,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 5.505469,
+              "value": 5.49879,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -7.43708,
+              "value": -7.44294,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 39.747824,
+              "value": 39.738978,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 33.044909,
+              "value": 33.036487,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 33.044909,
+              "value": 33.036487,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 116.740805,
+              "value": 116.727085,
               "start": "2024-11-04",
               "end": "2026-12-04",
               "reason": null
@@ -4410,37 +4382,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 6.309802,
+              "value": 6.301777,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -8.415871,
+              "value": -8.422785,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": 13.826302,
+              "value": 13.81771,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": 11.958017,
+              "value": 11.949565,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": 11.958017,
+              "value": 11.949565,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 97.159817,
+              "value": 97.144934,
               "start": "2021-10-29",
               "end": "2026-12-04",
               "reason": null
@@ -4455,37 +4427,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -3.303722,
+              "value": -3.310376,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -6.297266,
+              "value": -6.303713,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -10.482702,
+              "value": -10.488862,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -9.884158,
+              "value": -9.890359,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -9.884158,
+              "value": -9.890359,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": -8.220296,
+              "value": -8.226612,
               "start": "2021-05-25",
               "end": "2026-12-04",
               "reason": null
@@ -4500,37 +4472,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 9.508727,
+              "value": 9.314297,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -6.855571,
+              "value": -7.020947,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -0.356069,
+              "value": -0.532984,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -4.759264,
+              "value": -4.928362,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -4.759264,
+              "value": -4.928362,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 26.912434,
+              "value": 26.687103,
               "start": "2025-05-13",
               "end": "2026-12-04",
               "reason": null
@@ -4545,37 +4517,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 5.375577,
+              "value": 5.199241,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": -1.335772,
+              "value": -1.500877,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
             },
             "year": {
-              "value": -9.342682,
+              "value": -9.494388,
               "start": "2025-12-04",
               "end": "2026-12-04",
               "reason": null
             },
             "ytd": {
-              "value": -12.70201,
+              "value": -12.848095,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "year2026": {
-              "value": -12.70201,
+              "value": -12.848095,
               "start": "2025-12-30",
               "end": "2026-12-04",
               "reason": null
             },
             "inception": {
-              "value": 70.386183,
+              "value": 70.101058,
               "start": "2024-04-23",
               "end": "2026-12-04",
               "reason": null
@@ -4590,13 +4562,13 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 7.671022,
+              "value": 7.536472,
               "start": "2026-11-27",
               "end": "2026-12-04",
               "reason": null
             },
             "month": {
-              "value": 1.262871,
+              "value": 1.136329,
               "start": "2026-11-04",
               "end": "2026-12-04",
               "reason": null
@@ -4620,7 +4592,7 @@
               "reason": "not_listed"
             },
             "inception": {
-              "value": -35.376869,
+              "value": -35.457624,
               "start": "2026-05-19",
               "end": "2026-12-04",
               "reason": null
@@ -4632,7 +4604,7 @@
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFV4",
           "asOf": "2026-12-04",
           "listingDate": "2026-07-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 0.326337,
@@ -4670,15 +4642,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "462900": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFJ9",
           "asOf": "2026-12-04",
           "listingDate": "2023-08-03",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -2.269015,
@@ -4716,15 +4687,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "482030": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM8",
           "asOf": "2026-12-04",
           "listingDate": "2024-05-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 2.772144,
@@ -4762,15 +4732,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0074K0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFR6",
           "asOf": "2026-12-04",
           "listingDate": "2025-07-08",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 6.246598,
@@ -4808,15 +4777,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0150K0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFT9",
           "asOf": "2026-12-04",
           "listingDate": "2026-01-13",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 6.481812,
@@ -4854,15 +4822,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0113G0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFS9",
           "asOf": "2026-12-04",
           "listingDate": "2025-11-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 3.997917,
@@ -4900,15 +4867,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "487130": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFN8",
           "asOf": "2026-12-04",
           "listingDate": "2024-07-09",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 7.973884,
@@ -4946,15 +4912,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "476850": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM2",
           "asOf": "2026-12-04",
           "listingDate": "2024-02-27",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 7.587604,
@@ -4992,15 +4957,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0020H0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFQ5",
           "asOf": "2026-12-04",
           "listingDate": "2025-03-11",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 28.337889,
@@ -5038,15 +5002,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "471040": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFL3",
           "asOf": "2026-12-04",
           "listingDate": "2023-11-21",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 12.384875,
@@ -5084,15 +5047,14 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0174B0": {
           "sourceName": "삼성액티브자산운용",
           "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU5",
           "asOf": "2026-12-04",
           "listingDate": "2026-04-14",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 15.027981,
@@ -5130,8 +5092,7 @@
               "end": "2026-12-04",
               "reason": null
             }
-          },
-          "error": "http_403"
+          }
         },
         "0243M0": {
           "sourceName": "디에스자산운용",
@@ -5539,7 +5500,7 @@
           }
         }
       },
-      "coverage": 34
+      "coverage": 35
     }
   }
 }
