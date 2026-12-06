@@ -393,7 +393,8 @@ function macro() {
 const pagesById = {
   overview, flows, liquidity, breadth, valuation: valuations, derivatives, macro,
   backtest: () => renderBacktest(state.research, {}, true),
-  etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError, state.etfOverlap),
+  etf: () => renderEtf(state.etf, state.etfError, state.etfReturns, state.etfReturnsError, state.etfOverlap,
+    state.etfIntelligence, state.etfCapital, state.etfManagers, state.etfStudy),
   "us-derivatives": () => renderUsDerivatives(usData, usError, chart, () => loadUs(true)),
   charts: () => allChartSpecs.map(chart),
 };
@@ -497,21 +498,25 @@ function intradayFile() {
 async function loadEtfs() {
   if (etfLoading || Date.now() < nextEtfRead) return;
   etfLoading = true;
-  const [result, performance, overlap] = await Promise.all([
+  const [result, performance, overlap, intelligence, capital, managers, study] = await Promise.all([
     fetchData("data/etf-changes.json", data => data?.schemaVersion === 1 && Array.isArray(data.etfs)),
     fetchData("data/etf-returns.json", data => data?.schemaVersion === 1 && data.funds && typeof data.funds === "object"),
     fetchData("data/etf-overlap.json", data =>
       data?.schemaVersion === 1 && ["day", "week", "month"].every(key => Array.isArray(data.periods?.[key]?.items))),
+    fetchData("data/etf-intelligence.json", data => Array.isArray(data?.signals) && !!data.stocks),
+    fetchData("data/etf-capital.json", data => !!data?.funds),
+    fetchData("data/etf-managers.json", data => !!data?.funds),
+    fetchData("data/etf-signal-study.json", data => Array.isArray(data?.rows) && !!data.stocks),
   ]);
-  const error = [result.error, performance.error, overlap.error].filter(Boolean).join(" ") || null;
+  const files = [["etf", result], ["etfReturns", performance], ["etfOverlap", overlap],
+    ["etfIntelligence", intelligence], ["etfCapital", capital], ["etfManagers", managers], ["etfStudy", study]];
+  const error = files.map(([, file]) => file.error).filter(Boolean).join(" ") || null;
   nextEtfRead = Date.now() + (error ? 60000 : HOUR);
   let changed = error !== state.etfError || !state.etf;
-  if (!error || !state.etf || !state.etfReturns || !state.etfOverlap) {
-    for (const [key, file] of [["etf", result], ["etfReturns", performance], ["etfOverlap", overlap]]) {
-      if (!file.value) continue;
-      changed ||= JSON.stringify(state[key]) !== JSON.stringify(file.value);
-      state[key] = file.value;
-    }
+  for (const [key, file] of files) {
+    if (!file.value) continue;
+    changed ||= JSON.stringify(state[key]) !== JSON.stringify(file.value);
+    state[key] = file.value;
   }
   state.etfReturnsError = performance.error;
   state.etfError = error;

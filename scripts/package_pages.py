@@ -28,11 +28,14 @@ for module in sorted((target / 'ui').glob('etf*.mjs')):
     imports[url] = f'{url}?v={version}'
 index = target / 'index.html'
 html = index.read_text(encoding='utf-8')
+for asset in ('app.js', 'ui/etf-intelligence.css'):
+    digest = sha256((target / asset).read_bytes()).hexdigest()[:16]
+    html = html.replace(f'"{asset}"', f'"{asset}?v={digest}"')
 import_map = json.dumps({'imports': imports})
 index.write_text(html.replace('<head>', f'<head>\n  <script type="importmap">{import_map}</script>', 1), encoding='utf-8')
 groups = {
     'market': ('dashboard', 'intraday-status'),
-    'etf': ('etf-changes', 'etf-returns', 'etf-overlap', 'etf-managers'),
+    'etf': ('etf-changes', 'etf-returns', 'etf-overlap', 'etf-managers', 'etf-intelligence', 'etf-capital', 'etf-signal-study'),
     'us': ('us-derivatives',),
 }
 versions = {}

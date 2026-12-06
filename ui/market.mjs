@@ -15,7 +15,7 @@ export const PAGES = {
   "us-derivatives": { label: "미국 선물·옵션", description: "S&P 500 지수옵션의 콜·풋 거래와 S&P 500·나스닥 100 선물의 주체별 포지션을 비교합니다." },
   macro: { label: "매크로", description: "환율, 국채·회사채 금리, 통화량과 주식시장의 관계를 확인합니다." },
   backtest: { label: "백테스트", description: "지표 조건이 성립한 날 이후 코스피 수익률 분포와 표본을 확인합니다." },
-  etf: { label: "ETF 변화", description: "기간별 수익률을 비교하고, 각 ETF의 구성종목과 최근 편입·편출을 확인합니다." },
+  etf: { label: "ETF 변화", description: "오늘 확인할 종목과 운용사의 조정 방향, ETF 설정·환매 추정치를 살펴봅니다." },
   charts: { label: "전체 차트", description: "국내 지수와 수급, 환율·미국채 및 CMA·MMF·M2 등 유동성 차트를 모았습니다." },
 };
 

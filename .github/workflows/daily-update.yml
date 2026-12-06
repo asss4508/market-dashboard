@@ -90,6 +90,35 @@ jobs:
       - name: Check ETF portfolio manager disclosures once per day
         if: env.INCLUDE_ETFS == 'true'
         run: python scripts/collect_etf_managers.py
+      - name: Build ETF signals from verified adjacent baskets
+        run: python scripts/build_etf_intelligence.py
+      - name: Refresh ETF capital and matched benchmarks
+        id: capital
+        if: env.INCLUDE_ETFS == 'true'
+        continue-on-error: true
+        run: python scripts/collect_etf_capital.py
+      - name: Choose daily closing-price cache
+        id: quote_cache
+        if: env.INCLUDE_ETFS == 'true'
+        run: echo "key=etf-study-quotes-v1-$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        if: env.INCLUDE_ETFS == 'true'
+        id: prices
+        with:
+          path: outputs/etf-study-quotes
+          key: ${{ steps.quote_cache.outputs.key }}
+          restore-keys: etf-study-quotes-v1-
+      - name: Recompute observable ETF event outcomes
+        if: env.INCLUDE_ETFS == 'true'
+        id: study
+        continue-on-error: true
+        run: python scripts/etf_signal_study.py
+      - uses: actions/cache/save@v4
+        if: steps.study.outcome == 'success' && steps.prices.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: outputs/etf-study-quotes
+          key: ${{ steps.quote_cache.outputs.key }}
       - name: Refresh availability status
         run: python scripts/collect_intraday.py
       - name: Diagnose KRX login without printing credentials
@@ -128,13 +157,15 @@ jobs:
           ETF_OUTCOME: ${{ steps.etf.outcome }}
           ETF_HISTORY_OUTCOME: ${{ steps.etf_history.outcome }}
           ETF_RETURN_OUTCOME: ${{ steps.returns.outcome }}
+          ETF_CAPITAL_OUTCOME: ${{ steps.capital.outcome }}
+          ETF_STUDY_OUTCOME: ${{ steps.study.outcome }}
         run: |
           python scripts/verify_data.py --markdown >> "$GITHUB_STEP_SUMMARY"
           if [ "$MARKET_OUTCOME" != success ] || [ "$US_DERIVATIVES_OUTCOME" != success ]; then
             echo "Market collection had source failures; inspect the dated observations and diagnostics."
             exit 1
           fi
-          if [ "$INCLUDE_ETFS" = true ] && [[ "$ETF_OUTCOME/$ETF_HISTORY_OUTCOME/$ETF_RETURN_OUTCOME" != success/success/success ]]; then
+          if [ "$INCLUDE_ETFS" = true ] && [[ "$ETF_OUTCOME/$ETF_HISTORY_OUTCOME/$ETF_RETURN_OUTCOME/$ETF_CAPITAL_OUTCOME/$ETF_STUDY_OUTCOME" != success/success/success/success/success ]]; then
             echo "ETF collection had source failures; dated observations are preserved."
             exit 1
           fi

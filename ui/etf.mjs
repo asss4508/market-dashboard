@@ -1,5 +1,6 @@
 import { badge, cardHeading, create, direction, downloadCsv, empty, sourceLink, table, timestamp, valid } from "./dom.mjs";
 import { etfPercent } from "./etf-format.mjs";
+import { renderIntelligence } from "./etf-intelligence.mjs";
 import { renderEtfPerformance } from "./etf-performance.mjs";
 import { overlapPanel } from "./etf-overlap.mjs";
 import { holdingsTrigger } from "./etf-holdings.mjs";
@@ -98,7 +99,7 @@ function renderRows(results, rows, emptyMessage, page = 0) {
   ) : empty(emptyMessage));
 }
 
-export function renderEtf(data, fetchError, returns, returnsError, overlap) {
+export function renderEtf(data, fetchError, returns, returnsError, overlap, intelligence, capital, managers, backtest) {
   const funds = data?.etfs || [];
   if (!funds.length) {
     return create("article", { className: "card span-12" },
@@ -258,16 +259,6 @@ export function renderEtf(data, fetchError, returns, returnsError, overlap) {
   changeChecks();
   update();
   const performance = renderEtfPerformance(funds, returns, holdingsTrigger, returnsError);
-  const navigation = create("nav", { className: "action-row span-12", "aria-label": "ETF 화면 바로가기" });
-  for (const [label, section] of [["수익률 순위", performance], ["운용사 공통 조정", shared.card], ["일별 편입·편출", positive.card]]) {
-    const button = create("button", { type: "button", className: "button", text: label });
-    button.onclick = () => {
-      const heading = section.querySelector("h3");
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      section.scrollIntoView({ block: "start" });
-    };
-    navigation.append(button);
-  }
-  return [navigation, performance, overview, filter, shared.card, positive.card, negative.card, criteria];
+  return renderIntelligence({intelligence, capital, managers, backtest, funds,
+    legacy: {performance, overview, filter, shared: shared.card, positive: positive.card, negative: negative.card, criteria}});
 }

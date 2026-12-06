@@ -18,6 +18,7 @@ REPO = "https://github.com/asss4508/market-dashboard.git"
 BRANCH = "master"
 ROOT = Path(__file__).resolve().parents[1]
 SUMMARIES = ("etf-changes", "etf-returns", "etf-overlap")
+RESEARCH_FILES = ("etf-intelligence", "etf-capital", "etf-signal-study")
 KST = timezone(timedelta(hours=9))
 HISTORY = re.compile(r"data/etf-history/([0-9]{4}[0-9A-Z][0-9])/(\d{4}-\d\d-\d\d)/(latest|[a-f0-9]{64})\.json")
 
@@ -33,7 +34,11 @@ def command(args, workdir, env, timeout=120, allowed=(0,), capture=False):
 
 
 def read_summary(repo):
-    return {key: json.loads((repo / "data" / (key + ".json")).read_bytes()) for key in SUMMARIES}
+    data = {key: json.loads((repo / "data" / (key + ".json")).read_bytes()) for key in SUMMARIES}
+    capital = repo / "data/etf-capital.json"
+    if capital.is_file():
+        data["capitalFunds"] = json.loads(capital.read_bytes())["funds"]
+    return data
 
 
 def windows(data):
@@ -43,6 +48,8 @@ def windows(data):
 def needs_repair(data, last_session, today):
     baskets, returns = data["etf-changes"], data["etf-returns"]
     if baskets["errors"] or any(f.get("error") for f in returns["funds"].values()):
+        return True
+    if any(f["asOf"] and f["asOf"] < last_session for f in data.get("capitalFunds", {}).values()):
         return True
     tracked = [f for f in baskets["etfs"] if f["status"] != "link_only"]
     current = max(((f["latest"] or {}).get("date", "") for f in tracked), default="")
@@ -106,11 +113,21 @@ def improvement(before, after, new_paths):
             if new["observedPairs"] < old["observedPairs"] or (old["hasEndpoints"] and not new["hasEndpoints"]):
                 raise ValueError("Overlap history coverage regressed")
             meaningful |= new["observedPairs"] > old["observedPairs"] or bool(new["hasEndpoints"] and not old["hasEndpoints"])
+    for ticker, fund in after.get("capitalFunds", {}).items():
+        prior = before.get("capitalFunds", {}).get(ticker, {})
+        if (fund["asOf"] or "") < (prior.get("asOf") or ""):
+            raise ValueError("Capital observation date regressed")
+        prior_rows = {r["date"]: r for r in prior.get("history", [])}
+        for row in fund["history"]:
+            old = prior_rows.get(row["date"], {})
+            meaningful |= any(row.get(k) is not None and old.get(k) is None
+                              for k in ("aumKrw", "navKrw", "listedUnits", "impliedUnits", "netCreationKrw"))
+        meaningful |= bool(fund.get("benchmark") and fund["benchmark"] != prior.get("benchmark"))
     return meaningful or new_overlap > old_overlap or any(HISTORY.fullmatch(path) for path in new_paths)
 
 
 def approved_paths(repo, paths, tickers):
-    names = {"data/" + k + ".json" for k in SUMMARIES}
+    names = {"data/" + k + ".json" for k in (*SUMMARIES, *RESEARCH_FILES)}
     for path in paths:
         full = repo / path
         if not full.is_file() or full.is_symlink() or not full.resolve().is_relative_to((repo / "data").resolve()):
@@ -163,11 +180,16 @@ def collect_disclosures(repo, code_dir, runtime):
         ("collect_etf.py", [], "data/etf-changes.json"),
         ("backfill_etf_baskets.py", ["--sessions", "3"], "outputs/etf-backfill-status.json"),
         ("collect_etf_returns.py", [], "data/etf-returns.json"),
-        ("build_etf_overlap.py", [], None), ("verify_data.py", [], None),
+        ("build_etf_overlap.py", [], None), ("build_etf_intelligence.py", [], None),
+        ("collect_etf_capital.py", [], "data/etf-capital.json"),
+        ("etf_signal_study.py", [], "data/etf-signal-study.json"), ("verify_data.py", [], None),
     ]:
         artifact = repo / partial_output if partial_output else None
         before_stat = artifact.stat().st_mtime_ns if artifact and artifact.exists() else None
         code = command([sys.executable, str(code_dir / script), *args], code_dir, runtime, 480, (0, 1) if artifact else (0,))
+        if code and before_stat and script in {"collect_etf_capital.py", "etf_signal_study.py"} and artifact.is_file() and artifact.stat().st_mtime_ns == before_stat:
+            print(f"{script}: source refresh failed; verifying the previously published artifact.", flush=True)
+            continue
         if artifact and (not artifact.is_file() or artifact.stat().st_mtime_ns == before_stat):
             raise RuntimeError(f"{script} stopped before writing its validated output")
         print(f"{script}: exit {code}", flush=True)

@@ -75,8 +75,46 @@ def verify():
         assert provisional and overlap['asOf'] == provisional, 'ETF overlapping basket date evidence'
         sessions = [*sessions, provisional]
     verify_overlap(overlap, etfs['etfs'], sessions)
+    verify_etf_research(etfs['etfs'])
     return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked,
             'overlapSecurities': {key: len(period['items']) for key, period in overlap['periods'].items()}}
+
+
+def verify_etf_research(funds):
+    base = ROOT / "data"
+    intel = json.loads((base / "etf-intelligence.json").read_bytes())
+    capital = json.loads((base / "etf-capital.json").read_bytes())
+    study = json.loads((base / "etf-signal-study.json").read_bytes())
+    tickers = {f["ticker"] for f in funds}
+    assert set(capital["funds"]) == tickers and intel["coverage"]["trackedFunds"] == len(tickers)
+    assert len(intel["signals"]) <= 20
+    assert len({s["code"] for s in intel["signals"]}) == len(intel["signals"])
+    for signal in intel["signals"]:
+        assert signal["code"] in intel["stocks"] and signal["ticker"] in tickers
+    for stock in intel["stocks"].values():
+        for window in stock["windows"].values():
+            if window is None:
+                continue
+            distinct = set(window["inc"]) | set(window["dec"]) | set(window["mixed"])
+            assert len(distinct) == window["participants"] <= window["observed"]
+            assert len(distinct) == sum(len(window[k]) for k in ("inc", "dec", "mixed"))
+            assert window["net"] == len(window["inc"]) - len(window["dec"])
+            expected = round(100 * window["net"] / len(distinct), 2) if distinct else None
+            assert window["score"] == expected
+    for row in study["rows"]:
+        assert row["horizon"] in (1,5,20) and row["kind"] in ("new","exit")
+        assert 0 <= row["dates"] <= row["n"] and 0 <= row["benchmarkN"] <= row["n"]
+        assert (row["upPct"] is None if not row["n"] else 0 <= row["upPct"] <= 100)
+    for fund in capital["funds"].values():
+        dates = [row["date"] for row in fund["history"]]
+        assert dates == sorted(set(dates)) and fund["asOf"] == (dates[-1] if dates else None)
+        for position in fund["positions"].values():
+            if position["quantityDelta"] is not None:
+                assert math.isclose(position["quantityDelta"], position["allocationQuantityDelta"]
+                                    + position["creationQuantityDelta"], abs_tol=1e-6)
+        bench = fund.get("benchmark")
+        if bench:
+            assert bench["from"] < bench["to"] and abs(bench["fundPct"] - bench["benchmarkPct"] - bench["excessPct"]) < .00001
 
 
 def verify_overlap(data, funds, sessions):
