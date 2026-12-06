@@ -28,7 +28,7 @@ for module in sorted((target / 'ui').glob('etf*.mjs')):
     imports[url] = f'{url}?v={version}'
 index = target / 'index.html'
 html = index.read_text(encoding='utf-8')
-for asset in ('app.js', 'ui/etf-intelligence.css'):
+for asset in ('app.js', 'ui/etf-intelligence.css', 'ui/etf-performance.css'):
     digest = sha256((target / asset).read_bytes()).hexdigest()[:16]
     html = html.replace(f'"{asset}"', f'"{asset}?v={digest}"')
 import_map = json.dumps({'imports': imports})

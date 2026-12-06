@@ -133,7 +133,8 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
   });
   const grid = create("div", { className: "ep-scroll", tabindex: "0", role: "region", "aria-label": "ETF 기간별 수익률 비교표" },
     create("table", { className: "ep-table", "aria-label": "ETF별 기간 수익률과 순위" },
-      create("thead", {}, create("tr", {}, create("th", { scope: "col", text: "ETF · 운용사" }), headers)), body));
+      create("thead", {}, create("tr", {}, create("th", { scope: "col", text: "ETF · 운용사" }), headers,
+        create("th", { scope: "col", className: "ep-remarks", text: "비고" }))), body));
   const basis = typeof base?.basisLabel === "string" ? base.basisLabel : "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률";
   const notes = create("p", { className: "ep-note" }, [basis + ".", base?.marketSession && "최근 시장 거래일은 " + base.marketSession + "입니다. 공통 비교일은 최근 세 거래일 중 기준가가 확인된 ETF가 가장 많은 날입니다.",
     "순위는 검색·필터에 포함된 ETF를 기준으로 계산합니다.",
@@ -161,20 +162,23 @@ export function renderEtfPerformance(funds, base, holdingPreview, loadError) {
       const w = windows[k];
       button.title = w ? (w.start || "각 ETF 상장일") + " ~ " + w.end : "비교 기준 대기";
     }
-    body.replaceChildren(...orderedFunds.map(fund => create("tr", {},
-      create("th", { scope: "row" }, holdingPreview(fund),
-        (data?.funds?.[fund.ticker]?.sourceUrl || base?.funds?.[fund.ticker]?.sourceUrl) && create("small", {},
-          sourceLink("기준가 원문", data?.funds?.[fund.ticker]?.sourceUrl || base.funds[fund.ticker].sourceUrl)),
-        data?.funds?.[fund.ticker]?.status === "cached" && create("small", { text: "보관 수익률 · " + data.funds[fund.ticker].asOf + " 기준" }),
-        data?.funds?.[fund.ticker]?.status === "delayed" && create("small", { text: "별도 관측일 · " + data.funds[fund.ticker].asOf })),
-      ...keys.map(k => {
+    body.replaceChildren(...orderedFunds.map(fund => {
+      const record = data?.funds?.[fund.ticker];
+      const sourceUrl = record?.sourceUrl || base?.funds?.[fund.ticker]?.sourceUrl;
+      const remarks = create("td", { className: "ep-remarks" },
+        sourceUrl && create("small", {}, sourceLink("기준가 원문", sourceUrl)),
+        record?.status === "cached" && create("small", { text: "보관 수익률 · " + record.asOf + " 기준" }),
+        record?.status === "delayed" && create("small", { text: "별도 관측일 · " + record.asOf }));
+      const values = keys.map(k => {
         const p = periodValue(data, fund, k), rank = periodsRanked[k].ranks.get(fund.ticker);
         return create("td", { className: k === key ? "ep-active" : "",
           title: measured(p) ? p.start + " ~ " + p.end : missingReason[p?.reason] || "해당 기간의 수익률 자료 없음" },
           measured(p) ? create("strong", { className: direction(p.value), text: fmt(p.value) }) : create("span", { className: "ep-na", text: "—", "aria-label": "자료 없음" }),
           create("small", { text: measured(p) ? (rank ? rank + "위" : "순위 제외") : missingReason[p?.reason] || "" }));
-      }))));
-    if (!visible.length) body.append(create("tr", {}, create("td", { colspan: keys.length + 1, text: "검색 조건에 맞는 ETF가 없습니다." })));
+      });
+      return create("tr", {}, create("th", { scope: "row" }, holdingPreview(fund)), values, remarks);
+    }));
+    if (!visible.length) body.append(create("tr", {}, create("td", { colspan: keys.length + 2, text: "검색 조건에 맞는 ETF가 없습니다." })));
     const managers = issuerMedians(ordered), leader = ordered[0], manager = managers[0];
     issuerDetails.hidden = !managers.length || key === "inception";
     managerList.replaceChildren(...managers.map(m => create("div", {}, create("span", { text: m.name }),

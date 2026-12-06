@@ -17,16 +17,18 @@
 .ep-caption, .ep-insight small, .ep-note, .ep-table small, .ep-managers small { color: var(--muted); font-size: 13px; }
 .ep-caption { font-weight: 650; }
 .ep-scroll { max-height: min(69vh, 740px); min-height: 120px; overflow: auto; overscroll-behavior: contain; border-block: 1px solid var(--border); }
-.ep-table { border-collapse: separate; font-variant-numeric: tabular-nums; }
+.ep-table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.ep-table > :is(thead, tbody) > tr > :is(th, td) { padding: 4px 8px; }
 .ep-table > thead > tr > th { position: sticky; top: 0; z-index: 2; vertical-align: middle; }
-.ep-table > :is(thead, tbody) > tr > :first-child { position: sticky; left: 0; width: clamp(170px, 29vw, 370px); min-width: 170px; background: var(--panel); z-index: 1; border-right: 1px solid var(--border); padding-inline-start: var(--ep-pad); }
+.ep-table > :is(thead, tbody) > tr > :first-child { position: sticky; left: 0; width: clamp(170px, 24vw, 295px); min-width: 170px; background: var(--panel); z-index: 1; border-right: 1px solid var(--border); padding-inline-start: 12px; }
 .ep-table > thead > tr > :first-child { background: var(--panel-soft); z-index: 3; }
 .ep-table > thead button { text-align: right; cursor: pointer; border: 0; color: inherit; background: transparent; font: inherit; padding: 5px 0; white-space: nowrap; width: 100%; }
 .ep-table th[aria-sort], .ep-table td.ep-active { background: var(--active-bg); }
-.ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { text-align: right; min-width: 93px; vertical-align: middle; }
+.ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { text-align: right; min-width: 76px; vertical-align: middle; }
 .ep-table > tbody > tr > th { vertical-align: middle; }
-.ep-table th small a { white-space: nowrap; }
-.ep-table > tbody > tr > :is(td, th) > small { display: block; font-weight: 400; line-height: 1.35; }
+.ep-table > :is(thead, tbody) > tr > .ep-remarks:last-child { text-align: left; white-space: nowrap; border-inline-start: 1px solid var(--border); }
+.ep-table .etf-holdings-trigger { padding-block: 0; line-height: 1.25; }
+.ep-table > tbody > tr > td > small { display: block; font-weight: 400; line-height: 1.25; }
 .ep-table > tbody > tr > td > strong { font-size: 15px; font-weight: 700; }
 .ep-na { color: var(--subtle); }
 .ep-manager-details, .ep-note { margin: 12px var(--ep-pad); }
@@ -40,7 +42,7 @@
   .ep-filters input { width: 100%; }
   .ep-count { width: 100%; margin-inline: 0; }
   .ep-table > :is(thead, tbody) > tr > :first-child { width: 146px; min-width: 146px; max-width: 146px; }
-  .ep-table > :is(thead, tbody) > tr > :is(th, td) { padding: 7px 8px; }
-  .ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { min-width: 85px; }
+  .ep-table > :is(thead, tbody) > tr > :is(th, td) { padding: 4px 6px; }
+  .ep-table > tbody > tr > td, .ep-table > thead > tr > th:not(:first-child) { min-width: 70px; }
   .ep-table small { font-size: 12px; }
 }
