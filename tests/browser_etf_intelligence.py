@@ -50,7 +50,12 @@ def run(browser, url):
                 expect(page.get_by_role("table", name="상품별 AUM과 벤치마크")).to_contain_text(benchmarks[0])
         if key == "sector":
             source = json.loads((ROOT / "data/etf-capital.json").read_bytes())["funds"].values()
-            if any(row.get("netCreationKrw") is not None for fund in source for row in fund.get("history", [])):
+            if any(fund["asOf"] for fund in source):
+                expect(page.get_by_role("table", name="테마별 ETF 순자산", exact=True)).to_be_visible()
+            flow_days = {row["date"] for fund in source for row in fund.get("history", []) if row.get("netCreationKrw") is not None}
+            selectable = set(page.get_by_label("산업별 자금 기준일").locator("option").all_text_contents())
+            if flow_days & selectable:
+                page.get_by_label("산업별 자금 기준일").select_option(max(flow_days & selectable))
                 expect(page.get_by_role("table", name="ETF 테마별 순설정 추정액")).to_be_visible()
         if key == "manager":
             aliases = intel["securityAliases"]

@@ -138,7 +138,7 @@ function sector(ctx) {
   const calendar = intel?.sessions || [];
   const dates = new Set();
   for (const f of Object.values(capital?.funds || {})) {
-    for (const row of f.history || []) if (row.date <= (intel?.asOf || capital.asOf) && valid(row.netCreationKrw)) dates.add(row.date);
+    for (const row of f.history || []) if (row.date <= (intel?.asOf || capital.asOf) && valid(row.aumKrw)) dates.add(row.date);
   }
   const available = [...dates].sort().reverse();
   const picker = create("select", {"aria-label":"산업별 자금 기준일"},available.map(v=>option(v,v)));
@@ -165,8 +165,16 @@ function sector(ctx) {
       return {name,size:funds.length,values};
     }).sort((a,b)=>(b.values[0].value ?? -Infinity) - (a.values[0].value ?? -Infinity) || ordered(a.name,b.name));
     const latest = ranked.filter(r=>valid(r.values[0].value));
+    const themeAssets = [...groups].map(([theme, funds]) => {
+      const values = funds.map(fund => since(capital?.funds?.[fund.ticker], day)?.aumKrw).filter(valid);
+      return { theme, total:sum(values), count:values.length, tracked:funds.length };
+    }).filter(row => row.count).sort((a,b) => b.total-a.total);
+    const observedAssets = sum(themeAssets.map(row => row.total));
+    const assets = themeAssets.length && block("테마별 ETF 순자산 규모", day + " 같은 날 순자산이 공시된 ETF를 테마별로 합산했습니다. 순자산에는 가격 변동이 포함됩니다.",
+      dataTable("테마별 ETF 순자산", ["산업·테마","확인된 순자산 (억원)","확인된 전체 순자산 중 비중","공시 / 추적 ETF"],
+        themeAssets.map(r=>[r.theme,money(r.total),pct(observedAssets>0 ? 100*r.total/observedAssets : null),r.count+" / "+r.tracked]),[1,2,3]));
     if (!latest.length) {
-      body.replaceChildren(message("상장좌수와 기준가가 같은 날짜에 확보되면 산업별 순설정 추정액을 표시합니다.")); return;
+      body.replaceChildren(message("이 날짜의 순설정액을 계산할 수 있는 연속 좌수·기준가 공시가 없습니다."), ...(assets ? [assets] : [])); return;
     }
     const max = Math.max(...latest.map(r=>Math.abs(r.values[0].value)),1);
     const rows=ranked.map(r=>[r.name,...r.values.map((v,i)=>{
@@ -179,7 +187,7 @@ function sector(ctx) {
     body.replaceChildren(stats(stat("1일 최대 순설정",inflow?.name || NA,inflow && money(inflow.values[0].value)+" 원"),
       stat("1일 최대 순환매",outflow?.name || NA,outflow && money(outflow.values[0].value)+" 원"),
       stat("당일 금액 확인",latest.reduce((n,row)=>n+row.values[0].count,0)+"개",ctx.funds.length+"개 추적 ETF 중")),
-      dataTable("ETF 테마별 순설정 추정액",["ETF 산업·테마","1거래일","5거래일 누적","20거래일 누적"],rows,[1,2,3]));
+      dataTable("ETF 테마별 순설정 추정액",["ETF 산업·테마","1거래일","5거래일 누적","20거래일 누적"],rows,[1,2,3]), ...(assets ? [assets] : []));
   }
   picker.onchange=()=>{choices.sectorDate=picker.value;draw();};
   draw();
