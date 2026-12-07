@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:38:27+09:00",
+  "generatedAt": "2026-12-08T06:39:15+09:00",
   "etfs": [
     {
       "id": "tiger",
@@ -5537,6 +5537,423 @@
       "scope": "holdings-per-cu",
       "statusReason": null,
       "latest": {
+        "date": "2026-12-07",
+        "collectedAt": "2026-12-08T06:39:15+09:00",
+        "complete": true,
+        "totalRows": 51,
+        "revisionHash": "8baa00d8b8c42803b2cc3b3613306823c563e43a309356f2920d5aa13ab18000",
+        "holdings": [
+          {
+            "code": "005290",
+            "name": "동진쎄미켐",
+            "quantity": 372.0,
+            "marketValue": 13168800.0,
+            "weightPct": 3.12565528,
+            "assetType": "security"
+          },
+          {
+            "code": "0147B0",
+            "name": "래블업",
+            "quantity": 325.0,
+            "marketValue": 3591250.0,
+            "weightPct": 0.85239426,
+            "assetType": "security"
+          },
+          {
+            "code": "0162D0",
+            "name": "동원파츠",
+            "quantity": 338.0,
+            "marketValue": 5424900.0,
+            "weightPct": 1.28761674,
+            "assetType": "security"
+          },
+          {
+            "code": "031980",
+            "name": "피에스케이홀딩스",
+            "quantity": 91.0,
+            "marketValue": 11939200.0,
+            "weightPct": 2.83380593,
+            "assetType": "security"
+          },
+          {
+            "code": "033160",
+            "name": "엠케이전자",
+            "quantity": 162.0,
+            "marketValue": 1686420.0,
+            "weightPct": 0.40027699,
+            "assetType": "security"
+          },
+          {
+            "code": "039030",
+            "name": "이오테크닉스",
+            "quantity": 35.0,
+            "marketValue": 10342500.0,
+            "weightPct": 2.45482426,
+            "assetType": "security"
+          },
+          {
+            "code": "039440",
+            "name": "에스티아이",
+            "quantity": 178.0,
+            "marketValue": 3720200.0,
+            "weightPct": 0.88300094,
+            "assetType": "security"
+          },
+          {
+            "code": "058470",
+            "name": "리노공업",
+            "quantity": 337.0,
+            "marketValue": 17625100.0,
+            "weightPct": 4.18337182,
+            "assetType": "security"
+          },
+          {
+            "code": "059090",
+            "name": "미코",
+            "quantity": 709.0,
+            "marketValue": 12839990.0,
+            "weightPct": 3.04761121,
+            "assetType": "security"
+          },
+          {
+            "code": "064290",
+            "name": "인텍플러스",
+            "quantity": 341.0,
+            "marketValue": 14731200.0,
+            "weightPct": 3.49649574,
+            "assetType": "security"
+          },
+          {
+            "code": "083450",
+            "name": "GST",
+            "quantity": 57.0,
+            "marketValue": 2599200.0,
+            "weightPct": 0.61692813,
+            "assetType": "security"
+          },
+          {
+            "code": "086670",
+            "name": "비엠티",
+            "quantity": 203.0,
+            "marketValue": 3400250.0,
+            "weightPct": 0.80705982,
+            "assetType": "security"
+          },
+          {
+            "code": "089890",
+            "name": "코세스",
+            "quantity": 136.0,
+            "marketValue": 4120800.0,
+            "weightPct": 0.97808458,
+            "assetType": "security"
+          },
+          {
+            "code": "092870",
+            "name": "엑시콘",
+            "quantity": 343.0,
+            "marketValue": 19516700.0,
+            "weightPct": 4.63234892,
+            "assetType": "security"
+          },
+          {
+            "code": "093520",
+            "name": "매커스",
+            "quantity": 70.0,
+            "marketValue": 2054500.0,
+            "weightPct": 0.48764191,
+            "assetType": "security"
+          },
+          {
+            "code": "095340",
+            "name": "ISC",
+            "quantity": 22.0,
+            "marketValue": 2596000.0,
+            "weightPct": 0.6161686,
+            "assetType": "security"
+          },
+          {
+            "code": "095610",
+            "name": "테스",
+            "quantity": 42.0,
+            "marketValue": 3704400.0,
+            "weightPct": 0.87925076,
+            "assetType": "security"
+          },
+          {
+            "code": "112290",
+            "name": "와이씨켐",
+            "quantity": 96.0,
+            "marketValue": 733440.0,
+            "weightPct": 0.17408425,
+            "assetType": "security"
+          },
+          {
+            "code": "121600",
+            "name": "나노신소재",
+            "quantity": 243.0,
+            "marketValue": 17131500.0,
+            "weightPct": 4.06621434,
+            "assetType": "security"
+          },
+          {
+            "code": "122640",
+            "name": "예스티",
+            "quantity": 232.0,
+            "marketValue": 5730400.0,
+            "weightPct": 1.36012811,
+            "assetType": "security"
+          },
+          {
+            "code": "137400",
+            "name": "피엔티",
+            "quantity": 498.0,
+            "marketValue": 12300600.0,
+            "weightPct": 2.91958533,
+            "assetType": "security"
+          },
+          {
+            "code": "144960",
+            "name": "뉴파워프라즈마",
+            "quantity": 1538.0,
+            "marketValue": 15210820.0,
+            "weightPct": 3.61033502,
+            "assetType": "security"
+          },
+          {
+            "code": "159010",
+            "name": "아스플로",
+            "quantity": 790.0,
+            "marketValue": 20658500.0,
+            "weightPct": 4.90335867,
+            "assetType": "security"
+          },
+          {
+            "code": "170920",
+            "name": "엘티씨",
+            "quantity": 79.0,
+            "marketValue": 2871650.0,
+            "weightPct": 0.68159498,
+            "assetType": "security"
+          },
+          {
+            "code": "171090",
+            "name": "선익시스템",
+            "quantity": 223.0,
+            "marketValue": 15810700.0,
+            "weightPct": 3.75271839,
+            "assetType": "security"
+          },
+          {
+            "code": "195940",
+            "name": "HK이노엔",
+            "quantity": 102.0,
+            "marketValue": 4110600.0,
+            "weightPct": 0.97566358,
+            "assetType": "security"
+          },
+          {
+            "code": "199800",
+            "name": "툴젠",
+            "quantity": 61.0,
+            "marketValue": 2128900.0,
+            "weightPct": 0.50530098,
+            "assetType": "security"
+          },
+          {
+            "code": "200470",
+            "name": "에이팩트",
+            "quantity": 511.0,
+            "marketValue": 2922920.0,
+            "weightPct": 0.69376407,
+            "assetType": "security"
+          },
+          {
+            "code": "218410",
+            "name": "RFHIC",
+            "quantity": 369.0,
+            "marketValue": 23948100.0,
+            "weightPct": 5.68415537,
+            "assetType": "security"
+          },
+          {
+            "code": "222800",
+            "name": "심텍",
+            "quantity": 190.0,
+            "marketValue": 20121000.0,
+            "weightPct": 4.77578138,
+            "assetType": "security"
+          },
+          {
+            "code": "226950",
+            "name": "올릭스",
+            "quantity": 50.0,
+            "marketValue": 5245000.0,
+            "weightPct": 1.24491692,
+            "assetType": "security"
+          },
+          {
+            "code": "232140",
+            "name": "와이씨",
+            "quantity": 459.0,
+            "marketValue": 6306660.0,
+            "weightPct": 1.49690519,
+            "assetType": "security"
+          },
+          {
+            "code": "236200",
+            "name": "슈프리마",
+            "quantity": 67.0,
+            "marketValue": 4113800.0,
+            "weightPct": 0.97642311,
+            "assetType": "security"
+          },
+          {
+            "code": "252990",
+            "name": "샘씨엔에스",
+            "quantity": 1404.0,
+            "marketValue": 16918200.0,
+            "weightPct": 4.01558693,
+            "assetType": "security"
+          },
+          {
+            "code": "253590",
+            "name": "네오셈",
+            "quantity": 1196.0,
+            "marketValue": 14603160.0,
+            "weightPct": 3.46610505,
+            "assetType": "security"
+          },
+          {
+            "code": "290550",
+            "name": "디케이티",
+            "quantity": 981.0,
+            "marketValue": 28350900.0,
+            "weightPct": 6.72917352,
+            "assetType": "security"
+          },
+          {
+            "code": "298380",
+            "name": "에이비엘바이오",
+            "quantity": 92.0,
+            "marketValue": 4209000.0,
+            "weightPct": 0.99901913,
+            "assetType": "security"
+          },
+          {
+            "code": "308430",
+            "name": "셀비온",
+            "quantity": 383.0,
+            "marketValue": 5017300.0,
+            "weightPct": 1.19087162,
+            "assetType": "security"
+          },
+          {
+            "code": "310210",
+            "name": "보로노이",
+            "quantity": 38.0,
+            "marketValue": 5981200.0,
+            "weightPct": 1.41965626,
+            "assetType": "security"
+          },
+          {
+            "code": "319660",
+            "name": "피에스케이",
+            "quantity": 116.0,
+            "marketValue": 9628000.0,
+            "weightPct": 2.28523548,
+            "assetType": "security"
+          },
+          {
+            "code": "327260",
+            "name": "RF머트리얼즈",
+            "quantity": 47.0,
+            "marketValue": 1287800.0,
+            "weightPct": 0.3056633,
+            "assetType": "security"
+          },
+          {
+            "code": "331740",
+            "name": "아우토크립트",
+            "quantity": 299.0,
+            "marketValue": 2302300.0,
+            "weightPct": 0.546458,
+            "assetType": "security"
+          },
+          {
+            "code": "345290",
+            "name": "영광와이케이엠씨",
+            "quantity": 957.0,
+            "marketValue": 6325770.0,
+            "weightPct": 1.50144101,
+            "assetType": "security"
+          },
+          {
+            "code": "357780",
+            "name": "솔브레인",
+            "quantity": 31.0,
+            "marketValue": 7595000.0,
+            "weightPct": 1.80269667,
+            "assetType": "security"
+          },
+          {
+            "code": "403870",
+            "name": "HPSP",
+            "quantity": 104.0,
+            "marketValue": 4232800.0,
+            "weightPct": 1.00466813,
+            "assetType": "security"
+          },
+          {
+            "code": "420770",
+            "name": "기가비스",
+            "quantity": 40.0,
+            "marketValue": 3160000.0,
+            "weightPct": 0.75003574,
+            "assetType": "security"
+          },
+          {
+            "code": "425420",
+            "name": "티에프이",
+            "quantity": 156.0,
+            "marketValue": 7878000.0,
+            "weightPct": 1.86986759,
+            "assetType": "security"
+          },
+          {
+            "code": "445180",
+            "name": "퓨릿",
+            "quantity": 178.0,
+            "marketValue": 1281600.0,
+            "weightPct": 0.30419171,
+            "assetType": "security"
+          },
+          {
+            "code": "471800",
+            "name": "에이엘로봇",
+            "quantity": 266.0,
+            "marketValue": 3769220.0,
+            "weightPct": 0.89463599,
+            "assetType": "security"
+          },
+          {
+            "code": "493410",
+            "name": "넥스아이",
+            "quantity": 1306.0,
+            "marketValue": 4662420.0,
+            "weightPct": 1.10663976,
+            "assetType": "security"
+          },
+          {
+            "code": "KRW-CASH",
+            "name": "원화현금",
+            "quantity": 1704585.0,
+            "marketValue": 1704585.0,
+            "weightPct": 0.40458851,
+            "assetType": "cash"
+          }
+        ]
+      },
+      "previous": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-05T06:50:19+09:00",
         "complete": true,
@@ -5945,710 +6362,147 @@
           }
         ]
       },
-      "previous": {
-        "date": "2026-12-03",
-        "collectedAt": "2026-12-04T06:34:59+09:00",
-        "complete": true,
-        "totalRows": 48,
-        "revisionHash": "0990a80c28d3fce138cc2256aefb3735adca51c8e626f1da80ee9cd88bb8bc4e",
-        "holdings": [
+      "comparison": {
+        "from": "2026-12-04",
+        "to": "2026-12-07",
+        "changes": [
           {
-            "code": "005290",
-            "name": "동진쎄미켐",
-            "quantity": 372.0,
-            "marketValue": 14043000.0,
-            "weightPct": 2.96939888,
-            "assetType": "security"
+            "code": "290550",
+            "name": "디케이티",
+            "kind": "decrease",
+            "previousWeight": 7.35917334,
+            "newWeight": 6.72917352,
+            "deltaPp": -0.62999982,
+            "quantityChange": -57.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "0147B0",
-            "name": "래블업",
-            "quantity": 325.0,
-            "marketValue": 4696250.0,
-            "weightPct": 0.99302425,
-            "assetType": "security"
-          },
-          {
-            "code": "0162D0",
-            "name": "동원파츠",
-            "quantity": 339.0,
-            "marketValue": 6624060.0,
-            "weightPct": 1.40066057,
-            "assetType": "security"
-          },
-          {
-            "code": "031980",
-            "name": "피에스케이홀딩스",
-            "quantity": 104.0,
-            "marketValue": 15610400.0,
-            "weightPct": 3.30082634,
-            "assetType": "security"
-          },
-          {
-            "code": "033160",
-            "name": "엠케이전자",
-            "quantity": 162.0,
-            "marketValue": 1846800.0,
-            "weightPct": 0.39050672,
-            "assetType": "security"
-          },
-          {
-            "code": "036810",
-            "name": "에프에스티",
-            "quantity": 64.0,
-            "marketValue": 1804800.0,
-            "weightPct": 0.3816258,
-            "assetType": "security"
-          },
-          {
-            "code": "039030",
-            "name": "이오테크닉스",
-            "quantity": 36.0,
-            "marketValue": 11988000.0,
-            "weightPct": 2.53486818,
-            "assetType": "security"
-          },
-          {
-            "code": "039440",
-            "name": "에스티아이",
-            "quantity": 178.0,
-            "marketValue": 4227500.0,
-            "weightPct": 0.89390684,
-            "assetType": "security"
-          },
-          {
-            "code": "058470",
-            "name": "리노공업",
-            "quantity": 337.0,
-            "marketValue": 18973100.0,
-            "weightPct": 4.01187082,
-            "assetType": "security"
-          },
-          {
-            "code": "059090",
-            "name": "미코",
-            "quantity": 745.0,
-            "marketValue": 15421500.0,
-            "weightPct": 3.26088335,
-            "assetType": "security"
-          },
-          {
-            "code": "064290",
-            "name": "인텍플러스",
-            "quantity": 353.0,
-            "marketValue": 16308600.0,
-            "weightPct": 3.44846106,
-            "assetType": "security"
-          },
-          {
-            "code": "083450",
-            "name": "GST",
-            "quantity": 57.0,
-            "marketValue": 2784450.0,
-            "weightPct": 0.58877325,
-            "assetType": "security"
-          },
-          {
-            "code": "089890",
-            "name": "코세스",
-            "quantity": 136.0,
-            "marketValue": 5310800.0,
-            "weightPct": 1.12297113,
-            "assetType": "security"
-          },
-          {
-            "code": "092870",
-            "name": "엑시콘",
-            "quantity": 249.0,
-            "marketValue": 15537600.0,
-            "weightPct": 3.28543275,
-            "assetType": "security"
-          },
-          {
-            "code": "093520",
-            "name": "매커스",
-            "quantity": 70.0,
-            "marketValue": 2114000.0,
-            "weightPct": 0.44700628,
-            "assetType": "security"
-          },
-          {
-            "code": "095340",
-            "name": "ISC",
-            "quantity": 22.0,
-            "marketValue": 3084400.0,
-            "weightPct": 0.65219781,
-            "assetType": "security"
-          },
-          {
-            "code": "095610",
-            "name": "테스",
-            "quantity": 42.0,
-            "marketValue": 4036200.0,
-            "weightPct": 0.85345637,
-            "assetType": "security"
-          },
-          {
-            "code": "112290",
-            "name": "와이씨켐",
-            "quantity": 203.0,
-            "marketValue": 1699110.0,
-            "weightPct": 0.3592776,
-            "assetType": "security"
-          },
-          {
-            "code": "121600",
-            "name": "나노신소재",
-            "quantity": 243.0,
-            "marketValue": 19075500.0,
-            "weightPct": 4.03352335,
-            "assetType": "security"
-          },
-          {
-            "code": "122640",
-            "name": "예스티",
-            "quantity": 230.0,
-            "marketValue": 6440000.0,
-            "weightPct": 1.361741,
-            "assetType": "security"
-          },
-          {
-            "code": "137400",
-            "name": "피엔티",
-            "quantity": 498.0,
-            "marketValue": 13246800.0,
-            "weightPct": 2.80104202,
-            "assetType": "security"
-          },
-          {
-            "code": "144960",
-            "name": "뉴파워프라즈마",
-            "quantity": 1766.0,
-            "marketValue": 19426000.0,
-            "weightPct": 4.10763674,
-            "assetType": "security"
-          },
-          {
-            "code": "159010",
-            "name": "아스플로",
-            "quantity": 739.0,
-            "marketValue": 18216350.0,
-            "weightPct": 3.85185568,
-            "assetType": "security"
-          },
-          {
-            "code": "170920",
-            "name": "엘티씨",
-            "quantity": 79.0,
-            "marketValue": 3116550.0,
-            "weightPct": 0.65899595,
-            "assetType": "security"
-          },
-          {
-            "code": "171090",
-            "name": "선익시스템",
-            "quantity": 223.0,
-            "marketValue": 18241400.0,
-            "weightPct": 3.85715252,
-            "assetType": "security"
-          },
-          {
-            "code": "195940",
-            "name": "HK이노엔",
-            "quantity": 102.0,
-            "marketValue": 4197300.0,
-            "weightPct": 0.88752104,
-            "assetType": "security"
-          },
-          {
-            "code": "200470",
-            "name": "에이팩트",
-            "quantity": 689.0,
-            "marketValue": 4361370.0,
-            "weightPct": 0.92221372,
-            "assetType": "security"
-          },
-          {
-            "code": "218410",
-            "name": "RFHIC",
-            "quantity": 472.0,
-            "marketValue": 35069600.0,
-            "weightPct": 7.41548323,
-            "assetType": "security"
-          },
-          {
-            "code": "222800",
-            "name": "심텍",
-            "quantity": 184.0,
-            "marketValue": 22908000.0,
-            "weightPct": 4.84390726,
-            "assetType": "security"
-          },
-          {
-            "code": "226950",
-            "name": "올릭스",
-            "quantity": 50.0,
-            "marketValue": 5695000.0,
-            "weightPct": 1.2042104,
-            "assetType": "security"
-          },
-          {
-            "code": "232140",
-            "name": "와이씨",
-            "quantity": 459.0,
-            "marketValue": 7086960.0,
-            "weightPct": 1.49854099,
-            "assetType": "security"
-          },
-          {
-            "code": "252990",
-            "name": "샘씨엔에스",
-            "quantity": 1521.0,
-            "marketValue": 21415680.0,
-            "weightPct": 4.5283555,
-            "assetType": "security"
+            "code": "199800",
+            "name": "툴젠",
+            "kind": "entry",
+            "previousWeight": 0,
+            "newWeight": 0.50530098,
+            "deltaPp": 0.50530098,
+            "quantityChange": 61.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "253590",
             "name": "네오셈",
-            "quantity": 1018.0,
-            "marketValue": 13101660.0,
-            "weightPct": 2.7703521,
-            "assetType": "security"
-          },
-          {
-            "code": "290550",
-            "name": "디케이티",
-            "quantity": 1113.0,
-            "marketValue": 40068000.0,
-            "weightPct": 8.47239724,
-            "assetType": "security"
-          },
-          {
-            "code": "298380",
-            "name": "에이비엘바이오",
-            "quantity": 92.0,
-            "marketValue": 4379200.0,
-            "weightPct": 0.92598388,
-            "assetType": "security"
-          },
-          {
-            "code": "308430",
-            "name": "셀비온",
-            "quantity": 383.0,
-            "marketValue": 5438600.0,
-            "weightPct": 1.1499945,
-            "assetType": "security"
-          },
-          {
-            "code": "310210",
-            "name": "보로노이",
-            "quantity": 38.0,
-            "marketValue": 5909000.0,
-            "weightPct": 1.2494608,
-            "assetType": "security"
-          },
-          {
-            "code": "319660",
-            "name": "피에스케이",
-            "quantity": 116.0,
-            "marketValue": 10764800.0,
-            "weightPct": 2.27622197,
-            "assetType": "security"
-          },
-          {
-            "code": "327260",
-            "name": "RF머트리얼즈",
-            "quantity": 76.0,
-            "marketValue": 2363600.0,
-            "weightPct": 0.49978432,
-            "assetType": "security"
-          },
-          {
-            "code": "345290",
-            "name": "영광와이케이엠씨",
-            "quantity": 957.0,
-            "marketValue": 7656000.0,
-            "weightPct": 1.61886476,
-            "assetType": "security"
-          },
-          {
-            "code": "357780",
-            "name": "솔브레인",
-            "quantity": 33.0,
-            "marketValue": 8844000.0,
-            "weightPct": 1.87006791,
-            "assetType": "security"
-          },
-          {
-            "code": "403870",
-            "name": "HPSP",
-            "quantity": 104.0,
-            "marketValue": 4680000.0,
-            "weightPct": 0.98958818,
-            "assetType": "security"
-          },
-          {
-            "code": "420770",
-            "name": "기가비스",
-            "quantity": 40.0,
-            "marketValue": 3400000.0,
-            "weightPct": 0.71893158,
-            "assetType": "security"
-          },
-          {
-            "code": "425420",
-            "name": "티에프이",
-            "quantity": 156.0,
-            "marketValue": 9282000.0,
-            "weightPct": 1.96268322,
-            "assetType": "security"
-          },
-          {
-            "code": "445180",
-            "name": "퓨릿",
-            "quantity": 178.0,
-            "marketValue": 1338560.0,
-            "weightPct": 0.28303913,
-            "assetType": "security"
-          },
-          {
-            "code": "471800",
-            "name": "에이엘로봇",
-            "quantity": 266.0,
-            "marketValue": 4208120.0,
-            "weightPct": 0.88980893,
-            "assetType": "security"
-          },
-          {
-            "code": "493410",
-            "name": "넥스아이",
-            "quantity": 1300.0,
-            "marketValue": 5648500.0,
-            "weightPct": 1.19437795,
-            "assetType": "security"
-          },
-          {
-            "code": "KRW-CASH",
-            "name": "원화현금",
-            "quantity": 1234881.0,
-            "marketValue": 1234881.0,
-            "weightPct": 0.26111616,
-            "assetType": "cash"
-          }
-        ]
-      },
-      "comparison": {
-        "from": "2026-12-03",
-        "to": "2026-12-04",
-        "changes": [
-          {
-            "code": "092870",
-            "name": "엑시콘",
             "kind": "increase",
-            "previousWeight": 3.28543275,
-            "newWeight": 4.81554956,
-            "deltaPp": 1.53011681,
-            "quantityChange": 80.0,
+            "previousWeight": 2.97076595,
+            "newWeight": 3.46610505,
+            "deltaPp": 0.4953391,
+            "quantityChange": 178.0,
             "priceEffectUnknown": true
           },
           {
             "code": "218410",
             "name": "RFHIC",
             "kind": "decrease",
-            "previousWeight": 7.41548323,
-            "newWeight": 6.01614365,
-            "deltaPp": -1.39933958,
-            "quantityChange": -71.0,
+            "previousWeight": 6.01614365,
+            "newWeight": 5.68415537,
+            "deltaPp": -0.33198828,
+            "quantityChange": -32.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "290550",
-            "name": "디케이티",
+            "code": "031980",
+            "name": "피에스케이홀딩스",
             "kind": "decrease",
-            "previousWeight": 8.47239724,
-            "newWeight": 7.35917334,
-            "deltaPp": -1.1132239,
-            "quantityChange": -75.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "159010",
-            "name": "아스플로",
-            "kind": "increase",
-            "previousWeight": 3.85185568,
-            "newWeight": 4.69159307,
-            "deltaPp": 0.83973739,
-            "quantityChange": 50.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "236200",
-            "name": "슈프리마",
-            "kind": "entry",
-            "previousWeight": 0,
-            "newWeight": 0.7559745,
-            "deltaPp": 0.7559745,
-            "quantityChange": 55.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "086670",
-            "name": "비엠티",
-            "kind": "entry",
-            "previousWeight": 0,
-            "newWeight": 0.58748058,
-            "deltaPp": 0.58748058,
-            "quantityChange": 149.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "252990",
-            "name": "샘씨엔에스",
-            "kind": "decrease",
-            "previousWeight": 4.5283555,
-            "newWeight": 4.10625772,
-            "deltaPp": -0.42209778,
-            "quantityChange": -115.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "036810",
-            "name": "에프에스티",
-            "kind": "exit",
-            "previousWeight": 0.3816258,
-            "newWeight": 0,
-            "deltaPp": -0.3816258,
-            "quantityChange": -64.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "144960",
-            "name": "뉴파워프라즈마",
-            "kind": "decrease",
-            "previousWeight": 4.10763674,
-            "newWeight": 3.7786215,
-            "deltaPp": -0.32901524,
-            "quantityChange": -135.0,
+            "previousWeight": 3.1235206,
+            "newWeight": 2.83380593,
+            "deltaPp": -0.28971467,
+            "quantityChange": -6.0,
             "priceEffectUnknown": true
           },
           {
             "code": "331740",
             "name": "아우토크립트",
-            "kind": "entry",
-            "previousWeight": 0,
-            "newWeight": 0.30514566,
-            "deltaPp": 0.30514566,
-            "quantityChange": 225.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "200470",
-            "name": "에이팩트",
-            "kind": "decrease",
-            "previousWeight": 0.92221372,
-            "newWeight": 0.69121066,
-            "deltaPp": -0.23100306,
-            "quantityChange": -175.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "059090",
-            "name": "미코",
-            "kind": "decrease",
-            "previousWeight": 3.26088335,
-            "newWeight": 3.0381004,
-            "deltaPp": -0.22278295,
-            "quantityChange": -35.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "253590",
-            "name": "네오셈",
             "kind": "increase",
-            "previousWeight": 2.7703521,
-            "newWeight": 2.97076595,
-            "deltaPp": 0.20041385,
-            "quantityChange": 0.0,
+            "previousWeight": 0.30514566,
+            "newWeight": 0.546458,
+            "deltaPp": 0.24131234,
+            "quantityChange": 74.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "031980",
-            "name": "피에스케이홀딩스",
-            "kind": "decrease",
-            "previousWeight": 3.30082634,
-            "newWeight": 3.1235206,
-            "deltaPp": -0.17730574,
-            "quantityChange": -7.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "121600",
-            "name": "나노신소재",
+            "code": "236200",
+            "name": "슈프리마",
             "kind": "increase",
-            "previousWeight": 4.03352335,
-            "newWeight": 4.16809417,
-            "deltaPp": 0.13457082,
-            "quantityChange": 0.0,
+            "previousWeight": 0.7559745,
+            "newWeight": 0.97642311,
+            "deltaPp": 0.22044861,
+            "quantityChange": 12.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "171090",
-            "name": "선익시스템",
-            "kind": "decrease",
-            "previousWeight": 3.85715252,
-            "newWeight": 3.72304005,
-            "deltaPp": -0.13411247,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "0147B0",
-            "name": "래블업",
-            "kind": "decrease",
-            "previousWeight": 0.99302425,
-            "newWeight": 0.88227519,
-            "deltaPp": -0.11074906,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "089890",
-            "name": "코세스",
-            "kind": "decrease",
-            "previousWeight": 1.12297113,
-            "newWeight": 1.01552841,
-            "deltaPp": -0.10744272,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "357780",
-            "name": "솔브레인",
-            "kind": "decrease",
-            "previousWeight": 1.87006791,
-            "newWeight": 1.76889571,
-            "deltaPp": -0.1011722,
-            "quantityChange": -2.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "345290",
-            "name": "영광와이케이엠씨",
-            "kind": "decrease",
-            "previousWeight": 1.61886476,
-            "newWeight": 1.5298861,
-            "deltaPp": -0.08897866,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "039030",
-            "name": "이오테크닉스",
-            "kind": "decrease",
-            "previousWeight": 2.53486818,
-            "newWeight": 2.45340083,
-            "deltaPp": -0.08146735,
-            "quantityChange": -1.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "064290",
-            "name": "인텍플러스",
+            "code": "086670",
+            "name": "비엠티",
             "kind": "increase",
-            "previousWeight": 3.44846106,
-            "newWeight": 3.52113048,
-            "deltaPp": 0.07266942,
-            "quantityChange": -12.0,
+            "previousWeight": 0.58748058,
+            "newWeight": 0.80705982,
+            "deltaPp": 0.21957924,
+            "quantityChange": 54.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "0162D0",
-            "name": "동원파츠",
+            "code": "159010",
+            "name": "아스플로",
+            "kind": "increase",
+            "previousWeight": 4.69159307,
+            "newWeight": 4.90335867,
+            "deltaPp": 0.2117656,
+            "quantityChange": 1.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "112290",
+            "name": "와이씨켐",
             "kind": "decrease",
-            "previousWeight": 1.40066057,
-            "newWeight": 1.33035503,
-            "deltaPp": -0.07030554,
-            "quantityChange": -1.0,
+            "previousWeight": 0.36212677,
+            "newWeight": 0.17408425,
+            "deltaPp": -0.18804252,
+            "quantityChange": -107.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "122640",
-            "name": "예스티",
-            "kind": "increase",
-            "previousWeight": 1.361741,
-            "newWeight": 1.42197763,
-            "deltaPp": 0.06023663,
-            "quantityChange": 2.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "310210",
-            "name": "보로노이",
-            "kind": "increase",
-            "previousWeight": 1.2494608,
-            "newWeight": 1.30794681,
-            "deltaPp": 0.05848601,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "170920",
-            "name": "엘티씨",
-            "kind": "increase",
-            "previousWeight": 0.65899595,
-            "newWeight": 0.71185788,
-            "deltaPp": 0.05286193,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "226950",
-            "name": "올릭스",
-            "kind": "increase",
-            "previousWeight": 1.2042104,
-            "newWeight": 1.25443054,
-            "deltaPp": 0.05022014,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "222800",
-            "name": "심텍",
-            "kind": "increase",
-            "previousWeight": 4.84390726,
-            "newWeight": 4.88850551,
-            "deltaPp": 0.04459825,
-            "quantityChange": 6.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "095610",
-            "name": "테스",
-            "kind": "increase",
-            "previousWeight": 0.85345637,
-            "newWeight": 0.89427061,
-            "deltaPp": 0.04081424,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "425420",
-            "name": "티에프이",
+            "code": "092870",
+            "name": "엑시콘",
             "kind": "decrease",
-            "previousWeight": 1.96268322,
-            "newWeight": 1.923018,
-            "deltaPp": -0.03966522,
-            "quantityChange": 0.0,
+            "previousWeight": 4.81554956,
+            "newWeight": 4.63234892,
+            "deltaPp": -0.18320064,
+            "quantityChange": 14.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "095340",
-            "name": "ISC",
+            "code": "327260",
+            "name": "RF머트리얼즈",
             "kind": "decrease",
-            "previousWeight": 0.65219781,
-            "newWeight": 0.61333306,
-            "deltaPp": -0.03886475,
+            "previousWeight": 0.48667788,
+            "newWeight": 0.3056633,
+            "deltaPp": -0.18101458,
+            "quantityChange": -29.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "144960",
+            "name": "뉴파워프라즈마",
+            "kind": "decrease",
+            "previousWeight": 3.7786215,
+            "newWeight": 3.61033502,
+            "deltaPp": -0.16828648,
+            "quantityChange": -93.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "058470",
+            "name": "리노공업",
+            "kind": "increase",
+            "previousWeight": 4.02318857,
+            "newWeight": 4.18337182,
+            "deltaPp": 0.16018325,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -6656,79 +6510,39 @@
             "code": "005290",
             "name": "동진쎄미켐",
             "kind": "increase",
-            "previousWeight": 2.96939888,
-            "newWeight": 3.00322334,
-            "deltaPp": 0.03382446,
+            "previousWeight": 3.00322334,
+            "newWeight": 3.12565528,
+            "deltaPp": 0.12243194,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "195940",
-            "name": "HK이노엔",
-            "kind": "increase",
-            "previousWeight": 0.88752104,
-            "newWeight": 0.91677489,
-            "deltaPp": 0.02925385,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "493410",
-            "name": "넥스아이",
+            "code": "222800",
+            "name": "심텍",
             "kind": "decrease",
-            "previousWeight": 1.19437795,
-            "newWeight": 1.16547117,
-            "deltaPp": -0.02890678,
-            "quantityChange": 5.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "420770",
-            "name": "기가비스",
-            "kind": "increase",
-            "previousWeight": 0.71893158,
-            "newWeight": 0.74556856,
-            "deltaPp": 0.02663698,
+            "previousWeight": 4.88850551,
+            "newWeight": 4.77578138,
+            "deltaPp": -0.11272413,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "471800",
-            "name": "에이엘로봇",
+            "code": "310210",
+            "name": "보로노이",
+            "kind": "increase",
+            "previousWeight": 1.30794681,
+            "newWeight": 1.41965626,
+            "deltaPp": 0.11170945,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "121600",
+            "name": "나노신소재",
             "kind": "decrease",
-            "previousWeight": 0.88980893,
-            "newWeight": 0.86385324,
-            "deltaPp": -0.02595569,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "319660",
-            "name": "피에스케이",
-            "kind": "increase",
-            "previousWeight": 2.27622197,
-            "newWeight": 2.30010187,
-            "deltaPp": 0.0238799,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "083450",
-            "name": "GST",
-            "kind": "increase",
-            "previousWeight": 0.58877325,
-            "newWeight": 0.60943369,
-            "deltaPp": 0.02066044,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "093520",
-            "name": "매커스",
-            "kind": "increase",
-            "previousWeight": 0.44700628,
-            "newWeight": 0.465866,
-            "deltaPp": 0.01885972,
+            "previousWeight": 4.16809417,
+            "newWeight": 4.06621434,
+            "deltaPp": -0.10187983,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -6736,49 +6550,249 @@
             "code": "137400",
             "name": "피엔티",
             "kind": "increase",
-            "previousWeight": 2.80104202,
-            "newWeight": 2.81886665,
-            "deltaPp": 0.01782463,
+            "previousWeight": 2.81886665,
+            "newWeight": 2.91958533,
+            "deltaPp": 0.10071868,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "327260",
-            "name": "RF머트리얼즈",
+            "code": "252990",
+            "name": "샘씨엔에스",
             "kind": "decrease",
-            "previousWeight": 0.49978432,
-            "newWeight": 0.48667788,
-            "deltaPp": -0.01310644,
-            "quantityChange": 0.0,
+            "previousWeight": 4.10625772,
+            "newWeight": 4.01558693,
+            "deltaPp": -0.09067079,
+            "quantityChange": -2.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "058470",
-            "name": "리노공업",
+            "code": "298380",
+            "name": "에이비엘바이오",
             "kind": "increase",
-            "previousWeight": 4.01187082,
-            "newWeight": 4.02318857,
-            "deltaPp": 0.01131775,
+            "previousWeight": 0.93209792,
+            "newWeight": 0.99901913,
+            "deltaPp": 0.06692121,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "039440",
-            "name": "에스티아이",
-            "kind": "unchanged",
-            "previousWeight": 0.89390684,
-            "newWeight": 0.88541984,
-            "deltaPp": -0.008487,
+            "code": "122640",
+            "name": "예스티",
+            "kind": "decrease",
+            "previousWeight": 1.42197763,
+            "newWeight": 1.36012811,
+            "deltaPp": -0.06184952,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "195940",
+            "name": "HK이노엔",
+            "kind": "increase",
+            "previousWeight": 0.91677489,
+            "newWeight": 0.97566358,
+            "deltaPp": 0.05888869,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "493410",
+            "name": "넥스아이",
+            "kind": "decrease",
+            "previousWeight": 1.16547117,
+            "newWeight": 1.10663976,
+            "deltaPp": -0.05883141,
+            "quantityChange": 1.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "425420",
+            "name": "티에프이",
+            "kind": "decrease",
+            "previousWeight": 1.923018,
+            "newWeight": 1.86986759,
+            "deltaPp": -0.05315041,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "0162D0",
+            "name": "동원파츠",
+            "kind": "decrease",
+            "previousWeight": 1.33035503,
+            "newWeight": 1.28761674,
+            "deltaPp": -0.04273829,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "089890",
+            "name": "코세스",
+            "kind": "decrease",
+            "previousWeight": 1.01552841,
+            "newWeight": 0.97808458,
+            "deltaPp": -0.03744383,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "357780",
+            "name": "솔브레인",
+            "kind": "increase",
+            "previousWeight": 1.76889571,
+            "newWeight": 1.80269667,
+            "deltaPp": 0.03380096,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
             "code": "308430",
             "name": "셀비온",
+            "kind": "increase",
+            "previousWeight": 1.15797775,
+            "newWeight": 1.19087162,
+            "deltaPp": 0.03289387,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "471800",
+            "name": "에이엘로봇",
+            "kind": "increase",
+            "previousWeight": 0.86385324,
+            "newWeight": 0.89463599,
+            "deltaPp": 0.03078275,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "170920",
+            "name": "엘티씨",
+            "kind": "decrease",
+            "previousWeight": 0.71185788,
+            "newWeight": 0.68159498,
+            "deltaPp": -0.0302629,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "0147B0",
+            "name": "래블업",
+            "kind": "decrease",
+            "previousWeight": 0.88227519,
+            "newWeight": 0.85239426,
+            "deltaPp": -0.02988093,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "171090",
+            "name": "선익시스템",
+            "kind": "increase",
+            "previousWeight": 3.72304005,
+            "newWeight": 3.75271839,
+            "deltaPp": 0.02967834,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "345290",
+            "name": "영광와이케이엠씨",
+            "kind": "decrease",
+            "previousWeight": 1.5298861,
+            "newWeight": 1.50144101,
+            "deltaPp": -0.02844509,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "064290",
+            "name": "인텍플러스",
+            "kind": "decrease",
+            "previousWeight": 3.52113048,
+            "newWeight": 3.49649574,
+            "deltaPp": -0.02463474,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "093520",
+            "name": "매커스",
+            "kind": "increase",
+            "previousWeight": 0.465866,
+            "newWeight": 0.48764191,
+            "deltaPp": 0.02177591,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "403870",
+            "name": "HPSP",
+            "kind": "increase",
+            "previousWeight": 0.98588863,
+            "newWeight": 1.00466813,
+            "deltaPp": 0.0187795,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "095610",
+            "name": "테스",
+            "kind": "decrease",
+            "previousWeight": 0.89427061,
+            "newWeight": 0.87925076,
+            "deltaPp": -0.01501985,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "319660",
+            "name": "피에스케이",
+            "kind": "decrease",
+            "previousWeight": 2.30010187,
+            "newWeight": 2.28523548,
+            "deltaPp": -0.01486639,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "445180",
+            "name": "퓨릿",
+            "kind": "increase",
+            "previousWeight": 0.29066196,
+            "newWeight": 0.30419171,
+            "deltaPp": 0.01352975,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "226950",
+            "name": "올릭스",
             "kind": "unchanged",
-            "previousWeight": 1.1499945,
-            "newWeight": 1.15797775,
-            "deltaPp": 0.00798325,
+            "previousWeight": 1.25443054,
+            "newWeight": 1.24491692,
+            "deltaPp": -0.00951362,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "059090",
+            "name": "미코",
+            "kind": "unchanged",
+            "previousWeight": 3.0381004,
+            "newWeight": 3.04761121,
+            "deltaPp": 0.00951081,
+            "quantityChange": -1.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "083450",
+            "name": "GST",
+            "kind": "unchanged",
+            "previousWeight": 0.60943369,
+            "newWeight": 0.61692813,
+            "deltaPp": 0.00749444,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -6786,29 +6800,9 @@
             "code": "232140",
             "name": "와이씨",
             "kind": "unchanged",
-            "previousWeight": 1.49854099,
-            "newWeight": 1.49063397,
-            "deltaPp": -0.00790702,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "445180",
-            "name": "퓨릿",
-            "kind": "unchanged",
-            "previousWeight": 0.28303913,
-            "newWeight": 0.29066196,
-            "deltaPp": 0.00762283,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "298380",
-            "name": "에이비엘바이오",
-            "kind": "unchanged",
-            "previousWeight": 0.92598388,
-            "newWeight": 0.93209792,
-            "deltaPp": 0.00611404,
+            "previousWeight": 1.49063397,
+            "newWeight": 1.49690519,
+            "deltaPp": 0.00627122,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -6816,39 +6810,69 @@
             "code": "033160",
             "name": "엠케이전자",
             "kind": "unchanged",
-            "previousWeight": 0.39050672,
-            "newWeight": 0.39495008,
-            "deltaPp": 0.00444336,
+            "previousWeight": 0.39495008,
+            "newWeight": 0.40027699,
+            "deltaPp": 0.00532691,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "403870",
-            "name": "HPSP",
+            "code": "420770",
+            "name": "기가비스",
             "kind": "unchanged",
-            "previousWeight": 0.98958818,
-            "newWeight": 0.98588863,
-            "deltaPp": -0.00369955,
+            "previousWeight": 0.74556856,
+            "newWeight": 0.75003574,
+            "deltaPp": 0.00446718,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "112290",
-            "name": "와이씨켐",
+            "code": "095340",
+            "name": "ISC",
             "kind": "unchanged",
-            "previousWeight": 0.3592776,
-            "newWeight": 0.36212677,
-            "deltaPp": 0.00284917,
+            "previousWeight": 0.61333306,
+            "newWeight": 0.6161686,
+            "deltaPp": 0.00283554,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "200470",
+            "name": "에이팩트",
+            "kind": "unchanged",
+            "previousWeight": 0.69121066,
+            "newWeight": 0.69376407,
+            "deltaPp": 0.00255341,
+            "quantityChange": -3.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "039440",
+            "name": "에스티아이",
+            "kind": "unchanged",
+            "previousWeight": 0.88541984,
+            "newWeight": 0.88300094,
+            "deltaPp": -0.0024189,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "039030",
+            "name": "이오테크닉스",
+            "kind": "unchanged",
+            "previousWeight": 2.45340083,
+            "newWeight": 2.45482426,
+            "deltaPp": 0.00142343,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           }
         ],
         "counts": {
-          "entry": 3,
-          "increase": 19,
-          "decrease": 19,
-          "exit": 1,
-          "unchanged": 8
+          "entry": 1,
+          "increase": 18,
+          "decrease": 21,
+          "exit": 0,
+          "unchanged": 10
         },
         "note": "구성종목 비중 변화에는 가격 변동이 포함됩니다. 수량은 1설정단위(CU) 기준이며 펀드 전체의 실제 매매량은 알 수 없습니다. 현금은 종목 변화 집계에서 제외하며 비중 차이가 0.01%p 미만이면 보합으로 분류합니다."
       },
@@ -36786,6 +36810,287 @@
       "scope": "holdings-per-cu",
       "statusReason": null,
       "latest": {
+        "date": "2026-12-07",
+        "collectedAt": "2026-12-08T06:39:15+09:00",
+        "complete": true,
+        "totalRows": 34,
+        "revisionHash": "1046e9a15e80dfd16eadd7cd39a2c60af109c60f463a54353fa83bc5e192ccc2",
+        "holdings": [
+          {
+            "code": "000150",
+            "name": "두산",
+            "quantity": 12.0,
+            "marketValue": 7632000.0,
+            "weightPct": 2.25006625,
+            "assetType": "security"
+          },
+          {
+            "code": "000660",
+            "name": "SK하이닉스",
+            "quantity": 67.0,
+            "marketValue": 82678000.0,
+            "weightPct": 24.37512812,
+            "assetType": "security"
+          },
+          {
+            "code": "000990",
+            "name": "DB하이텍",
+            "quantity": 42.0,
+            "marketValue": 3150000.0,
+            "weightPct": 0.92868301,
+            "assetType": "security"
+          },
+          {
+            "code": "003160",
+            "name": "디아이",
+            "quantity": 364.0,
+            "marketValue": 9336600.0,
+            "weightPct": 2.75261643,
+            "assetType": "security"
+          },
+          {
+            "code": "005290",
+            "name": "동진쎄미켐",
+            "quantity": 230.0,
+            "marketValue": 8142000.0,
+            "weightPct": 2.40042446,
+            "assetType": "security"
+          },
+          {
+            "code": "005930",
+            "name": "삼성전자",
+            "quantity": 154.0,
+            "marketValue": 28567000.0,
+            "weightPct": 8.422123,
+            "assetType": "security"
+          },
+          {
+            "code": "006260",
+            "name": "LS",
+            "quantity": 26.0,
+            "marketValue": 5863000.0,
+            "weightPct": 1.72852967,
+            "assetType": "security"
+          },
+          {
+            "code": "007660",
+            "name": "이수페타시스",
+            "quantity": 87.0,
+            "marketValue": 6620700.0,
+            "weightPct": 1.95191479,
+            "assetType": "security"
+          },
+          {
+            "code": "009150",
+            "name": "삼성전기",
+            "quantity": 17.0,
+            "marketValue": 16303000.0,
+            "weightPct": 4.80645049,
+            "assetType": "security"
+          },
+          {
+            "code": "0162D0",
+            "name": "동원파츠",
+            "quantity": 252.0,
+            "marketValue": 4044600.0,
+            "weightPct": 1.19242898,
+            "assetType": "security"
+          },
+          {
+            "code": "028260",
+            "name": "삼성물산",
+            "quantity": 12.0,
+            "marketValue": 3552000.0,
+            "weightPct": 1.04720065,
+            "assetType": "security"
+          },
+          {
+            "code": "031980",
+            "name": "피에스케이홀딩스",
+            "quantity": 29.0,
+            "marketValue": 3804800.0,
+            "weightPct": 1.12173114,
+            "assetType": "security"
+          },
+          {
+            "code": "034020",
+            "name": "두산에너빌리티",
+            "quantity": 38.0,
+            "marketValue": 1882900.0,
+            "weightPct": 0.55511658,
+            "assetType": "security"
+          },
+          {
+            "code": "034730",
+            "name": "SK",
+            "quantity": 28.0,
+            "marketValue": 16296000.0,
+            "weightPct": 4.80438675,
+            "assetType": "security"
+          },
+          {
+            "code": "036710",
+            "name": "심텍홀딩스",
+            "quantity": 1866.0,
+            "marketValue": 13155300.0,
+            "weightPct": 3.87844557,
+            "assetType": "security"
+          },
+          {
+            "code": "039030",
+            "name": "이오테크닉스",
+            "quantity": 13.0,
+            "marketValue": 3841500.0,
+            "weightPct": 1.13255104,
+            "assetType": "security"
+          },
+          {
+            "code": "058470",
+            "name": "리노공업",
+            "quantity": 219.0,
+            "marketValue": 11453700.0,
+            "weightPct": 3.37677986,
+            "assetType": "security"
+          },
+          {
+            "code": "064290",
+            "name": "인텍플러스",
+            "quantity": 124.0,
+            "marketValue": 5356800.0,
+            "weightPct": 1.57929179,
+            "assetType": "security"
+          },
+          {
+            "code": "077500",
+            "name": "유니퀘스트",
+            "quantity": 4647.0,
+            "marketValue": 49722900.0,
+            "weightPct": 14.65930548,
+            "assetType": "security"
+          },
+          {
+            "code": "080580",
+            "name": "오킨스전자",
+            "quantity": 191.0,
+            "marketValue": 2674000.0,
+            "weightPct": 0.78834869,
+            "assetType": "security"
+          },
+          {
+            "code": "083450",
+            "name": "GST",
+            "quantity": 33.0,
+            "marketValue": 1504800.0,
+            "weightPct": 0.44364514,
+            "assetType": "security"
+          },
+          {
+            "code": "086670",
+            "name": "비엠티",
+            "quantity": 106.0,
+            "marketValue": 1775500.0,
+            "weightPct": 0.52345291,
+            "assetType": "security"
+          },
+          {
+            "code": "159010",
+            "name": "아스플로",
+            "quantity": 603.0,
+            "marketValue": 15768450.0,
+            "weightPct": 4.64885446,
+            "assetType": "security"
+          },
+          {
+            "code": "170920",
+            "name": "엘티씨",
+            "quantity": 73.0,
+            "marketValue": 2653550.0,
+            "weightPct": 0.78231962,
+            "assetType": "security"
+          },
+          {
+            "code": "171090",
+            "name": "선익시스템",
+            "quantity": 73.0,
+            "marketValue": 5175700.0,
+            "weightPct": 1.52589988,
+            "assetType": "security"
+          },
+          {
+            "code": "200470",
+            "name": "에이팩트",
+            "quantity": 525.0,
+            "marketValue": 3003000.0,
+            "weightPct": 0.88534447,
+            "assetType": "security"
+          },
+          {
+            "code": "222800",
+            "name": "심텍",
+            "quantity": 15.0,
+            "marketValue": 1588500.0,
+            "weightPct": 0.46832157,
+            "assetType": "security"
+          },
+          {
+            "code": "281820",
+            "name": "케이씨텍",
+            "quantity": 136.0,
+            "marketValue": 13314400.0,
+            "weightPct": 3.92535143,
+            "assetType": "security"
+          },
+          {
+            "code": "298040",
+            "name": "효성중공업",
+            "quantity": 3.0,
+            "marketValue": 6594000.0,
+            "weightPct": 1.94404309,
+            "assetType": "security"
+          },
+          {
+            "code": "319660",
+            "name": "피에스케이",
+            "quantity": 72.0,
+            "marketValue": 5976000.0,
+            "weightPct": 1.76184433,
+            "assetType": "security"
+          },
+          {
+            "code": "345290",
+            "name": "영광와이케이엠씨",
+            "quantity": 736.0,
+            "marketValue": 4864960.0,
+            "weightPct": 1.43428752,
+            "assetType": "security"
+          },
+          {
+            "code": "357780",
+            "name": "솔브레인",
+            "quantity": 10.0,
+            "marketValue": 2450000.0,
+            "weightPct": 0.722309,
+            "assetType": "security"
+          },
+          {
+            "code": "402340",
+            "name": "SK스퀘어",
+            "quantity": 21.0,
+            "marketValue": 16107000.0,
+            "weightPct": 4.74866577,
+            "assetType": "security"
+          },
+          {
+            "code": "KRW-CASH",
+            "name": "원화현금",
+            "quantity": -25662648.0,
+            "marketValue": -25662648.0,
+            "weightPct": -7.56586193,
+            "assetType": "cash"
+          }
+        ]
+      },
+      "previous": {
         "date": "2026-12-04",
         "collectedAt": "2026-12-05T06:50:19+09:00",
         "complete": true,
@@ -37066,540 +37371,317 @@
           }
         ]
       },
-      "previous": {
-        "date": "2026-12-03",
-        "collectedAt": "2026-12-04T06:34:59+09:00",
-        "complete": true,
-        "totalRows": 33,
-        "revisionHash": "b31952e9cf1bf8c6645baf87a93ce240c3608435696b74dbad798dd06b88621b",
-        "holdings": [
+      "comparison": {
+        "from": "2026-12-04",
+        "to": "2026-12-07",
+        "changes": [
           {
-            "code": "000150",
-            "name": "두산",
-            "quantity": 12.0,
-            "marketValue": 8832000.0,
-            "weightPct": 2.38861668,
-            "assetType": "security"
-          },
-          {
-            "code": "000660",
-            "name": "SK하이닉스",
-            "quantity": 67.0,
-            "marketValue": 89579000.0,
-            "weightPct": 24.22666371,
-            "assetType": "security"
-          },
-          {
-            "code": "000990",
-            "name": "DB하이텍",
-            "quantity": 42.0,
-            "marketValue": 3423000.0,
-            "weightPct": 0.92575124,
-            "assetType": "security"
-          },
-          {
-            "code": "003160",
-            "name": "디아이",
-            "quantity": 364.0,
-            "marketValue": 10155600.0,
-            "weightPct": 2.74658465,
-            "assetType": "security"
-          },
-          {
-            "code": "005290",
-            "name": "동진쎄미켐",
-            "quantity": 230.0,
-            "marketValue": 8682500.0,
-            "weightPct": 2.34818437,
-            "assetType": "security"
-          },
-          {
-            "code": "005930",
-            "name": "삼성전자",
-            "quantity": 181.0,
-            "marketValue": 36381000.0,
-            "weightPct": 9.83925086,
-            "assetType": "security"
-          },
-          {
-            "code": "006260",
-            "name": "LS",
-            "quantity": 26.0,
-            "marketValue": 6071000.0,
-            "weightPct": 1.64190352,
-            "assetType": "security"
-          },
-          {
-            "code": "007660",
-            "name": "이수페타시스",
-            "quantity": 87.0,
-            "marketValue": 7377600.0,
-            "weightPct": 1.99527383,
-            "assetType": "security"
-          },
-          {
-            "code": "009150",
-            "name": "삼성전기",
-            "quantity": 17.0,
-            "marketValue": 18020000.0,
-            "weightPct": 4.87351366,
-            "assetType": "security"
-          },
-          {
-            "code": "0162D0",
-            "name": "동원파츠",
-            "quantity": 252.0,
-            "marketValue": 4924080.0,
-            "weightPct": 1.33171871,
-            "assetType": "security"
-          },
-          {
-            "code": "028260",
-            "name": "삼성물산",
-            "quantity": 12.0,
-            "marketValue": 3636000.0,
-            "weightPct": 0.98335714,
-            "assetType": "security"
-          },
-          {
-            "code": "031980",
-            "name": "피에스케이홀딩스",
-            "quantity": 29.0,
-            "marketValue": 4352900.0,
-            "weightPct": 1.17724293,
-            "assetType": "security"
-          },
-          {
-            "code": "034020",
-            "name": "두산에너빌리티",
-            "quantity": 38.0,
-            "marketValue": 2078600.0,
-            "weightPct": 0.56215791,
-            "assetType": "security"
+            "code": "077500",
+            "name": "유니퀘스트",
+            "kind": "decrease",
+            "previousWeight": 14.97490404,
+            "newWeight": 14.65930548,
+            "deltaPp": -0.31559856,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "034730",
             "name": "SK",
-            "quantity": 31.0,
-            "marketValue": 17670000.0,
-            "weightPct": 4.77885607,
-            "assetType": "security"
+            "kind": "decrease",
+            "previousWeight": 4.96349932,
+            "newWeight": 4.80438675,
+            "deltaPp": -0.15911257,
+            "quantityChange": -3.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "036710",
-            "name": "심텍홀딩스",
-            "quantity": 1866.0,
-            "marketValue": 14909340.0,
-            "weightPct": 4.03223486,
-            "assetType": "security"
+            "code": "006260",
+            "name": "LS",
+            "kind": "increase",
+            "previousWeight": 1.60430795,
+            "newWeight": 1.72852967,
+            "deltaPp": 0.12422172,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "039030",
-            "name": "이오테크닉스",
-            "quantity": 13.0,
-            "marketValue": 4329000.0,
-            "weightPct": 1.17077917,
-            "assetType": "security"
+            "code": "159010",
+            "name": "아스플로",
+            "kind": "increase",
+            "previousWeight": 4.53113674,
+            "newWeight": 4.64885446,
+            "deltaPp": 0.11771772,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "000660",
+            "name": "SK하이닉스",
+            "kind": "increase",
+            "previousWeight": 24.26288177,
+            "newWeight": 24.37512812,
+            "deltaPp": 0.11224635,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "058470",
             "name": "리노공업",
-            "quantity": 219.0,
-            "marketValue": 12329700.0,
-            "weightPct": 3.33457055,
-            "assetType": "security"
+            "kind": "increase",
+            "previousWeight": 3.3039322,
+            "newWeight": 3.37677986,
+            "deltaPp": 0.07284766,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "064290",
-            "name": "인텍플러스",
-            "quantity": 124.0,
-            "marketValue": 5728800.0,
-            "weightPct": 1.54935544,
-            "assetType": "security"
+            "code": "036710",
+            "name": "심텍홀딩스",
+            "kind": "decrease",
+            "previousWeight": 3.94765534,
+            "newWeight": 3.87844557,
+            "deltaPp": -0.06920977,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "077500",
-            "name": "유니퀘스트",
-            "quantity": 4401.0,
-            "marketValue": 51579720.0,
-            "weightPct": 13.94974861,
-            "assetType": "security"
-          },
-          {
-            "code": "080580",
-            "name": "오킨스전자",
-            "quantity": 191.0,
-            "marketValue": 2989150.0,
-            "weightPct": 0.80841639,
-            "assetType": "security"
-          },
-          {
-            "code": "083450",
-            "name": "GST",
-            "quantity": 33.0,
-            "marketValue": 1612050.0,
-            "weightPct": 0.43597934,
-            "assetType": "security"
-          },
-          {
-            "code": "159010",
-            "name": "아스플로",
-            "quantity": 538.0,
-            "marketValue": 13261700.0,
-            "weightPct": 3.58663019,
-            "assetType": "security"
-          },
-          {
-            "code": "170920",
-            "name": "엘티씨",
-            "quantity": 73.0,
-            "marketValue": 2879850.0,
-            "weightPct": 0.77885618,
-            "assetType": "security"
-          },
-          {
-            "code": "171090",
-            "name": "선익시스템",
-            "quantity": 73.0,
-            "marketValue": 5971400.0,
-            "weightPct": 1.61496667,
-            "assetType": "security"
-          },
-          {
-            "code": "200470",
-            "name": "에이팩트",
-            "quantity": 525.0,
-            "marketValue": 3323250.0,
-            "weightPct": 0.89877382,
-            "assetType": "security"
-          },
-          {
-            "code": "222800",
-            "name": "심텍",
-            "quantity": 15.0,
-            "marketValue": 1867500.0,
-            "weightPct": 0.50506586,
-            "assetType": "security"
-          },
-          {
-            "code": "281820",
-            "name": "케이씨텍",
-            "quantity": 136.0,
-            "marketValue": 13627200.0,
-            "weightPct": 3.68547976,
-            "assetType": "security"
+            "code": "009150",
+            "name": "삼성전기",
+            "kind": "increase",
+            "previousWeight": 4.74124877,
+            "newWeight": 4.80645049,
+            "deltaPp": 0.06520172,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "298040",
             "name": "효성중공업",
-            "quantity": 3.0,
-            "marketValue": 7212000.0,
-            "weightPct": 1.95048726,
-            "assetType": "security"
-          },
-          {
-            "code": "319660",
-            "name": "피에스케이",
-            "quantity": 72.0,
-            "marketValue": 6681600.0,
-            "weightPct": 1.80704045,
-            "assetType": "security"
-          },
-          {
-            "code": "345290",
-            "name": "영광와이케이엠씨",
-            "quantity": 736.0,
-            "marketValue": 5888000.0,
-            "weightPct": 1.59241112,
-            "assetType": "security"
-          },
-          {
-            "code": "357780",
-            "name": "솔브레인",
-            "quantity": 10.0,
-            "marketValue": 2680000.0,
-            "weightPct": 0.72480669,
-            "assetType": "security"
+            "kind": "increase",
+            "previousWeight": 1.87886975,
+            "newWeight": 1.94404309,
+            "deltaPp": 0.06517334,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "402340",
             "name": "SK스퀘어",
-            "quantity": 21.0,
-            "marketValue": 17871000.0,
-            "weightPct": 4.83321657,
-            "assetType": "security"
+            "kind": "decrease",
+            "previousWeight": 4.81292385,
+            "newWeight": 4.74866577,
+            "deltaPp": -0.06425808,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "KRW-CASH",
-            "name": "원화현금",
-            "quantity": -26170780.0,
-            "marketValue": -26170780.0,
-            "weightPct": -7.07789422,
-            "assetType": "cash"
-          }
-        ]
-      },
-      "comparison": {
-        "from": "2026-12-03",
-        "to": "2026-12-04",
-        "changes": [
+            "code": "0162D0",
+            "name": "동원파츠",
+            "kind": "decrease",
+            "previousWeight": 1.25342375,
+            "newWeight": 1.19242898,
+            "deltaPp": -0.06099477,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "031980",
+            "name": "피에스케이홀딩스",
+            "kind": "decrease",
+            "previousWeight": 1.18009552,
+            "newWeight": 1.12173114,
+            "deltaPp": -0.05836438,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "005290",
+            "name": "동진쎄미켐",
+            "kind": "increase",
+            "previousWeight": 2.34649185,
+            "newWeight": 2.40042446,
+            "deltaPp": 0.05393261,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "345290",
+            "name": "영광와이케이엠씨",
+            "kind": "decrease",
+            "previousWeight": 1.48686486,
+            "newWeight": 1.43428752,
+            "deltaPp": -0.05257734,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "170920",
+            "name": "엘티씨",
+            "kind": "decrease",
+            "previousWeight": 0.83125753,
+            "newWeight": 0.78231962,
+            "deltaPp": -0.04893791,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "028260",
+            "name": "삼성물산",
+            "kind": "increase",
+            "previousWeight": 1.000561,
+            "newWeight": 1.04720065,
+            "deltaPp": 0.04663965,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "319660",
+            "name": "피에스케이",
+            "kind": "decrease",
+            "previousWeight": 1.80413114,
+            "newWeight": 1.76184433,
+            "deltaPp": -0.04228681,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "003160",
+            "name": "디아이",
+            "kind": "decrease",
+            "previousWeight": 2.79307384,
+            "newWeight": 2.75261643,
+            "deltaPp": -0.04045741,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "064290",
+            "name": "인텍플러스",
+            "kind": "decrease",
+            "previousWeight": 1.61806494,
+            "newWeight": 1.57929179,
+            "deltaPp": -0.03877315,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "000150",
+            "name": "두산",
+            "kind": "decrease",
+            "previousWeight": 2.28204208,
+            "newWeight": 2.25006625,
+            "deltaPp": -0.03197583,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "007660",
+            "name": "이수페타시스",
+            "kind": "increase",
+            "previousWeight": 1.93106539,
+            "newWeight": 1.95191479,
+            "deltaPp": 0.0208494,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "222800",
+            "name": "심텍",
+            "kind": "decrease",
+            "previousWeight": 0.48770846,
+            "newWeight": 0.46832157,
+            "deltaPp": -0.01938689,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
           {
             "code": "005930",
             "name": "삼성전자",
+            "kind": "increase",
+            "previousWeight": 8.40309395,
+            "newWeight": 8.422123,
+            "deltaPp": 0.01902905,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "039030",
+            "name": "이오테크닉스",
             "kind": "decrease",
-            "previousWeight": 9.83925086,
-            "newWeight": 8.40309395,
-            "deltaPp": -1.43615691,
-            "quantityChange": -27.0,
+            "previousWeight": 1.15156999,
+            "newWeight": 1.13255104,
+            "deltaPp": -0.01901895,
+            "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "077500",
-            "name": "유니퀘스트",
+            "code": "000990",
+            "name": "DB하이텍",
             "kind": "increase",
-            "previousWeight": 13.94974861,
-            "newWeight": 14.97490404,
-            "deltaPp": 1.02515543,
-            "quantityChange": 246.0,
+            "previousWeight": 0.91038913,
+            "newWeight": 0.92868301,
+            "deltaPp": 0.01829388,
+            "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "159010",
-            "name": "아스플로",
+            "code": "080580",
+            "name": "오킨스전자",
+            "kind": "decrease",
+            "previousWeight": 0.80373198,
+            "newWeight": 0.78834869,
+            "deltaPp": -0.01538329,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "171090",
+            "name": "선익시스템",
+            "kind": "decrease",
+            "previousWeight": 1.54014719,
+            "newWeight": 1.52589988,
+            "deltaPp": -0.01424731,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "034020",
+            "name": "두산에너빌리티",
             "kind": "increase",
-            "previousWeight": 3.58663019,
-            "newWeight": 4.53113674,
-            "deltaPp": 0.94450655,
-            "quantityChange": 65.0,
+            "previousWeight": 0.54363236,
+            "newWeight": 0.55511658,
+            "deltaPp": 0.01148422,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "281820",
+            "name": "케이씨텍",
+            "kind": "unchanged",
+            "previousWeight": 3.9344995,
+            "newWeight": 3.92535143,
+            "deltaPp": -0.00914807,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "200470",
+            "name": "에이팩트",
+            "kind": "unchanged",
+            "previousWeight": 0.89218134,
+            "newWeight": 0.88534447,
+            "deltaPp": -0.00683687,
+            "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
             "code": "086670",
             "name": "비엠티",
-            "kind": "entry",
-            "previousWeight": 0,
-            "newWeight": 0.52815286,
-            "deltaPp": 0.52815286,
-            "quantityChange": 106.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "281820",
-            "name": "케이씨텍",
-            "kind": "increase",
-            "previousWeight": 3.68547976,
-            "newWeight": 3.9344995,
-            "deltaPp": 0.24901974,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "034730",
-            "name": "SK",
-            "kind": "increase",
-            "previousWeight": 4.77885607,
-            "newWeight": 4.96349932,
-            "deltaPp": 0.18464325,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "009150",
-            "name": "삼성전기",
-            "kind": "decrease",
-            "previousWeight": 4.87351366,
-            "newWeight": 4.74124877,
-            "deltaPp": -0.13226489,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "000150",
-            "name": "두산",
-            "kind": "decrease",
-            "previousWeight": 2.38861668,
-            "newWeight": 2.28204208,
-            "deltaPp": -0.1065746,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "345290",
-            "name": "영광와이케이엠씨",
-            "kind": "decrease",
-            "previousWeight": 1.59241112,
-            "newWeight": 1.48686486,
-            "deltaPp": -0.10554626,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "036710",
-            "name": "심텍홀딩스",
-            "kind": "decrease",
-            "previousWeight": 4.03223486,
-            "newWeight": 3.94765534,
-            "deltaPp": -0.08457952,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "0162D0",
-            "name": "동원파츠",
-            "kind": "decrease",
-            "previousWeight": 1.33171871,
-            "newWeight": 1.25342375,
-            "deltaPp": -0.07829496,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "171090",
-            "name": "선익시스템",
-            "kind": "decrease",
-            "previousWeight": 1.61496667,
-            "newWeight": 1.54014719,
-            "deltaPp": -0.07481948,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "298040",
-            "name": "효성중공업",
-            "kind": "decrease",
-            "previousWeight": 1.95048726,
-            "newWeight": 1.87886975,
-            "deltaPp": -0.07161751,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "064290",
-            "name": "인텍플러스",
-            "kind": "increase",
-            "previousWeight": 1.54935544,
-            "newWeight": 1.61806494,
-            "deltaPp": 0.0687095,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "007660",
-            "name": "이수페타시스",
-            "kind": "decrease",
-            "previousWeight": 1.99527383,
-            "newWeight": 1.93106539,
-            "deltaPp": -0.06420844,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "170920",
-            "name": "엘티씨",
-            "kind": "increase",
-            "previousWeight": 0.77885618,
-            "newWeight": 0.83125753,
-            "deltaPp": 0.05240135,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "003160",
-            "name": "디아이",
-            "kind": "increase",
-            "previousWeight": 2.74658465,
-            "newWeight": 2.79307384,
-            "deltaPp": 0.04648919,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "006260",
-            "name": "LS",
-            "kind": "decrease",
-            "previousWeight": 1.64190352,
-            "newWeight": 1.60430795,
-            "deltaPp": -0.03759557,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "000660",
-            "name": "SK하이닉스",
-            "kind": "increase",
-            "previousWeight": 24.22666371,
-            "newWeight": 24.26288177,
-            "deltaPp": 0.03621806,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "058470",
-            "name": "리노공업",
-            "kind": "decrease",
-            "previousWeight": 3.33457055,
-            "newWeight": 3.3039322,
-            "deltaPp": -0.03063835,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "402340",
-            "name": "SK스퀘어",
-            "kind": "decrease",
-            "previousWeight": 4.83321657,
-            "newWeight": 4.81292385,
-            "deltaPp": -0.02029272,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "039030",
-            "name": "이오테크닉스",
-            "kind": "decrease",
-            "previousWeight": 1.17077917,
-            "newWeight": 1.15156999,
-            "deltaPp": -0.01920918,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "034020",
-            "name": "두산에너빌리티",
-            "kind": "decrease",
-            "previousWeight": 0.56215791,
-            "newWeight": 0.54363236,
-            "deltaPp": -0.01852555,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "222800",
-            "name": "심텍",
-            "kind": "decrease",
-            "previousWeight": 0.50506586,
-            "newWeight": 0.48770846,
-            "deltaPp": -0.0173574,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "028260",
-            "name": "삼성물산",
-            "kind": "increase",
-            "previousWeight": 0.98335714,
-            "newWeight": 1.000561,
-            "deltaPp": 0.01720386,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "000990",
-            "name": "DB하이텍",
-            "kind": "decrease",
-            "previousWeight": 0.92575124,
-            "newWeight": 0.91038913,
-            "deltaPp": -0.01536211,
+            "kind": "unchanged",
+            "previousWeight": 0.52815286,
+            "newWeight": 0.52345291,
+            "deltaPp": -0.00469995,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -37607,29 +37689,9 @@
             "code": "083450",
             "name": "GST",
             "kind": "unchanged",
-            "previousWeight": 0.43597934,
-            "newWeight": 0.44587391,
-            "deltaPp": 0.00989457,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "200470",
-            "name": "에이팩트",
-            "kind": "unchanged",
-            "previousWeight": 0.89877382,
-            "newWeight": 0.89218134,
-            "deltaPp": -0.00659248,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "080580",
-            "name": "오킨스전자",
-            "kind": "unchanged",
-            "previousWeight": 0.80841639,
-            "newWeight": 0.80373198,
-            "deltaPp": -0.00468441,
+            "previousWeight": 0.44587391,
+            "newWeight": 0.44364514,
+            "deltaPp": -0.00222877,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -37637,49 +37699,19 @@
             "code": "357780",
             "name": "솔브레인",
             "kind": "unchanged",
-            "previousWeight": 0.72480669,
-            "newWeight": 0.72108599,
-            "deltaPp": -0.0037207,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "319660",
-            "name": "피에스케이",
-            "kind": "unchanged",
-            "previousWeight": 1.80704045,
-            "newWeight": 1.80413114,
-            "deltaPp": -0.00290931,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "031980",
-            "name": "피에스케이홀딩스",
-            "kind": "unchanged",
-            "previousWeight": 1.17724293,
-            "newWeight": 1.18009552,
-            "deltaPp": 0.00285259,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "005290",
-            "name": "동진쎄미켐",
-            "kind": "unchanged",
-            "previousWeight": 2.34818437,
-            "newWeight": 2.34649185,
-            "deltaPp": -0.00169252,
+            "previousWeight": 0.72108599,
+            "newWeight": 0.722309,
+            "deltaPp": 0.00122301,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           }
         ],
         "counts": {
-          "entry": 1,
-          "increase": 9,
+          "entry": 0,
+          "increase": 12,
           "decrease": 16,
           "exit": 0,
-          "unchanged": 7
+          "unchanged": 5
         },
         "note": "구성종목 비중 변화에는 가격 변동이 포함됩니다. 수량은 1설정단위(CU) 기준이며 펀드 전체의 실제 매매량은 알 수 없습니다. 현금은 종목 변화 집계에서 제외하며 비중 차이가 0.01%p 미만이면 보합으로 분류합니다."
       },
