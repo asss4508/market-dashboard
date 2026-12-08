@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-09T05:39:57+09:00",
+  "generatedAt": "2026-12-09T06:40:35+09:00",
   "marketSession": "2026-12-08",
   "asOf": "2026-12-07",
   "windows": {
@@ -258,7 +258,7 @@
           "reason": null
         }
       },
-      "error": "ReadTimeout"
+      "error": "http_403"
     },
     "410870": {
       "sourceName": "타임폴리오자산운용",
@@ -2104,7 +2104,7 @@
               "reason": null
             }
           },
-          "error": "ReadTimeout"
+          "error": "http_403"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
@@ -3864,44 +3864,44 @@
         "0220B0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "listingDate": "2026-07-14",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -7.315403,
-              "start": "2026-11-30",
-              "end": "2026-12-07",
+              "value": -3.010771,
+              "start": "2026-12-01",
+              "end": "2026-12-08",
               "reason": null
             },
             "month": {
-              "value": 12.648597,
+              "value": 17.512599,
               "start": "2026-11-06",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-05",
-              "end": "2026-12-07",
+              "start": "2025-12-08",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -28.131917,
+              "value": -25.028758,
               "start": "2026-07-14",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": null
             }
           }
@@ -3950,7 +3950,7 @@
               "reason": null
             }
           },
-          "error": "ReadTimeout"
+          "error": "http_403"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
@@ -5136,44 +5136,44 @@
         "0243M0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0243M0",
-          "asOf": "2026-12-07",
+          "asOf": "2026-12-08",
           "listingDate": "2026-10-13",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -1.026301,
-              "start": "2026-11-30",
-              "end": "2026-12-07",
+              "value": 0.926147,
+              "start": "2026-12-01",
+              "end": "2026-12-08",
               "reason": null
             },
             "month": {
-              "value": 8.162041,
+              "value": 11.215139,
               "start": "2026-11-06",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-05",
-              "end": "2026-12-07",
+              "start": "2025-12-08",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -21.734378,
+              "value": -19.525168,
               "start": "2026-10-13",
-              "end": "2026-12-07",
+              "end": "2026-12-08",
               "reason": null
             }
           }
@@ -5539,7 +5539,7 @@
           }
         }
       },
-      "coverage": 16
+      "coverage": 18
     }
   }
 }
