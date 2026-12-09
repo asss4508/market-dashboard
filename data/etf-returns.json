@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-10T06:00:17+09:00",
+  "generatedAt": "2026-12-10T06:48:05+09:00",
   "marketSession": "2026-12-09",
   "asOf": "2026-12-08",
   "windows": {
@@ -3864,44 +3864,44 @@
         "0220B0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-08",
+          "asOf": "2026-12-09",
           "listingDate": "2026-07-14",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -3.010771,
-              "start": "2026-12-01",
-              "end": "2026-12-08",
+              "value": -5.105283,
+              "start": "2026-12-02",
+              "end": "2026-12-09",
               "reason": null
             },
             "month": {
-              "value": 17.512599,
-              "start": "2026-11-06",
-              "end": "2026-12-08",
+              "value": 12.324263,
+              "start": "2026-11-09",
+              "end": "2026-12-09",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-08",
-              "end": "2026-12-08",
+              "start": "2025-12-09",
+              "end": "2026-12-09",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-08",
+              "end": "2026-12-09",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-08",
+              "end": "2026-12-09",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -25.028758,
+              "value": -26.014627,
               "start": "2026-07-14",
-              "end": "2026-12-08",
+              "end": "2026-12-09",
               "reason": null
             }
           }
@@ -5539,7 +5539,7 @@
           }
         }
       },
-      "coverage": 17
+      "coverage": 18
     }
   }
 }
