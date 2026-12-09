@@ -125,8 +125,26 @@ function readPublic(sessions, report) {
 const fmt = value => value.toLocaleString("ko-KR");
 const percent = value => value === null ? "이력 부족" : value.toFixed(1) + "%";
 
-export function marketAveragePanel(sessionDates) {
+let lastPublication, publicationRead;
+function publishedAverages(version) {
+  if (!publicationRead || lastPublication !== version) {
+    lastPublication = version;
+    const url = new URL("../data/breadth-averages.json", import.meta.url);
+    if (version) url.searchParams.set("v", version);
+    publicationRead = fetch(url, {cache:"no-cache"})
+      .then(async response => {
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (data.schemaVersion !== 1 || !data.rows?.length || data.asOf !== data.rows.at(-1).day) throw Error();
+        return data.rows;
+      }).catch(() => { if (lastPublication === version) publicationRead = null; return []; });
+  }
+  return publicationRead;
+}
+
+export function marketAveragePanel(sessionDates, version) {
   const sessions = new Set(sessionDates);
+  let published = [];
   const report = create("p", {className:"meta", role:"status", "aria-live":"polite"});
   const latest = create("div"), history = create("div");
   const button = create("button", {type:"button", className:"button", text:"공개 종가로 계산"});
@@ -134,10 +152,16 @@ export function marketAveragePanel(sessionDates) {
   const openFiles = create("button", {type:"button", className:"button", text:"내 일별 CSV 추가"});
   openFiles.onclick = () => picker.click();
   function draw() {
-    const rows = calculateBreadth(sessions, new Map([...downloaded, ...personal]));
+    const combined = new Map(published.map(row => [row.day, row]));
+    for (const row of calculateBreadth(sessions, new Map([...downloaded, ...personal]))) {
+      const existing = combined.get(row.day);
+      if (existing) row.windows = row.windows.map((w,i) => !w.ready && existing.windows[i].ready ? existing.windows[i] : w);
+      combined.set(row.day, row);
+    }
+    const rows = [...combined.values()].sort((a,b) => a.day.localeCompare(b.day));
     const recent = rows.at(-1);
     if (!recent) return;
-    report.textContent = recent.day + " 종가 · 두 시장 시세 " + fmt(recent.covered) + "종목 · 거래일 파일 " + fmt(rows.length) + "개";
+    report.textContent = recent.day + " 종가 · 두 시장 시세 " + fmt(recent.covered) + "종목 · " + fmt(rows.length) + "거래일";
     latest.replaceChildren(table(["기간", "이동평균 상회", "상회 / 비교 가능 종목", "비교 제외"], recent.windows.map(w => [
       w.window + "거래일", w.ready && !w.eligible ? "비교 대상 없음" : percent(w.pct),
       w.ready ? fmt(w.above) + " / " + fmt(w.eligible) : "—", w.ready ? fmt(recent.covered-w.eligible) : "—",
@@ -164,10 +188,15 @@ export function marketAveragePanel(sessionDates) {
     for (const [day, parsed] of added) personal.set(day, parsed);
     picker.value = "";
   });
-  draw();
+  report.textContent = "공개 종가 집계를 불러오는 중입니다.";
+  publishedAverages(version).then(rows => {
+    published = rows;
+    if (!rows.length && !downloaded.size && !personal.size) report.textContent = "공개 집계를 읽지 못했습니다. 공개 종가로 다시 계산할 수 있습니다.";
+    draw();
+  });
   return create("article", {className:"card card-pad span-12"},
     create("h3", {text:"이동평균선 위에 있는 종목 비율"}),
-    create("p", {text:"코스피·코스닥 수록 종목의 비수정 종가를 이 브라우저에서 계산합니다. 공개 일별 파일은 최근 30거래일입니다. 60·120·200일선은 해당 기간의 일별 CSV를 추가하면 표시됩니다."}),
+    create("p", {text:"매시간 공개 종가를 확인해 코스피·코스닥 이동평균 상회 비율을 계산합니다. 각 기간에 필요한 연속 거래일이 확보되면 표시됩니다. 보유한 일별 CSV도 추가할 수 있습니다."}),
     create("div", {className:"action-row"}, button, openFiles, picker), report, latest, history,
     create("details", {}, create("summary", {text:"계산 대상과 CSV 형식"}),
       create("p", {text:"당일을 포함한 연속 거래일에 체결된 종목만 비교합니다. 거래 누락·시장 변경·상장주식수 변화 또는 공표 전일비와 실제 종가 차이가 어긋나면 그 거래일부터 다시 셉니다. 비중의 분모는 각 기간의 비교 가능 종목 수이며, 같은 종가는 상회에서 제외합니다. 배당까지 반영한 수정주가와 결과가 다를 수 있습니다."}),

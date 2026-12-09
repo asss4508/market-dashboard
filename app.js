@@ -252,7 +252,7 @@ function breadth() {
     chart(spec("breadth-advance", "상승·하락·보합 종목 수", counts, { subtitle: scope, span: "span-12", allowIndexed: false, footnote: source })),
     chart(spec("breadth-share", "상승 종목 비율", ["breadth_up_pct"], { subtitle: "보합을 포함한 집계 종목 중 상승한 비율", allowIndexed: false })),
     chart(spec("breadth-high-low", "52주 신고가·신저가", extremes, { subtitle: "종가 기준 · 당일 체결 및 200거래일 이상 이력 보유 종목", allowIndexed: false })),
-    marketAveragePanel(sessions),
+    marketAveragePanel(sessions, publication?.market || state.dashboard.generatedAt),
     available(average).length > 0 && chart(spec("breadth-ma", "이동평균 상회 비율", available(average))),
     available(indices).length > 0 && chart(spec("breadth-index", "동일가중·규모별 지수", available(indices))),
     renderAvailability("시장확산도 관측일과 수집 시각", observed, state.dashboard, {
@@ -401,7 +401,7 @@ const pagesById = {
 
 const HOUR = 60 * 60 * 1000;
 let usData = null, usError = null, usLoading = false, nextUsRead = 0;
-let marketLoading = false, nextMarketRead = 0, marketRefreshError = null;
+let marketLoading = false, nextMarketRead = 0, marketRefreshError = null, loadedMarketVersion = null;
 let etfLoading = false, nextEtfRead = 0;
 let publication = null, publicationRequest = null, nextPublicationRead = 0;
 
@@ -439,7 +439,7 @@ function refreshCurrentView() {
 async function loadUs(force = false) {
   if (usLoading || (!force && Date.now() < nextUsRead)) return;
   usLoading = true;
-  const result = await fetchData("data/us-derivatives.json", data => data?.schemaVersion === 1 &&
+  const result = await fetchData(publicFile("us-derivatives", publication?.us), data => data?.schemaVersion === 1 &&
     ["spx_options", "sp500_futures", "nasdaq100_futures"].every(id => Array.isArray(data.series?.[id]?.points)));
   usLoading = false;
   const changed = !usData || usData.attemptedAt !== result.value?.attemptedAt || usError !== result.error;
@@ -452,8 +452,12 @@ async function loadUs(force = false) {
   }
 }
 
-function dashboardFile() {
-  return fetchData("data/dashboard.json", data => data?.schemaVersion === 1 && data.series &&
+function publicFile(name, version) {
+  return "data/" + name + ".json" + (version ? "?v=" + encodeURIComponent(version) : "");
+}
+
+function dashboardFile(version) {
+  return fetchData(publicFile("dashboard", version), data => data?.schemaVersion === 1 && data.series &&
     Array.isArray(data.catalog) && Array.isArray(data.diagnostics));
 }
 
@@ -464,9 +468,10 @@ async function refreshOpenMarket() {
   if (state.page === "etf") void loadEtfs();
   if (marketLoading || Date.now() < nextMarketRead) return;
   marketLoading = true;
-  const [result, intraday] = await Promise.all([dashboardFile(), intradayFile()]);
+  const version = publication?.market;
+  const [result, intraday] = await Promise.all([dashboardFile(version), intradayFile(version)]);
   marketLoading = false;
-  nextMarketRead = Date.now() + (result.error || intraday.error ? 60000 : HOUR);
+  nextMarketRead = version !== publication?.market ? 0 : Date.now() + (result.error || intraday.error ? 60000 : HOUR);
   const previousError = marketRefreshError;
   marketRefreshError = result.error || intraday.error;
   const availabilityChanged = intraday.value && JSON.stringify(state.intraday) !== JSON.stringify(intraday.value);
@@ -474,8 +479,9 @@ async function refreshOpenMarket() {
     state.intraday = intraday.value;
     state.errors = state.errors.filter(message => !message.startsWith("intraday-status.json"));
   }
-  const marketChanged = result.value && result.value.generatedAt !== state.dashboard.generatedAt;
+  const marketChanged = result.value && (result.value.generatedAt !== state.dashboard.generatedAt || version !== loadedMarketVersion);
   if (marketChanged) {
+    loadedMarketVersion = version;
     state.dashboard = result.value;
     state.errors = state.errors.filter(message => !message.startsWith("dashboard.json"));
     rebuildAnalysis();
@@ -491,8 +497,8 @@ async function refreshOpenMarket() {
   }
 }
 
-function intradayFile() {
-  return fetchData("data/intraday-status.json", data => data?.schemaVersion === 1 && typeof data.status === "string");
+function intradayFile(version) {
+  return fetchData(publicFile("intraday-status", version), data => data?.schemaVersion === 1 && typeof data.status === "string");
 }
 
 async function loadEtfs() {
@@ -524,6 +530,26 @@ async function loadEtfs() {
   if (state.page === "etf" && changed) refreshCurrentView();
 }
 
+const observationLabels = {
+  overview: [["코스피", "kospi"], ["환율", "usdkrw"]],
+  flows: [["기관", "institution_net"], ["외국인", "foreign_net"], ["개인", "individual_net"]],
+  liquidity: [["예탁금", "deposit"], ["CMA", "cma"], ["MMF", "mmf"], ["M2 월별", "kr_m2"]],
+  breadth: [["등락 종목", "breadth_total"], ["52주 신고가", "breadth_high52"]],
+  valuation: [["종목 PER 중앙값", "kospi_pe_ttm_median"], ["코스피 PER 월별", "kospi_per_monthly"], ["가격 반영 추정", "kospi_per_price_estimate"]],
+  derivatives: [["공개 지수선물 거래량 월별", "index_futures_volume_monthly"], ["공개 지수옵션 풋/콜 월별", "index_option_volume_pcr_monthly"]],
+  macro: [["원/달러", "usdkrw"], ["국고채 3년", "kr3y"], ["미 국채 10년", "us10y"]],
+  charts: [["코스피", "kospi"], ["예탁금", "deposit"], ["원/달러", "usdkrw"]],
+};
+
+function pageObservationDates() {
+  if (state.page === "backtest") return state.research?.asOf ? ["분석 기준 " + state.research.asOf] : [];
+  if (state.page === "us-derivatives") {
+    return [["S&P 500 옵션 일별", "spx_options"], ["S&P 500 선물 포지션 주간", "sp500_futures"],
+      ["나스닥 선물 포지션 주간", "nasdaq100_futures"]].map(([label,id]) => label + " " + (usData?.series[id]?.asOf || "미확인"));
+  }
+  return (observationLabels[state.page] || []).map(([label,id]) => label + " " + (findSeries(id)?.asOf || "미확인"));
+}
+
 function renderView() {
   const panel = byId("view");
   updateIntradayPanel();
@@ -532,6 +558,10 @@ function renderView() {
   const page = PAGES[state.page];
   byId("page-title").textContent = page.label;
   byId("page-description").textContent = page.description;
+  const observations = byId("page-observations");
+  const dates = pageObservationDates();
+  observations.hidden = !dates.length;
+  observations.textContent = dates.length ? "관측 기준일  " + dates.join("  ·  ") : "";
   panel.setAttribute("aria-labelledby", "tab-" + state.page);
   const waitingForEtfs = state.page === "etf" && etfLoading && !state.etf;
   const waitingForUs = state.page === "us-derivatives" && usLoading && !usData;
@@ -914,13 +944,15 @@ async function main() {
   window.addEventListener("focus", refreshOpenMarket);
   document.addEventListener("visibilitychange", refreshOpenMarket);
   window.setInterval(refreshOpenMarket, 60000);
+  await checkPublication();
+  const version = publication?.market;
   const [dashboard, intraday, analytics] = await Promise.all([
-    dashboardFile(),
-    intradayFile(),
+    dashboardFile(version),
+    intradayFile(version),
     import("./lib/analytics.mjs").catch(() => null),
-    checkPublication(),
   ]);
   state.dashboard = dashboard.value || await loadOriginalData();
+  loadedMarketVersion = version;
   nextMarketRead = Date.now() + (dashboard.error || intraday.error ? 60000 : HOUR);
   state.intraday = intraday.value;
   state.analytics = analytics;

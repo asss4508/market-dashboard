@@ -22,7 +22,7 @@ for name in ('ui', 'lib', 'vendor', 'data'):
         shutil.copytree(source, target / name, dirs_exist_ok=True)
 (target / '.nojekyll').write_text('', encoding='utf-8')
 imports = {}
-for module in sorted((target / 'ui').glob('etf*.mjs')):
+for module in sorted((target / 'ui').glob('*.mjs')):
     url = './' + module.relative_to(target).as_posix()
     version = sha256(module.read_bytes()).hexdigest()[:16]
     imports[url] = f'{url}?v={version}'
@@ -34,7 +34,7 @@ for asset in ('app.js', 'ui/etf-intelligence.css', 'ui/etf-performance.css'):
 import_map = json.dumps({'imports': imports})
 index.write_text(html.replace('<head>', f'<head>\n  <script type="importmap">{import_map}</script>', 1), encoding='utf-8')
 groups = {
-    'market': ('dashboard', 'intraday-status'),
+    'market': ('dashboard', 'intraday-status', 'breadth-averages'),
     'etf': ('etf-changes', 'etf-returns', 'etf-overlap', 'etf-managers', 'etf-intelligence', 'etf-capital', 'etf-signal-study'),
     'us': ('us-derivatives',),
 }

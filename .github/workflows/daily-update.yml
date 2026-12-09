@@ -60,6 +60,23 @@ jobs:
           else
             python scripts/collect.py
           fi
+      - name: Restore recent stock quotes for market breadth
+        uses: actions/cache/restore@v4
+        id: breadth_cache
+        with:
+          path: outputs/breadth-quotes
+          key: breadth-quotes-v1-${{ hashFiles('data/breadth-averages.json') }}
+          restore-keys: breadth-quotes-v1-
+      - name: Calculate market breadth from published closing prices
+        id: breadth
+        continue-on-error: true
+        run: node scripts/collect_breadth_averages.mjs
+      - uses: actions/cache/save@v4
+        if: steps.breadth.outcome == 'success' && steps.breadth_cache.outputs.cache-matched-key != format('breadth-quotes-v1-{0}', hashFiles('data/breadth-averages.json'))
+        continue-on-error: true
+        with:
+          path: outputs/breadth-quotes
+          key: breadth-quotes-v1-${{ hashFiles('data/breadth-averages.json') }}
       - name: Refresh US futures and options disclosures
         id: us_derivatives
         continue-on-error: true
@@ -91,6 +108,7 @@ jobs:
         if: env.INCLUDE_ETFS == 'true'
         run: python scripts/collect_etf_managers.py
       - name: Build ETF signals from verified adjacent baskets
+        if: env.INCLUDE_ETFS == 'true'
         run: python scripts/build_etf_intelligence.py
       - name: Refresh ETF capital and matched benchmarks
         id: capital
@@ -129,7 +147,7 @@ jobs:
         run: python scripts/check_krx_connection.py
       - name: Build research and validate public artifacts
         run: |
-          python scripts/build_etf_overlap.py
+          if [ "$INCLUDE_ETFS" = true ]; then python scripts/build_etf_overlap.py; fi
           if [ -f scripts/analyze.mjs ]; then node scripts/analyze.mjs; fi
           python scripts/verify_data.py
       - name: Commit verified observations
@@ -153,6 +171,7 @@ jobs:
         if: always()
         env:
           MARKET_OUTCOME: ${{ steps.market.outcome }}
+          BREADTH_OUTCOME: ${{ steps.breadth.outcome }}
           US_DERIVATIVES_OUTCOME: ${{ steps.us_derivatives.outcome }}
           ETF_OUTCOME: ${{ steps.etf.outcome }}
           ETF_HISTORY_OUTCOME: ${{ steps.etf_history.outcome }}
@@ -161,7 +180,7 @@ jobs:
           ETF_STUDY_OUTCOME: ${{ steps.study.outcome }}
         run: |
           python scripts/verify_data.py --markdown >> "$GITHUB_STEP_SUMMARY"
-          if [ "$MARKET_OUTCOME" != success ] || [ "$US_DERIVATIVES_OUTCOME" != success ]; then
+          if [ "$MARKET_OUTCOME" != success ] || [ "$US_DERIVATIVES_OUTCOME" != success ] || [ "$BREADTH_OUTCOME" != success ]; then
             echo "Market collection had source failures; inspect the dated observations and diagnostics."
             exit 1
           fi

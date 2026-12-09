@@ -75,6 +75,15 @@ def verify():
         assert provisional and overlap['asOf'] == provisional, 'ETF overlapping basket date evidence'
         sessions = [*sessions, provisional]
     verify_overlap(overlap, etfs['etfs'], sessions)
+    ma = json.loads((ROOT / 'data/breadth-averages.json').read_bytes())
+    dates = [r['day'] for r in ma['rows']]
+    assert dates and dates == sorted(set(dates)) and dates[-1] == ma['asOf']
+    for row in ma['rows']:
+        assert [w['window'] for w in row['windows']] == [20, 60, 120, 200]
+        for w in row['windows']:
+            assert 0 <= w['above'] <= w['eligible'] <= row['covered']
+            assert w['ready'] or not w['eligible']
+            assert math.isclose(w['pct'], 100*w['above']/w['eligible']) if w['eligible'] else w['pct'] is None
     verify_etf_research(etfs['etfs'])
     return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked,
             'overlapSecurities': {key: len(period['items']) for key, period in overlap['periods'].items()}}
