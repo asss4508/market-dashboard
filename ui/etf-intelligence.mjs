@@ -11,7 +11,7 @@ const views = [
 ];
 const horizons = [1, 5, 20, 60];
 const kinds = { entry: "신규 편입", exit: "편출", increase: "수량 증가", decrease: "수량 감소" };
-const choices = { view: "daily", code: "", manager: "", issuer: "", sectorDate: "", consensus: "공통 조정" };
+const choices = { view: "daily", code: "", manager: "", issuer: "", sectorDate: "", consensus: "공통 조정", aumAscending: false };
 const NA = "—";
 const fmt = value => valid(value) ? format(value, 2) : NA;
 const pct = value => valid(value) ? etfPercent(value) : NA;
@@ -364,21 +364,29 @@ function stockPrices(ctx,stock,prices,range) {
 function manager(ctx) {
   const records=ctx.managers?.funds || {};
   const issuers=[...new Set(ctx.funds.map(f=>f.issuer))].sort(ordered);
-  const select=create("select",{ "aria-label":"추적 운용사" },issuers.map(i=>option(i,i)));
-  select.value=issuers.includes(choices.issuer)?choices.issuer:issuers[0] || "";
+  const select=create("select",{ "aria-label":"추적 운용사" },option("","전체 운용사 ("+issuers.length+"곳)"),issuers.map(i=>option(i,i)));
+  select.value=issuers.includes(choices.issuer)?choices.issuer:"";
   const person=create("select",{"aria-label":"운용인력"});
   const result=create("div");
   function people() {
-    const roles=ctx.funds.filter(f=>f.issuer===select.value).flatMap(f=>[...(records[f.ticker]?.lead||[]),...(records[f.ticker]?.deputy||[])]);
-    const names=[...new Set(roles)].sort(ordered);
-    person.replaceChildren(option("","전체 운용인력"),...names.map(v=>option(v,v)));
-    person.value=names.includes(choices.manager)?choices.manager:"";
+    person.replaceChildren(option("","전체 운용인력"));
+    let total=0;
+    for (const issuer of issuers.filter(i=>!select.value || i===select.value)) {
+      const roles=ctx.funds.filter(f=>f.issuer===issuer).flatMap(f=>[...(records[f.ticker]?.lead||[]),...(records[f.ticker]?.deputy||[])]);
+      const names=[...new Set(roles)].sort(ordered);
+      total+=names.length;
+      if (names.length) person.append(create("optgroup",{label:issuer},names.map(name=>option(JSON.stringify([issuer,name]),name))));
+    }
+    person.options[0].textContent="전체 운용인력 ("+total+"명)";
+    person.value=[...person.options].some(o=>o.value===choices.manager)?choices.manager:"";
     draw();
   }
   function draw() {
+    const [employer, name]=person.value?JSON.parse(person.value):[];
     const funds=ctx.funds.filter(f=>{
       const r=records[f.ticker];
-      return f.issuer===select.value && (!person.value || [...(r?.lead||[]),...(r?.deputy||[])].includes(person.value));
+      return (!select.value || f.issuer===select.value) &&
+        (!person.value || (f.issuer===employer && [...(r?.lead||[]),...(r?.deputy||[])].includes(name)));
     });
     const day=ctx.intelligence?.asOf;
     const active=funds.filter(f=>f.latest?.date===day && f.latest?.complete);
@@ -396,12 +404,13 @@ function manager(ctx) {
     const names=(roles,label)=>roles?.length?roles.join(" · "):Array.isArray(roles)?"미지정":label;
     const rows=funds.map(f=>{
       const r=records[f.ticker];
-      return [holdingsTrigger(f),names(r?.lead,"미확인"),names(r?.deputy,"미확인"),r?.asOf||NA,r?sourceLink("공시 원문",r.url):NA];
+      return [holdingsTrigger(f),f.issuer,names(r?.lead,"미확인"),names(r?.deputy,"미확인"),r?.asOf||NA,
+        r?duo(sourceLink("공시 원문",r.url),ctx.managers?.unconfirmed?.includes(f.ticker)?"재확인 대기":null):NA];
     });
-    result.replaceChildren(stats(stat("대상 ETF",funds.length+"개",select.value),
+    result.replaceChildren(stats(stat("대상 ETF",funds.length+"개",select.value || "전체 운용사"),
       stat("수량 증가 공시",moves.filter(c=>c.quantityChange>0).length+"건",compares.length+"개 ETF 비교"),
       stat("수량 감소 공시",moves.filter(c=>c.quantityChange<0).length+"건",day || "기준일 대기")),
-      dataTable("운용사 및 운용역별 상품",["ETF","책임운용역","부책임운용역","공시 기준일","출처"],rows),
+      dataTable("운용사 및 운용역별 상품",["ETF","운용사","책임운용역","부책임운용역","공시 기준일","출처"],rows),
       create("h4",{text:"포트폴리오 집중도"}),
       positions.length?dataTable("상품별 운용 집중도",["ETF","산업·테마","상위 5종목 비중","상위 보유종목"],positions,[2]):message("기준일의 전체 보유 공시가 없습니다."));
   }
@@ -413,7 +422,12 @@ function manager(ctx) {
 }
 
 function performance(ctx) {
-  const rows=[...ctx.funds].sort(byName).map(f=>{
+  const funds=[...ctx.funds].sort(byName);
+  const amounts=funds.map(f=>{
+    const cap=ctx.capital?.funds?.[f.ticker];
+    return since(cap,cap?.asOf)?.aumKrw;
+  });
+  const rows=funds.map(f=>{
     const cap=ctx.capital?.funds?.[f.ticker];
     const r=since(cap,cap?.asOf), b=cap?.benchmark;
     const units=valid(r?.listedUnits)?fmt(r.listedUnits):valid(r?.impliedUnits)?duo(fmt(r.impliedUnits),"순자산·NAV 역산"):NA;
@@ -422,9 +436,27 @@ function performance(ctx) {
       bench?duo(b.name,b.from+" ~ "+b.to):NA,bench?pct(b.fundPct):NA,bench?pct(b.benchmarkPct):NA,bench?delta(b.excessPct):NA,
       cap?.sourceUrl?sourceLink("공시 원문",cap.sourceUrl):NA];
   });
+  const grid=dataTable("상품별 AUM과 벤치마크",["ETF","자본 관측일","AUM (억원)","상장좌수","1CU 좌수","순설정 추정 (억원)","지수 · 비교 기간","ETF","벤치마크","초과 성과","출처"],rows,[2,3,4,5,7,8,9]);
+  const header=grid.querySelector("thead tr").cells[2];
+  const body=grid.querySelector("tbody");
+  const entries=[...body.rows].map((row,i)=>({row, amount:amounts[i], fund:funds[i]}));
+  const toggle=button("",()=>{choices.aumAscending=!choices.aumAscending; sortRows();});
+  header.replaceChildren(toggle);
+  function sortRows() {
+    const asc=choices.aumAscending;
+    header.setAttribute("aria-sort",asc?"ascending":"descending");
+    toggle.textContent="AUM (억원) "+(asc?"↑":"↓");
+    toggle.setAttribute("aria-label","AUM "+(asc?"내림차순":"오름차순")+" 정렬");
+    entries.sort((a,b)=>{
+      if (valid(a.amount) && valid(b.amount)) return (asc?a.amount-b.amount:b.amount-a.amount) || byName(a.fund,b.fund);
+      return Number(valid(b.amount))-Number(valid(a.amount)) || byName(a.fund,b.fund);
+    });
+    body.replaceChildren(...entries.map(e=>e.row));
+  }
+  sortRows();
   return [ctx.legacy.performance,block("순자산·설정액과 벤치마크",
     "상장좌수, CU 크기와 기준가를 관측일별로 대조합니다. 벤치마크는 같은 기간의 상품 지정 지수와 NAV 등락률로 비교합니다.",
-    dataTable("상품별 AUM과 벤치마크",["ETF","자본 관측일","AUM (억원)","상장좌수","1CU 좌수","순설정 추정 (억원)","지수 · 비교 기간","ETF","벤치마크","초과 성과","출처"],rows,[2,3,4,5,7,8,9]))];
+    grid)];
 }
 
 function backtest(ctx) {

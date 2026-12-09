@@ -175,7 +175,7 @@ export function renderSeriesTable(title, ids, dashboard) {
     return [
       create("strong", { text: line?.label || entry?.label || trgm(id) }),
       quantity(point?.value, line?.unit),
-      point?.date || "N/A",
+      line?.frequency === "monthly" && point?.date ? point.date.slice(0,7) + " 월간" : point?.date || "N/A",
       create("span", {}, badge(freshness.badgeCode, freshness.label),
         (line?.error || entry?.limitation) && create("small", { text: line?.error || entry?.limitation })),
       create("span", {},

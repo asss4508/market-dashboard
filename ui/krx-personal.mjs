@@ -154,7 +154,15 @@ export function renderPersonalKrx() {
     clear.hidden = !groups.length && !directory;
     note.textContent = lastError || (directory ? "폴더 연결됨 · 이 기기에서 자동 확인 중" : "");
     body.replaceChildren();
-    if (!groups.length) return;
+    if (!groups.length) {
+      body.append(create("p", {className:"meta",text:"일별 거래일을 보려면 KRX 폴더를 연결하거나 CSV를 여세요. 아래 ECOS 자료는 월별 거래 통계입니다."}));
+      return;
+    }
+    const latest = Object.entries(products).map(([product,label]) => {
+      const day = groups.filter(g=>g.product===product).map(g=>g.rows[0].date).sort().at(-1);
+      return label+" "+(day || "미확인");
+    });
+    body.append(create("p",{text:"최근 보고 거래일 · "+latest.join(" · ")}));
     const group = groups.find(g => g.id === selectedId) || groups[0];
     selectedId = group.id;
     const selector = create("select", { "aria-label": "개인 KRX 상품·세션·범위" },

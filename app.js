@@ -337,13 +337,13 @@ function derivatives() {
   };
   const published = findSeries(monthlyFutures);
   return [
+    renderPersonalKrx(),
     create("article", { className: "card card-pad span-12" },
       create("h3", { text: "한국 파생상품 공표 현황" }),
-      create("p", { text: "주가지수선물 월간 거래량 기준일 " + (published?.asOf || "미확보") +
+      create("p", { text: "주가지수선물 거래량 · 최근 공표월 " + (published?.asOf?.slice(0,7) || "미확보") +
         " · 마지막 조회 " + timestamp(published?.lastAttemptAt) + " (한국시간)" }),
       create("p", { className: "meta" }, "국내 원천은 매시 17분에 조회하도록 예약되어 있습니다. 월간 거래량은 한국은행의 새 통계가 공표되면 바뀝니다. ",
         sourceLink("한국은행 ECOS", published?.source?.url))),
-    renderPersonalKrx(),
     chart(spec("derivatives-monthly-futures", "월별 주가지수선물 거래량", [monthlyFutures], monthlyVolume)),
     chart(spec("derivatives-monthly-options", "월별 주가지수옵션 콜·풋 거래량", monthlyOptions, monthlyVolume)),
     chart(spec("derivatives-monthly-pcr", "월별 주가지수옵션 거래량 PCR", [monthlyPcr], {
@@ -536,7 +536,7 @@ const observationLabels = {
   liquidity: [["예탁금", "deposit"], ["CMA", "cma"], ["MMF", "mmf"], ["M2 월별", "kr_m2"]],
   breadth: [["등락 종목", "breadth_total"], ["52주 신고가", "breadth_high52"]],
   valuation: [["종목 PER 중앙값", "kospi_pe_ttm_median"], ["코스피 PER 월별", "kospi_per_monthly"], ["가격 반영 추정", "kospi_per_price_estimate"]],
-  derivatives: [["공개 지수선물 거래량 월별", "index_futures_volume_monthly"], ["공개 지수옵션 풋/콜 월별", "index_option_volume_pcr_monthly"]],
+  derivatives: [["공개 지수선물 거래량", "index_futures_volume_monthly"], ["공개 지수옵션 풋/콜", "index_option_volume_pcr_monthly"]],
   macro: [["원/달러", "usdkrw"], ["국고채 3년", "kr3y"], ["미 국채 10년", "us10y"]],
   charts: [["코스피", "kospi"], ["예탁금", "deposit"], ["원/달러", "usdkrw"]],
 };
@@ -547,7 +547,11 @@ function pageObservationDates() {
     return [["S&P 500 옵션 일별", "spx_options"], ["S&P 500 선물 포지션 주간", "sp500_futures"],
       ["나스닥 선물 포지션 주간", "nasdaq100_futures"]].map(([label,id]) => label + " " + (usData?.series[id]?.asOf || "미확인"));
   }
-  return (observationLabels[state.page] || []).map(([label,id]) => label + " " + (findSeries(id)?.asOf || "미확인"));
+  return (observationLabels[state.page] || []).map(([label,id]) => {
+    const line=findSeries(id);
+    if (state.page==="derivatives" && line?.asOf) return label+" "+line.asOf.slice(0,7)+" 월간";
+    return label+" "+(line?.asOf || "미확인");
+  });
 }
 
 function renderView() {

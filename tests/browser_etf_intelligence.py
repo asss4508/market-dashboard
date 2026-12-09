@@ -51,6 +51,18 @@ def run(browser, url):
         expect(page.get_by_role("heading", name=label, exact=True)).to_be_visible()
         if key == "performance":
             funds = json.loads((ROOT / "data/etf-capital.json").read_bytes())["funds"]
+            grid = page.get_by_role("table", name="상품별 AUM과 벤치마크")
+            column = grid.get_by_role("columnheader").filter(has=page.get_by_role("button", name="AUM", exact=False))
+            for direction in ("descending", "ascending", "descending"):
+                expect(column).to_have_attribute("aria-sort", direction)
+                values = []
+                for meta in grid.locator("tbody .etf-holdings-trigger small").all_text_contents():
+                    fund = funds[meta.split(" · ")[0]]
+                    values.append(next((r["aumKrw"] for r in fund["history"] if r["date"] == fund["asOf"]), None))
+                assert len(values) == len(funds)
+                known = sorted((v for v in values if v is not None), reverse=direction=="descending")
+                assert values == known + [None] * (len(values) - len(known))
+                column.get_by_role("button").press("Enter")
             benchmarks = [fund["benchmark"]["name"] for fund in funds.values() if fund.get("benchmark")]
             if benchmarks:
                 expect(page.get_by_role("table", name="상품별 AUM과 벤치마크")).to_contain_text(benchmarks[0])
@@ -66,6 +78,18 @@ def run(browser, url):
         if key == "manager":
             aliases = intel["securityAliases"]
             funds = json.loads((ROOT / "data/etf-changes.json").read_bytes())["etfs"]
+            selector = page.get_by_label("추적 운용사")
+            expect(selector).to_have_value("")
+            expect(selector.locator("option")).to_have_count(len({f["issuer"] for f in funds}) + 1)
+            portfolio = page.get_by_role("table", name="운용사 및 운용역별 상품")
+            expect(portfolio.locator("tbody tr")).to_have_count(len(funds))
+            person = page.get_by_label("운용인력", exact=True)
+            employer, name = json.loads(person.locator("optgroup option").first.get_attribute("value"))
+            person.select_option(person.locator("optgroup option").first.get_attribute("value"))
+            for row in portfolio.locator("tbody tr").all():
+                expect(row.locator("td").nth(1)).to_have_text(employer)
+                expect(row).to_contain_text(name)
+            person.select_option("")
             for fund in funds:
                 latest, previous = fund.get("latest") or {}, fund.get("previous") or {}
                 if latest.get("date") != intel["asOf"] or not previous.get("complete"):

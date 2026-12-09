@@ -369,6 +369,7 @@ function displayData(lines, dateRange, opts) {
     return {
       id: line.id,
       label: line.label,
+      frequency: line.frequency,
       source: observationSource(line, raw.findLast((p) => valid(p.value)) || null),
       deliveryNames: line.deliverySources && new Map(raw.map(p => [toDay(p.date), observationSource(line, p)?.name])),
       priorDate: !raw.some((p) => valid(p.value)) ? line.points.findLast((p) => p.date < dateRange.from && valid(p.value))?.date : null,
@@ -432,6 +433,7 @@ function lineSummary(lines, lastDay) {
     const comparison = last && last.x < lastDay ? " · 차트 마지막 날 자료 없음" : "";
     const value = last ? quantity(last.y, line.displayUnit, line.digits) : "구간 자료 없음";
     let date = last ? dateString(last.x) : line.priorDate ? "이전 관측 " + line.priorDate : "";
+    if (last && line.frequency === "monthly") date = date.slice(0,7) + " 월간";
     if (line.cumulative && last) {
       const observed = line.data.filter(point => valid(point.y));
       date = dateString(observed[0].x) + " ~ " + date + " · " + observed.length + "일 관측";
