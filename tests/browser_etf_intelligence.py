@@ -27,6 +27,12 @@ def run(browser, url):
     expect(daily).to_be_visible(timeout=60000)
     rows = daily.locator("tbody tr")
     assert 0 < rows.count() <= 20
+    expect(daily.get_by_role("columnheader", name="1일 방향 확산도 · 참여/관측")).to_be_visible()
+    for row, signal in zip(rows.all(), intel["signals"], strict=True):
+        vote = intel["stocks"][signal["code"]]["windows"]["1"]
+        expected = round(100 * (len(vote["inc"]) - len(vote["dec"])) / intel["coverage"]["trackedActiveIssuers"], 2)
+        score = row.locator(".ei-tag").inner_text().removesuffix("점").replace("−", "-")
+        assert float(score) == expected
     name = rows.first.get_by_role("button").inner_text()
     rows.first.get_by_role("button").click()
     expect(page.get_by_role("heading", name="ETF별 보유 비중")).to_be_visible()
@@ -37,7 +43,7 @@ def run(browser, url):
     expect(page.locator(".ei-content h3").first).to_contain_text("디케이티")
     nav = page.get_by_role("navigation", name="ETF 분석 메뉴")
     for key, label in [
-        ("sector", "산업별 ETF 순설정"), ("consensus", "운용사 방향 일치도"),
+        ("sector", "산업별 ETF 순설정"), ("consensus", "운용사 방향 확산도"),
         ("manager", "운용사·운용역별 포트폴리오"), ("performance", "ETF 수익률 순위"),
         ("backtest", "편입·편출 이후 수익률"),
     ]:

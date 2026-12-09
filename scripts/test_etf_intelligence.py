@@ -17,17 +17,28 @@ def snapshot(day, rows):
 
 class IntelligenceTests(unittest.TestCase):
     def test_unique_issuer_denominator_and_mixed_votes(self):
-        vote = summarize(set("ABCDEFG"), {i: {1} for i in "ABCD"} | {"E": {-1}}, set())
-        self.assertEqual((vote["score"], vote["net"], vote["participants"], vote["observed"]), (60, 3, 5, 7))
+        vote = summarize(set("ABCDEFG"), {i: {1} for i in "ABCD"} | {"E": {-1}}, set(), 8)
+        self.assertEqual((vote["score"], vote["net"], vote["participants"], vote["observed"]), (37.5, 3, 5, 7))
         funds = [fund("a1", "A"), fund("a2", "A"), fund("b1", "B"), fund("c1", "C", False)]
         snapshots = {(f["ticker"], DAY0): snapshot(DAY0, [("X", 10, 2)]) for f in funds}
         for f, qty in zip(funds, [12, 7, 12, 30]):
             snapshots[f["ticker"], DAY1] = snapshot(DAY1, [("X", qty, 2)])
         _, _, observed, changes, unknown, _ = pair_votes(funds, DAY0, DAY1,
             lambda t, d: snapshots.get((t, d)), defaultdict(set))
-        vote = summarize(observed, changes["X"], unknown["X"])
+        vote = summarize(observed, changes["X"], unknown["X"], len(observed))
         self.assertEqual(vote, {"inc": ["B"], "dec": [], "mixed": ["A"], "participants": 2,
                                 "observed": 2, "net": 1, "score": 50})
+
+    def test_score_measures_confirmed_breadth_even_with_partial_coverage(self):
+        issuers = set("ABCDEFGH")
+        for direction in (-1, 1):
+            for n in (1, 2, 3, 8):
+                votes = {i: {direction} for i in sorted(issuers)[:n]}
+                self.assertEqual(summarize(set(votes), votes, set(), 8)["score"], direction * 12.5 * n)
+        self.assertIsNone(summarize(issuers, {}, set(), 8)["score"])
+        self.assertIsNone(summarize(issuers, {}, issuers, 8))
+        self.assertEqual(summarize(issuers, {"A": {1}, "B": {-1}}, set(), 8)["score"], 0)
+        self.assertEqual(summarize(issuers, {"A": {1}, "B": {-1}}, {"B"}, 8)["score"], 12.5)
 
     def test_membership_past_sessions_and_daily_candidate_scope(self):
         funds = [fund("x", "X"), fund("p", "P", False)]

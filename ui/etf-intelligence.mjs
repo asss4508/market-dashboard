@@ -61,6 +61,15 @@ function periodCells(stock) {
 function coverage(w) {
   return w ? fmt(w.participants) + " / " + fmt(count(w.observed)) + "곳" : NA;
 }
+function breadthScore(ctx, w) {
+  if (!w?.participants || !ctx.trackedActive) return null;
+  // Older cached artifacts stored agreement among participants under the same field.
+  return ctx.intelligence.coverage.trackedActiveIssuers === ctx.trackedActive ? w.score : 100 * w.net / ctx.trackedActive;
+}
+function breadthMethod(ctx) {
+  return "방향 확산도 = (수량 증가 운용사 수 − 감소 운용사 수) ÷ 추적 액티브 운용사 수 × 100. 현재 분모는 " +
+    ctx.trackedActive + "곳입니다. +는 증가 우위, −는 감소 우위입니다. 같은 운용사의 양방향 조정은 상쇄하고, 관측되지 않은 곳의 방향은 추정하지 않습니다.";
+}
 function since(fund, day) {
   return fund?.history?.findLast(row => row.date === day);
 }
@@ -77,10 +86,11 @@ function daily(ctx) {
     if (!stock) return [];
     const fund = ctx.byTicker.get(signal.ticker);
     const w = stock.windows?.[1];
+    const score = breadthScore(ctx,w);
     return [[fmt(signal.priority), drawStockLink(ctx, signal.code),
       duo(signal.reason, [stock.pattern, valid(signal.magnitudePercentile) && "과거 변화폭 " + fmt(signal.magnitudePercentile) + "백분위"].filter(Boolean).join(" · ")),
       duo(delta(signal.changePp), fund?.name || ""), money(weightNotional(ctx, signal.ticker, signal.changePp)),
-      w ? duo(tag(signed(w.score, "점"), w.score), coverage(w)) : NA,
+      w ? duo(tag(signed(score, "점"), score), coverage(w)) : NA,
       ...periodCells(stock)]];
   });
   const title = "오늘 먼저 볼 " + (signals.length ? signals.length + "종목" : "종목");
@@ -88,12 +98,13 @@ function daily(ctx) {
   const lead = valid(triggered) ? fmt(triggered) + "건의 일별 비중 변화에서 수량 조정과 운용사 간 방향을 확인합니다." :
     "종목별 공시와 운용사 간 수량 조정을 확인합니다.";
   const timeline = disc("선별 기준과 표 읽기",
+    note(breadthMethod(ctx)),
     note("순서는 공시를 살펴볼 우선순위입니다. 1·5·20·60일 열은 증가 운용사 수에서 감소 운용사 수를 뺀 값입니다. 비중 환산액은 대표 ETF의 당일 순자산 × 비중 증감(%p) ÷ 100입니다. 주가 변화도 포함될 수 있습니다."),
     data?.method && typeof data.method === "string" ? note(data.method) : null);
   const archive = disc("전체 일별 편입·편출과 필터 보기",
     create("div", { className: "ei-original" }, legacy.overview, legacy.filter, legacy.positive, legacy.negative, legacy.criteria));
-  return [block(title, lead, rows.length ? dataTable("오늘의 우선 검토 종목",
-    ["순서","종목","선별 근거","대표 공시 비중 증감","비중 환산액 (억원)","1일 일치도 · 참여/관측","1일","5일","20일","60일"], rows, [0,3,4,5,6,7,8,9]) :
+  return [block(title, lead, rows.length && ctx.trackedActive ? note("1일 방향 확산도는 액티브 운용사 " + ctx.trackedActive + "곳 기준입니다. 한 곳의 순증가는 +" + fmt(100/ctx.trackedActive) + "점, 순감소는 −" + fmt(100/ctx.trackedActive) + "점입니다.") : null, rows.length ? dataTable("오늘의 우선 검토 종목",
+    ["순서","종목","선별 근거","대표 공시 비중 증감","비중 환산액 (억원)","1일 방향 확산도 · 참여/관측","1일","5일","20일","60일"], rows, [0,3,4,5,6,7,8,9]) :
     message(data ? "이 기준일에 선별 조건을 충족한 종목이 없습니다." : "공시에서 계산한 핵심 신호를 불러오는 중이거나 자료가 없습니다."), timeline), archive];
 }
 
@@ -117,19 +128,20 @@ function consensus(ctx) {
     const rows = found.slice(0,limit).map(([code, stock]) => {
       const w = stock.windows?.[1];
       const voters = w ? disc(coverage(w), note("증가 · " + list(w.inc)), note("감소 · " + list(w.dec)), note("양방향 · " + list(w.mixed))) : NA;
-      return [drawStockLink(ctx,code),stock.pattern || NA,...periodCells(stock),tag(signed(w?.score,"점"),w?.score),voters];
+      const score = breadthScore(ctx,w);
+      return [drawStockLink(ctx,code),stock.pattern || NA,...periodCells(stock),tag(signed(score,"점"),score),voters];
     });
     result.replaceChildren(note(fmt(found.length) + "종목"), rows.length ? dataTable("운용사 조정의 기간별 지속성",
-      ["종목","관측 패턴","1일","5일","20일","60일","1일 일치도","참여 / 관측 운용사"], rows, [2,3,4,5,6]) :
+      ["종목","관측 패턴","1일","5일","20일","60일","1일 방향 확산도","참여 / 관측 운용사"], rows, [2,3,4,5,6]) :
       message("조건에 맞는 종목이 없습니다."));
     if (found.length > limit) result.append(button("다음 50종목 보기", () => { limit += 50; draw(); }, "button"));
   }
   search.oninput = () => { limit=50; draw(); };
   filter.onchange = () => { choices.consensus=filter.value; limit=50; draw(); };
   draw();
-  return [block("운용사 방향 일치도", "같은 운용사의 여러 ETF는 한 곳으로 집계합니다. 양방향 조정은 순방향 표에서 0표, 참여 운용사 수에는 1곳입니다.",
+  return [block("운용사 방향 확산도", "같은 운용사의 여러 ETF는 한 곳으로 집계합니다. 참여 / 관측을 펼치면 종목별 증가·감소 운용사를 볼 수 있습니다.",
     create("div", { className:"ei-controls" },field("종목 검색",search),field("범위",filter)),result,
-    note("일치도 = (증가 운용사 수 − 감소 운용사 수) ÷ 참여 운용사 수 × 100. 한 곳의 +100점과 다섯 곳의 +100점은 참여 수에서 구분할 수 있습니다.")),
+    note(breadthMethod(ctx))),
     disc("기존 운용사 공통 조정 상세와 ETF 필터 열기",create("div",{className:"ei-original"},ctx.legacy.filter,ctx.legacy.shared))];
 }
 
@@ -259,7 +271,7 @@ function stockDetail(ctx,code) {
   const turnover=turnoverDay && [day,prevSession].includes(turnoverDay) && prices.averageTurnoverKrw>0 ? prices.averageTurnoverKrw : null;
   const head=block(s.name+" · "+code,day+" 보유 공시",
     stats(stat("수량 증가",w ? w.inc.length+"곳" : NA,list(w?.inc)),stat("수량 감소",w ? w.dec.length+"곳" : NA,list(w?.dec)),
-      stat("1일 방향 일치도",signed(w?.score,"점"),"참여 / 관측 "+coverage(w)),stat("확인된 추정 보유금액",money(exposure),priced.length+"/"+s.holders.length+"개 보유 ETF · 억원")));
+      stat("1일 방향 확산도",signed(breadthScore(ctx,w),"점"),"추적 "+ctx.trackedActive+"곳 · 참여 / 관측 "+coverage(w)),stat("확인된 추정 보유금액",money(exposure),priced.length+"/"+s.holders.length+"개 보유 ETF · 억원")));
   const holderRows=s.holders.map(h=>{
     const fund=ctx.byTicker.get(h.ticker), position=priced.find(p=>p.ticker===h.ticker);
     let changePp=null;
@@ -444,6 +456,7 @@ export function renderIntelligence({intelligence,capital,managers,backtest:study
     stats(stat("추적 ETF",fmt(c.trackedFunds ?? funds.length)+"개"),stat("운용사",fmt(c.trackedIssuers ?? new Set(funds.map(f=>f.issuer)).size)+"곳"),
       stat("일별 비교 가능",fmt(c.comparableFunds)+"개"),stat("공통 수량 조정",intelligence?fmt(groups)+"종목":NA)));
   const ctx={intelligence,capital,managers,backtest:study,funds,legacy,stocks,byTicker:new Map(funds.map(f=>[f.ticker,f])),
+    trackedActive:c.trackedActiveIssuers ?? new Set(funds.filter(f=>f.strategy==="액티브").map(f=>f.issuer)).size,
     openStock(code) {
       choices.code=code;
       show("stock");

@@ -90,7 +90,7 @@ def pair_votes(funds, start, end, load, blocked, events=None):
     return status, total, issuers, changes, unknown, present
 
 
-def summarize(issuers, moves, unknown):
+def summarize(issuers, moves, unknown, tracked_active):
     observed = issuers - unknown
     if not observed:
         return None
@@ -100,7 +100,7 @@ def summarize(issuers, moves, unknown):
         (mixed if len(signs) > 1 else inc if 1 in signs else dec).append(issuer)
     net, count = len(inc) - len(dec), len(inc) + len(dec) + len(mixed)
     return {"inc": inc, "dec": dec, "mixed": mixed, "participants": count, "observed": len(observed),
-            "net": net, "score": round(100 * net / count, 2) if count else None}
+            "net": net, "score": round(100 * net / tracked_active, 2) if count else None}
 
 
 def persistence(windows):
@@ -183,9 +183,11 @@ def daily_signals(stocks, funds, days, raw):
 
 def build(funds, sessions, end, load, raw):
     days = [d for d in sorted(set(sessions)) if end and d <= end][-61:]
+    tracked_active = len({f["issuer"] for f in funds if f.get("strategy") == "액티브"})
     prefix = {"schemaVersion": 1, "asOf": end, "sessions": days, "signals": [], "stocks": {}, "periods": {},
               "coverage": {"trackedFunds": len(funds), "trackedIssuers": len({f["issuer"] for f in funds}),
-              "rawChanges": len(raw), "comparableFunds": 0, "activeComparableFunds": 0, "observableIssuers": 0}}
+              "trackedActiveIssuers": tracked_active, "rawChanges": len(raw), "comparableFunds": 0,
+              "activeComparableFunds": 0, "observableIssuers": 0}}
     if not end or not days:
         return prefix
     names, holders = {}, defaultdict(list)
@@ -207,7 +209,7 @@ def build(funds, sessions, end, load, raw):
                 blocked[ticker].add(to)
         _, _, issuers, changes, unknown, present = pair_votes(funds, start, to, load, blocked, events)
         for code in present:
-            vote = summarize(issuers, changes.get(code, {}), unknown.get(code, set()))
+            vote = summarize(issuers, changes.get(code, {}), unknown.get(code, set()), tracked_active)
             if vote:
                 trends[code].append({"date": to, "inc": len(vote["inc"]), "dec": len(vote["dec"]),
                                      "mixed": len(vote["mixed"]), "observed": vote["observed"]})
@@ -224,7 +226,7 @@ def build(funds, sessions, end, load, raw):
         prefix["periods"][k] = status
         for code in names:
             missing = unknown.get(code, set())
-            windows[code][k] = summarize(issuers, changes.get(code, {}), missing)
+            windows[code][k] = summarize(issuers, changes.get(code, {}), missing, tracked_active)
             if n <= 20:
                 cohorts[code][k] = frozenset(status["tickers"]), frozenset(missing)
         if n == 1:

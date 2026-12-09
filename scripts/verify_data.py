@@ -86,6 +86,8 @@ def verify_etf_research(funds):
     capital = json.loads((base / "etf-capital.json").read_bytes())
     study = json.loads((base / "etf-signal-study.json").read_bytes())
     tickers = {f["ticker"] for f in funds}
+    tracked_active = len({f["issuer"] for f in funds if f.get("strategy") == "액티브"})
+    assert intel["coverage"]["trackedActiveIssuers"] == tracked_active
     assert set(capital["funds"]) == tickers and intel["coverage"]["trackedFunds"] == len(tickers)
     assert len(intel["signals"]) <= 20
     assert len({s["code"] for s in intel["signals"]}) == len(intel["signals"])
@@ -96,10 +98,10 @@ def verify_etf_research(funds):
             if window is None:
                 continue
             distinct = set(window["inc"]) | set(window["dec"]) | set(window["mixed"])
-            assert len(distinct) == window["participants"] <= window["observed"]
+            assert len(distinct) == window["participants"] <= window["observed"] <= tracked_active
             assert len(distinct) == sum(len(window[k]) for k in ("inc", "dec", "mixed"))
             assert window["net"] == len(window["inc"]) - len(window["dec"])
-            expected = round(100 * window["net"] / len(distinct), 2) if distinct else None
+            expected = round(100 * window["net"] / tracked_active, 2) if distinct else None
             assert window["score"] == expected
     for row in study["rows"]:
         assert row["horizon"] in (1,5,20) and row["kind"] in ("new","exit")
