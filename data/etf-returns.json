@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-10T15:48:12+09:00",
+  "generatedAt": "2026-12-10T16:50:10+09:00",
   "marketSession": "2026-12-09",
   "asOf": "2026-12-09",
   "windows": {
@@ -1536,7 +1536,7 @@
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
       "asOf": "2026-12-09",
       "listingDate": "2022-06-14",
-      "status": "current",
+      "status": "cached",
       "periods": {
         "week": {
           "value": -5.725635,
@@ -1574,14 +1574,15 @@
           "end": "2026-12-09",
           "reason": null
         }
-      }
+      },
+      "error": "ConnectionError"
     },
     "455860": {
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
       "asOf": "2026-12-09",
       "listingDate": "2023-04-25",
-      "status": "current",
+      "status": "cached",
       "periods": {
         "week": {
           "value": 7.70086,
@@ -1619,14 +1620,15 @@
           "end": "2026-12-09",
           "reason": null
         }
-      }
+      },
+      "error": "ConnectionError"
     },
     "455850": {
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
       "asOf": "2026-12-09",
       "listingDate": "2023-04-25",
-      "status": "current",
+      "status": "cached",
       "periods": {
         "week": {
           "value": -5.30554,
@@ -1664,14 +1666,15 @@
           "end": "2026-12-09",
           "reason": null
         }
-      }
+      },
+      "error": "ConnectionError"
     },
     "464610": {
       "sourceName": "신한자산운용",
       "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
       "asOf": "2026-12-09",
       "listingDate": "2023-08-22",
-      "status": "current",
+      "status": "cached",
       "periods": {
         "week": {
           "value": -0.496216,
@@ -1709,7 +1712,8 @@
           "end": "2026-12-09",
           "reason": null
         }
-      }
+      },
+      "error": "ConnectionError"
     },
     "445290": {
       "sourceName": "삼성자산운용",
@@ -3382,7 +3386,7 @@
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
           "asOf": "2026-12-07",
           "listingDate": "2022-06-14",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -0.567631,
@@ -3420,14 +3424,15 @@
               "end": "2026-12-07",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "455860": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
           "asOf": "2026-12-07",
           "listingDate": "2023-04-25",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -3.83355,
@@ -3465,14 +3470,15 @@
               "end": "2026-12-07",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "455850": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
           "asOf": "2026-12-07",
           "listingDate": "2023-04-25",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -4.834291,
@@ -3510,14 +3516,15 @@
               "end": "2026-12-07",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "464610": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
           "asOf": "2026-12-07",
           "listingDate": "2023-08-22",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -3.423664,
@@ -3555,7 +3562,8 @@
               "end": "2026-12-07",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "445290": {
           "sourceName": "삼성자산운용",
@@ -5228,7 +5236,7 @@
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
           "asOf": "2026-12-08",
           "listingDate": "2022-06-14",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -3.464502,
@@ -5266,14 +5274,15 @@
               "end": "2026-12-08",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "455860": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
           "asOf": "2026-12-08",
           "listingDate": "2023-04-25",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": 5.593001,
@@ -5311,14 +5320,15 @@
               "end": "2026-12-08",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "455850": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
           "asOf": "2026-12-08",
           "listingDate": "2023-04-25",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -2.049605,
@@ -5356,14 +5366,15 @@
               "end": "2026-12-08",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "464610": {
           "sourceName": "신한자산운용",
           "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
           "asOf": "2026-12-08",
           "listingDate": "2023-08-22",
-          "status": "current",
+          "status": "cached",
           "periods": {
             "week": {
               "value": -0.678188,
@@ -5401,7 +5412,8 @@
               "end": "2026-12-08",
               "reason": null
             }
-          }
+          },
+          "error": "ConnectionError"
         },
         "445290": {
           "sourceName": "삼성자산운용",
