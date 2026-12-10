@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T07:44:36+09:00",
+  "generatedAt": "2026-12-11T08:47:19+09:00",
   "etfs": [
     {
       "id": "tiger",
@@ -37903,6 +37903,247 @@
       "scope": "holdings-per-cu",
       "statusReason": null,
       "latest": {
+        "date": "2026-12-10",
+        "collectedAt": "2026-12-11T08:47:19+09:00",
+        "complete": true,
+        "totalRows": 29,
+        "revisionHash": "634921b13eaca91830b30a727e15211517e03ecc15cdf0655298ab2d5ab869fa",
+        "holdings": [
+          {
+            "code": "KR7000100008",
+            "name": "유한양행",
+            "quantity": 282.0,
+            "marketValue": 22334400.0,
+            "weightPct": 4.7,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7006280002",
+            "name": "녹십자",
+            "quantity": 86.0,
+            "marketValue": 10750000.0,
+            "weightPct": 2.26,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7009420001",
+            "name": "한올바이오파마",
+            "quantity": 734.0,
+            "marketValue": 45287800.0,
+            "weightPct": 9.52,
+            "assetType": "security"
+          },
+          {
+            "code": "KR70126Z0002",
+            "name": "삼성에피스홀딩스",
+            "quantity": 22.0,
+            "marketValue": 8294000.0,
+            "weightPct": 1.74,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7039200001",
+            "name": "오스코텍",
+            "quantity": 472.0,
+            "marketValue": 14891600.0,
+            "weightPct": 3.13,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7068270008",
+            "name": "셀트리온",
+            "quantity": 159.0,
+            "marketValue": 35059500.0,
+            "weightPct": 7.37,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7069620003",
+            "name": "대웅제약",
+            "quantity": 79.0,
+            "marketValue": 7773600.0,
+            "weightPct": 1.63,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7128940004",
+            "name": "한미약품",
+            "quantity": 69.0,
+            "marketValue": 32671500.0,
+            "weightPct": 6.87,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7141080002",
+            "name": "리가켐바이오",
+            "quantity": 277.0,
+            "marketValue": 17838800.0,
+            "weightPct": 3.75,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7145020004",
+            "name": "휴젤",
+            "quantity": 55.0,
+            "marketValue": 11742500.0,
+            "weightPct": 2.47,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7174900001",
+            "name": "앱클론",
+            "quantity": 333.0,
+            "marketValue": 7326000.0,
+            "weightPct": 1.54,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7185750007",
+            "name": "종근당",
+            "quantity": 176.0,
+            "marketValue": 11651200.0,
+            "weightPct": 2.45,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7195940002",
+            "name": "HK이노엔",
+            "quantity": 305.0,
+            "marketValue": 12352500.0,
+            "weightPct": 2.6,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7196170005",
+            "name": "알테오젠",
+            "quantity": 90.0,
+            "marketValue": 16209000.0,
+            "weightPct": 3.41,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7207940008",
+            "name": "삼성바이오로직스",
+            "quantity": 14.0,
+            "marketValue": 20440000.0,
+            "weightPct": 4.3,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7214150005",
+            "name": "클래시스",
+            "quantity": 387.0,
+            "marketValue": 8688150.0,
+            "weightPct": 1.83,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7214450009",
+            "name": "파마리서치",
+            "quantity": 62.0,
+            "marketValue": 15624000.0,
+            "weightPct": 3.29,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7226950004",
+            "name": "올릭스",
+            "quantity": 209.0,
+            "marketValue": 22906400.0,
+            "weightPct": 4.82,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7237690003",
+            "name": "에스티팜",
+            "quantity": 251.0,
+            "marketValue": 20757700.0,
+            "weightPct": 4.36,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7290650001",
+            "name": "엘앤씨바이오",
+            "quantity": 670.0,
+            "marketValue": 14405000.0,
+            "weightPct": 3.03,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7298380007",
+            "name": "에이비엘바이오",
+            "quantity": 758.0,
+            "marketValue": 35284900.0,
+            "weightPct": 7.42,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7310210000",
+            "name": "보로노이",
+            "quantity": 108.0,
+            "marketValue": 18813600.0,
+            "weightPct": 3.96,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7326030004",
+            "name": "SK바이오팜",
+            "quantity": 141.0,
+            "marketValue": 12563100.0,
+            "weightPct": 2.64,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7328130000",
+            "name": "루닛",
+            "quantity": 484.0,
+            "marketValue": 8266720.0,
+            "weightPct": 1.74,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7347850000",
+            "name": "디앤디파마텍",
+            "quantity": 210.0,
+            "marketValue": 6709500.0,
+            "weightPct": 1.41,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7458870003",
+            "name": "씨어스",
+            "quantity": 486.0,
+            "marketValue": 8519580.0,
+            "weightPct": 1.79,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7468530001",
+            "name": "프로티나",
+            "quantity": 139.0,
+            "marketValue": 9966300.0,
+            "weightPct": 2.1,
+            "assetType": "security"
+          },
+          {
+            "code": "KR7476830005",
+            "name": "알지노믹스",
+            "quantity": 538.0,
+            "marketValue": 15897900.0,
+            "weightPct": 3.34,
+            "assetType": "security"
+          },
+          {
+            "code": "KRD010010001",
+            "name": "원화예금",
+            "quantity": 2558085.0,
+            "marketValue": 2558085.0,
+            "weightPct": 0.54,
+            "assetType": "cash"
+          }
+        ]
+      },
+      "previous": {
         "date": "2026-12-09",
         "collectedAt": "2026-12-10T07:51:12+09:00",
         "complete": true,
@@ -38143,288 +38384,57 @@
           }
         ]
       },
-      "previous": {
-        "date": "2026-12-08",
-        "collectedAt": "2026-12-09T08:00:41+09:00",
-        "complete": true,
-        "totalRows": 29,
-        "revisionHash": "4edb2eb2d1c17c77eeae236f100361912d4fd5b8c6a4cea8cb7a2b88d96dcdfa",
-        "holdings": [
-          {
-            "code": "KR7000100008",
-            "name": "유한양행",
-            "quantity": 282.0,
-            "marketValue": 22249800.0,
-            "weightPct": 4.66,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7006280002",
-            "name": "녹십자",
-            "quantity": 86.0,
-            "marketValue": 10879000.0,
-            "weightPct": 2.28,
-            "assetType": "security"
-          },
+      "comparison": {
+        "from": "2026-12-09",
+        "to": "2026-12-10",
+        "changes": [
           {
             "code": "KR7009420001",
             "name": "한올바이오파마",
-            "quantity": 734.0,
-            "marketValue": 47489800.0,
-            "weightPct": 9.94,
-            "assetType": "security"
+            "kind": "decrease",
+            "previousWeight": 10.27,
+            "newWeight": 9.52,
+            "deltaPp": -0.75,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
-            "code": "KR70126Z0002",
-            "name": "삼성에피스홀딩스",
-            "quantity": 22.0,
-            "marketValue": 8272000.0,
-            "weightPct": 1.73,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7039200001",
-            "name": "오스코텍",
-            "quantity": 472.0,
-            "marketValue": 15056800.0,
-            "weightPct": 3.15,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7068270008",
-            "name": "셀트리온",
-            "quantity": 159.0,
-            "marketValue": 34900500.0,
-            "weightPct": 7.3,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7069620003",
-            "name": "대웅제약",
-            "quantity": 79.0,
-            "marketValue": 7694600.0,
-            "weightPct": 1.61,
-            "assetType": "security"
+            "code": "KR7347850000",
+            "name": "디앤디파마텍",
+            "kind": "decrease",
+            "previousWeight": 1.64,
+            "newWeight": 1.41,
+            "deltaPp": -0.23,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "KR7128940004",
             "name": "한미약품",
-            "quantity": 69.0,
-            "marketValue": 30912000.0,
-            "weightPct": 6.47,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7141080002",
-            "name": "리가켐바이오",
-            "quantity": 277.0,
-            "marketValue": 18614400.0,
-            "weightPct": 3.89,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7145020004",
-            "name": "휴젤",
-            "quantity": 55.0,
-            "marketValue": 11110000.0,
-            "weightPct": 2.32,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7174900001",
-            "name": "앱클론",
-            "quantity": 333.0,
-            "marketValue": 7525800.0,
-            "weightPct": 1.57,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7185750007",
-            "name": "종근당",
-            "quantity": 176.0,
-            "marketValue": 11193600.0,
-            "weightPct": 2.34,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7195940002",
-            "name": "HK이노엔",
-            "quantity": 305.0,
-            "marketValue": 12489750.0,
-            "weightPct": 2.61,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7196170005",
-            "name": "알테오젠",
-            "quantity": 90.0,
-            "marketValue": 16515000.0,
-            "weightPct": 3.46,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7207940008",
-            "name": "삼성바이오로직스",
-            "quantity": 14.0,
-            "marketValue": 19096000.0,
-            "weightPct": 4.0,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7214150005",
-            "name": "클래시스",
-            "quantity": 387.0,
-            "marketValue": 8823600.0,
-            "weightPct": 1.85,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7214450009",
-            "name": "파마리서치",
-            "quantity": 62.0,
-            "marketValue": 15717000.0,
-            "weightPct": 3.29,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7226950004",
-            "name": "올릭스",
-            "quantity": 209.0,
-            "marketValue": 21589700.0,
-            "weightPct": 4.52,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7237690003",
-            "name": "에스티팜",
-            "quantity": 251.0,
-            "marketValue": 20933400.0,
-            "weightPct": 4.38,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7290650001",
-            "name": "엘앤씨바이오",
-            "quantity": 670.0,
-            "marketValue": 14472000.0,
-            "weightPct": 3.03,
-            "assetType": "security"
+            "kind": "increase",
+            "previousWeight": 6.65,
+            "newWeight": 6.87,
+            "deltaPp": 0.22,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "KR7298380007",
             "name": "에이비엘바이오",
-            "quantity": 758.0,
-            "marketValue": 37900000.0,
-            "weightPct": 7.93,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7310210000",
-            "name": "보로노이",
-            "quantity": 108.0,
-            "marketValue": 19126800.0,
-            "weightPct": 4.0,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7326030004",
-            "name": "SK바이오팜",
-            "quantity": 141.0,
-            "marketValue": 12816900.0,
-            "weightPct": 2.68,
-            "assetType": "security"
+            "kind": "decrease",
+            "previousWeight": 7.58,
+            "newWeight": 7.42,
+            "deltaPp": -0.16,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
           },
           {
             "code": "KR7328130000",
             "name": "루닛",
-            "quantity": 484.0,
-            "marketValue": 7545560.0,
-            "weightPct": 1.58,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7347850000",
-            "name": "디앤디파마텍",
-            "quantity": 210.0,
-            "marketValue": 8379000.0,
-            "weightPct": 1.75,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7458870003",
-            "name": "씨어스",
-            "quantity": 486.0,
-            "marketValue": 8908380.0,
-            "weightPct": 1.86,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7468530001",
-            "name": "프로티나",
-            "quantity": 139.0,
-            "marketValue": 8812600.0,
-            "weightPct": 1.84,
-            "assetType": "security"
-          },
-          {
-            "code": "KR7476830005",
-            "name": "알지노믹스",
-            "quantity": 538.0,
-            "marketValue": 16328300.0,
-            "weightPct": 3.42,
-            "assetType": "security"
-          },
-          {
-            "code": "KRD010010001",
-            "name": "원화예금",
-            "quantity": 2587745.0,
-            "marketValue": 2587745.0,
-            "weightPct": 0.54,
-            "assetType": "cash"
-          }
-        ]
-      },
-      "comparison": {
-        "from": "2026-12-08",
-        "to": "2026-12-09",
-        "changes": [
-          {
-            "code": "KR7298380007",
-            "name": "에이비엘바이오",
-            "kind": "decrease",
-            "previousWeight": 7.93,
-            "newWeight": 7.58,
-            "deltaPp": -0.35,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7009420001",
-            "name": "한올바이오파마",
             "kind": "increase",
-            "previousWeight": 9.94,
-            "newWeight": 10.27,
-            "deltaPp": 0.33,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7226950004",
-            "name": "올릭스",
-            "kind": "increase",
-            "previousWeight": 4.52,
-            "newWeight": 4.77,
-            "deltaPp": 0.25,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7128940004",
-            "name": "한미약품",
-            "kind": "increase",
-            "previousWeight": 6.47,
-            "newWeight": 6.65,
-            "deltaPp": 0.18,
+            "previousWeight": 1.59,
+            "newWeight": 1.74,
+            "deltaPp": 0.15,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -38432,9 +38442,39 @@
             "code": "KR7207940008",
             "name": "삼성바이오로직스",
             "kind": "increase",
-            "previousWeight": 4.0,
-            "newWeight": 4.17,
-            "deltaPp": 0.17,
+            "previousWeight": 4.17,
+            "newWeight": 4.3,
+            "deltaPp": 0.13,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7185750007",
+            "name": "종근당",
+            "kind": "increase",
+            "previousWeight": 2.33,
+            "newWeight": 2.45,
+            "deltaPp": 0.12,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7310210000",
+            "name": "보로노이",
+            "kind": "increase",
+            "previousWeight": 3.86,
+            "newWeight": 3.96,
+            "deltaPp": 0.1,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7458870003",
+            "name": "씨어스",
+            "kind": "decrease",
+            "previousWeight": 1.88,
+            "newWeight": 1.79,
+            "deltaPp": -0.09,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -38442,48 +38482,8 @@
             "code": "KR7468530001",
             "name": "프로티나",
             "kind": "increase",
-            "previousWeight": 1.84,
-            "newWeight": 2.01,
-            "deltaPp": 0.17,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7310210000",
-            "name": "보로노이",
-            "kind": "decrease",
-            "previousWeight": 4.0,
-            "newWeight": 3.86,
-            "deltaPp": -0.14,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7347850000",
-            "name": "디앤디파마텍",
-            "kind": "decrease",
-            "previousWeight": 1.75,
-            "newWeight": 1.64,
-            "deltaPp": -0.11,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7476830005",
-            "name": "알지노믹스",
-            "kind": "decrease",
-            "previousWeight": 3.42,
-            "newWeight": 3.32,
-            "deltaPp": -0.1,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7145020004",
-            "name": "휴젤",
-            "kind": "increase",
-            "previousWeight": 2.32,
-            "newWeight": 2.41,
+            "previousWeight": 2.01,
+            "newWeight": 2.1,
             "deltaPp": 0.09,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
@@ -38491,10 +38491,10 @@
           {
             "code": "KR7039200001",
             "name": "오스코텍",
-            "kind": "decrease",
-            "previousWeight": 3.15,
-            "newWeight": 3.07,
-            "deltaPp": -0.08,
+            "kind": "increase",
+            "previousWeight": 3.07,
+            "newWeight": 3.13,
+            "deltaPp": 0.06,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -38502,89 +38502,109 @@
             "code": "KR7141080002",
             "name": "리가켐바이오",
             "kind": "decrease",
-            "previousWeight": 3.89,
-            "newWeight": 3.81,
-            "deltaPp": -0.08,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7196170005",
-            "name": "알테오젠",
-            "kind": "decrease",
-            "previousWeight": 3.46,
-            "newWeight": 3.38,
-            "deltaPp": -0.08,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7068270008",
-            "name": "셀트리온",
-            "kind": "increase",
-            "previousWeight": 7.3,
-            "newWeight": 7.36,
-            "deltaPp": 0.06,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7237690003",
-            "name": "에스티팜",
-            "kind": "decrease",
-            "previousWeight": 4.38,
-            "newWeight": 4.32,
+            "previousWeight": 3.81,
+            "newWeight": 3.75,
             "deltaPp": -0.06,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "KR7195940002",
-            "name": "HK이노엔",
-            "kind": "decrease",
-            "previousWeight": 2.61,
-            "newWeight": 2.56,
-            "deltaPp": -0.05,
+            "code": "KR7145020004",
+            "name": "휴젤",
+            "kind": "increase",
+            "previousWeight": 2.41,
+            "newWeight": 2.47,
+            "deltaPp": 0.06,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
             "code": "KR7214450009",
             "name": "파마리서치",
-            "kind": "decrease",
-            "previousWeight": 3.29,
-            "newWeight": 3.24,
-            "deltaPp": -0.05,
+            "kind": "increase",
+            "previousWeight": 3.24,
+            "newWeight": 3.29,
+            "deltaPp": 0.05,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "KR7174900001",
-            "name": "앱클론",
-            "kind": "decrease",
-            "previousWeight": 1.57,
-            "newWeight": 1.53,
-            "deltaPp": -0.04,
+            "code": "KR7226950004",
+            "name": "올릭스",
+            "kind": "increase",
+            "previousWeight": 4.77,
+            "newWeight": 4.82,
+            "deltaPp": 0.05,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7000100008",
+            "name": "유한양행",
+            "kind": "increase",
+            "previousWeight": 4.66,
+            "newWeight": 4.7,
+            "deltaPp": 0.04,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7195940002",
+            "name": "HK이노엔",
+            "kind": "increase",
+            "previousWeight": 2.56,
+            "newWeight": 2.6,
+            "deltaPp": 0.04,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7237690003",
+            "name": "에스티팜",
+            "kind": "increase",
+            "previousWeight": 4.32,
+            "newWeight": 4.36,
+            "deltaPp": 0.04,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7196170005",
+            "name": "알테오젠",
+            "kind": "increase",
+            "previousWeight": 3.38,
+            "newWeight": 3.41,
+            "deltaPp": 0.03,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR70126Z0002",
+            "name": "삼성에피스홀딩스",
+            "kind": "increase",
+            "previousWeight": 1.72,
+            "newWeight": 1.74,
+            "deltaPp": 0.02,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7069620003",
+            "name": "대웅제약",
+            "kind": "increase",
+            "previousWeight": 1.61,
+            "newWeight": 1.63,
+            "deltaPp": 0.02,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
             "code": "KR7214150005",
             "name": "클래시스",
-            "kind": "decrease",
-            "previousWeight": 1.85,
-            "newWeight": 1.81,
-            "deltaPp": -0.04,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7006280002",
-            "name": "녹십자",
-            "kind": "decrease",
-            "previousWeight": 2.28,
-            "newWeight": 2.25,
-            "deltaPp": -0.03,
+            "kind": "increase",
+            "previousWeight": 1.81,
+            "newWeight": 1.83,
+            "deltaPp": 0.02,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
@@ -38592,89 +38612,69 @@
             "code": "KR7326030004",
             "name": "SK바이오팜",
             "kind": "decrease",
-            "previousWeight": 2.68,
-            "newWeight": 2.66,
+            "previousWeight": 2.66,
+            "newWeight": 2.64,
             "deltaPp": -0.02,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "KR7458870003",
-            "name": "씨어스",
+            "code": "KR7476830005",
+            "name": "알지노믹스",
             "kind": "increase",
-            "previousWeight": 1.86,
-            "newWeight": 1.88,
+            "previousWeight": 3.32,
+            "newWeight": 3.34,
             "deltaPp": 0.02,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "KR70126Z0002",
-            "name": "삼성에피스홀딩스",
-            "kind": "decrease",
-            "previousWeight": 1.73,
-            "newWeight": 1.72,
-            "deltaPp": -0.01,
+            "code": "KR7006280002",
+            "name": "녹십자",
+            "kind": "increase",
+            "previousWeight": 2.25,
+            "newWeight": 2.26,
+            "deltaPp": 0.01,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
-            "code": "KR7185750007",
-            "name": "종근당",
-            "kind": "decrease",
-            "previousWeight": 2.34,
-            "newWeight": 2.33,
-            "deltaPp": -0.01,
+            "code": "KR7068270008",
+            "name": "셀트리온",
+            "kind": "increase",
+            "previousWeight": 7.36,
+            "newWeight": 7.37,
+            "deltaPp": 0.01,
+            "quantityChange": 0.0,
+            "priceEffectUnknown": true
+          },
+          {
+            "code": "KR7174900001",
+            "name": "앱클론",
+            "kind": "increase",
+            "previousWeight": 1.53,
+            "newWeight": 1.54,
+            "deltaPp": 0.01,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           },
           {
             "code": "KR7290650001",
             "name": "엘앤씨바이오",
-            "kind": "decrease",
-            "previousWeight": 3.03,
-            "newWeight": 3.02,
-            "deltaPp": -0.01,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7328130000",
-            "name": "루닛",
             "kind": "increase",
-            "previousWeight": 1.58,
-            "newWeight": 1.59,
+            "previousWeight": 3.02,
+            "newWeight": 3.03,
             "deltaPp": 0.01,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7000100008",
-            "name": "유한양행",
-            "kind": "unchanged",
-            "previousWeight": 4.66,
-            "newWeight": 4.66,
-            "deltaPp": 0.0,
-            "quantityChange": 0.0,
-            "priceEffectUnknown": true
-          },
-          {
-            "code": "KR7069620003",
-            "name": "대웅제약",
-            "kind": "unchanged",
-            "previousWeight": 1.61,
-            "newWeight": 1.61,
-            "deltaPp": 0.0,
             "quantityChange": 0.0,
             "priceEffectUnknown": true
           }
         ],
         "counts": {
           "entry": 0,
-          "increase": 9,
-          "decrease": 17,
+          "increase": 22,
+          "decrease": 6,
           "exit": 0,
-          "unchanged": 2
+          "unchanged": 0
         },
         "note": "구성종목 비중 변화에는 가격 변동이 포함됩니다. 수량은 1설정단위(CU) 기준이며 펀드 전체의 실제 매매량은 알 수 없습니다. 현금은 종목 변화 집계에서 제외하며 비중 차이가 0.01%p 미만이면 보합으로 분류합니다."
       },
