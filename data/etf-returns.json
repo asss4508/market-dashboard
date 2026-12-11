@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-11T19:32:26+09:00",
+  "generatedAt": "2026-12-11T20:33:11+09:00",
   "marketSession": "2026-12-10",
   "asOf": "2026-12-10",
   "windows": {
@@ -258,7 +258,7 @@
           "reason": null
         }
       },
-      "error": "http_403"
+      "error": "http_500"
     },
     "410870": {
       "sourceName": "타임폴리오자산운용",
@@ -2108,7 +2108,7 @@
               "reason": null
             }
           },
-          "error": "http_403"
+          "error": "http_500"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
@@ -3958,7 +3958,7 @@
               "reason": null
             }
           },
-          "error": "http_403"
+          "error": "http_500"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
