@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-12T07:21:48+09:00",
+  "generatedAt": "2026-12-12T08:23:09+09:00",
   "marketSession": "2026-12-11",
   "asOf": "2026-12-10",
   "windows": {
@@ -5189,44 +5189,44 @@
         "498050": {
           "sourceName": "NH-Amundi자산운용",
           "sourceUrl": "https://www.hanaroetf.com/fund/544AEDC931094846",
-          "asOf": "2026-12-10",
+          "asOf": "2026-12-11",
           "listingDate": "2024-11-26",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -2.008928,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
+              "value": -1.922843,
+              "start": "2026-12-04",
+              "end": "2026-12-11",
               "reason": null
             },
             "month": {
-              "value": 8.785114,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
+              "value": 1.388907,
+              "start": "2026-11-11",
+              "end": "2026-12-11",
               "reason": null
             },
             "year": {
-              "value": -42.072303,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
+              "value": -44.538038,
+              "start": "2025-12-11",
+              "end": "2026-12-11",
               "reason": null
             },
             "ytd": {
-              "value": -40.551282,
+              "value": -42.955064,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": null
             },
             "year2026": {
-              "value": -40.551282,
+              "value": -42.955064,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": null
             },
             "inception": {
-              "value": -0.225947,
+              "value": -4.260265,
               "start": "2024-11-26",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": null
             }
           }
@@ -5551,7 +5551,7 @@
           }
         }
       },
-      "coverage": 21
+      "coverage": 22
     }
   }
 }
