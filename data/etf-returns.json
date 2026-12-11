@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-12T05:15:36+09:00",
+  "generatedAt": "2026-12-12T06:16:15+09:00",
   "marketSession": "2026-12-11",
   "asOf": "2026-12-10",
   "windows": {
@@ -3872,44 +3872,44 @@
         "0220B0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-10",
+          "asOf": "2026-12-11",
           "listingDate": "2026-07-14",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -7.077051,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
+              "value": -4.301808,
+              "start": "2026-12-04",
+              "end": "2026-12-11",
               "reason": null
             },
             "month": {
-              "value": 5.124861,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
+              "value": -12.387475,
+              "start": "2026-11-11",
+              "end": "2026-12-11",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
+              "start": "2025-12-11",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -25.03729,
+              "value": -28.617799,
               "start": "2026-07-14",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": null
             }
           }
@@ -5144,44 +5144,44 @@
         "0243M0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0243M0",
-          "asOf": "2026-12-10",
+          "asOf": "2026-12-11",
           "listingDate": "2026-10-13",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -5.105534,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
+              "value": -4.444387,
+              "start": "2026-12-04",
+              "end": "2026-12-11",
               "reason": null
             },
             "month": {
-              "value": 3.91948,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
+              "value": -8.999175,
+              "start": "2026-11-11",
+              "end": "2026-12-11",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
+              "start": "2025-12-11",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -19.037955,
+              "value": -23.704428,
               "start": "2026-10-13",
-              "end": "2026-12-10",
+              "end": "2026-12-11",
               "reason": null
             }
           }
@@ -5551,7 +5551,7 @@
           }
         }
       },
-      "coverage": 16
+      "coverage": 18
     }
   }
 }
