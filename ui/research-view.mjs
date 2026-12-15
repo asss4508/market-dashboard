@@ -159,7 +159,7 @@ export function renderMetrics(title, features, selection = null) {
   ]);
   return create("article", { className: "card span-12" },
     cardHeading(title, "5일·20일 변화는 관측 단위 차이입니다. 백분위와 Z점수의 기간은 252·756·1,260개 관측치입니다."),
-    rows.length ? table(headers, rows, { numeric: [2, 3, 4, 5, 6, 7, 8, 9], label: title }) : empty("N/A · 계산된 시계열 지표가 없습니다."),
+    rows.length ? table(headers, rows, { numeric: [1, 2, 3, 4, 5, 6, 7, 8, 9], label: title, stickyFirst: true }) : empty("N/A · 계산된 시계열 지표가 없습니다."),
   );
 }
 

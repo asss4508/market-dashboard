@@ -427,6 +427,10 @@ function plotOptions(view, dataset) {
 
 function lineSummary(lines, lastDay) {
   const group = create("div", { className: "chart-meta" });
+  // 표시 중인 계열의 출처가 모두 같으면 계열마다 반복하지 않고 끝에 한 번만 표시한다.
+  const shown = lines.filter((line) => !line.hidden);
+  const names = new Set(shown.map((line) => line.source?.name || ""));
+  const shared = shown.length > 1 && names.size === 1 && shown[0].source?.name ? shown[0].source : null;
   for (const line of lines) {
     if (line.hidden) continue;
     const last = line.data.findLast((point) => valid(point.y));
@@ -443,9 +447,10 @@ function lineSummary(lines, lastDay) {
       line.label + mode + " ",
       create("strong", { className: "chart-latest", text: value }),
       date && " · " + date, comparison,
-      line.source?.name && [" · ", sourceLink(line.source.name, line.source.url)],
+      !shared && line.source?.name && [" · ", sourceLink(line.source.name, line.source.url)],
     ));
   }
+  if (shared) group.append(create("span", { className: "chart-source" }, "출처 ", sourceLink(shared.name, shared.url)));
   return group;
 }
 

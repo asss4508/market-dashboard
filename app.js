@@ -1,4 +1,4 @@
-import { badge, byId, create, direction, empty, koreaDate, quantity, signed, sourceLink, timestamp, toDay, valid } from "./ui/dom.mjs";
+import { badge, byId, create, direction, empty, koreaDate, quantity, signed, sourceLink, sparkline, timestamp, toDay, valid } from "./ui/dom.mjs";
 import { chartCard, clearSharedDate, destroyPlots } from "./ui/charts.mjs";
 import { renderEtf } from "./ui/etf.mjs";
 import { marketAveragePanel } from "./ui/breadth-ma.mjs";
@@ -8,6 +8,7 @@ import { seriesFreshness } from "./ui/freshness.mjs";
 import { renderAvailability } from "./ui/availability.mjs";
 import { personalFlows } from "./ui/personal-flows.mjs";
 import { CREDIT, FLOWS, FX, HEADLINES, PAGES, SCORE_LABELS, comparisonLabel, fetchData, flowLine, loadOriginalData, selectFlow, selectIndex, withPersonalHistory } from "./ui/market.mjs";
+import { buildBriefing, dashboardBefore, etfHighlights, renderBriefing } from "./ui/briefing.mjs";
 import { renderBacktest, renderConclusion, renderContributors, renderCorrelations, renderMetrics, renderScores, renderSeriesTable, renderStatus } from "./ui/research-view.mjs";
 
 const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, ALL: null };
@@ -15,7 +16,7 @@ const emptyDashboard = { schemaVersion: 1, generatedAt: null, series: {}, catalo
 const state = {
   page: "overview", preset: "1Y", range: null, bounds: null, indexed: false,
   dashboard: emptyDashboard, etf: null, etfReturns: null, etfOverlap: null, intraday: null, research: null, analytics: null,
-  config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
+  previousResearch: null, config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
 };
 const liquidityBalances = [
   { key: "liquidity-cma", title: "CMA 계좌잔고", ids: ["cma"], subtitle: "일별 · 개인과 기관의 CMA 잔고 합계 · 조원" },
@@ -83,6 +84,12 @@ function whyMissing(id) {
   return series?.error || entry?.limitation || "검증된 관측치를 확보하지 못했습니다.";
 }
 
+// 자료가 없는 헤드라인(예: VKOSPI)은 대체 지표로 자리를 채운다.
+function headlineEntries() {
+  return HEADLINES.map(([id, label, , fallback, fallbackLabel]) =>
+    fallback && !findSeries(id)?.points?.length ? [fallback, fallbackLabel] : [id, label]);
+}
+
 function appendHeadline(id, label) {
   const series = findSeries(id);
   const current = series?.points?.at(-1);
@@ -90,7 +97,7 @@ function appendHeadline(id, label) {
   const tile = create("article", { className: "market-tile", "data-series": id, "aria-label": label });
   const dataStatus = seriesFreshness(series);
   tile.append(create("div", { className: "tile-top" }, create("h2", { className: "tile-name", text: label }),
-    dataStatus.code !== "current" && badge(dataStatus.badgeCode, dataStatus.label)));
+    dataStatus.code !== "current" ? badge(dataStatus.badgeCode, dataStatus.label) : sparkline(series?.points?.slice(-60))));
   const value = current ? quantity(current.value) : "N/A";
   tile.append(create("p", { className: "tile-value" }, value, current?.value != null && series.unit && create("small", { text: " " + series.unit })));
   if (current && previous) {
@@ -165,6 +172,7 @@ function featureCharts(key, title, ids, options = {}) {
 function overview() {
   const featureIds = ["rsi", "disparity60", "rv20", "trend200", "momentum20", "creditDeposit", "foreign20", "institution20"];
   return [
+    briefingCard(),
     renderConclusion(state.research, { freshness: freshnessNotice() }),
     chart(spec("overview-kospi", "코스피 종가", ["kospi"], { hero: true, span: "span-8", technical: true })),
     renderScores(state.research),
@@ -172,6 +180,44 @@ function overview() {
     renderContributors(state.research),
     renderMetrics("시장 핵심 통계", state.research?.features || [], featureIds),
   ];
+}
+
+function briefingCard() {
+  scheduleBriefingInputs();
+  const briefing = buildBriefing(findSeries, state.research, state.previousResearch, koreaDate());
+  const etf = state.etfIntelligence ? etfHighlights(state.etfIntelligence) : null;
+  return renderBriefing(briefing, { etf, etfAsOf: state.etfIntelligence?.asOf, etfError: !etf && etfBrief === "failed" });
+}
+
+function refreshBriefing() {
+  const node = byId("briefing");
+  if (node && state.page === "overview" && !state.busy) node.replaceWith(briefingCard());
+}
+
+// 브리핑의 보조 자료(전일 점수, ETF 신호)는 첫 화면을 그린 뒤 따로 불러온다.
+// 분석 결과마다 전일 점수를 한 번만 계산하고, ETF 공시는 실패하면 자동으로 다시 받지 않는다.
+let previousAttempt = null, etfBrief = "idle";
+function scheduleBriefingInputs() {
+  const research = state.research;
+  if (!state.previousResearch && research?.benchmark?.id && previousAttempt !== research && state.analytics && state.config) {
+    previousAttempt = research;
+    setTimeout(() => {
+      if (state.research !== research) return;
+      try {
+        const date = state.dashboard.series[research.benchmark.id]?.asOf;
+        if (date) state.previousResearch = state.analytics.buildResearch(dashboardBefore(state.dashboard, date), state.config);
+      } catch { /* 전일 점수 없이 표시한다. */ }
+      if (state.previousResearch) refreshBriefing();
+    }, 50);
+  }
+  if (!state.etfIntelligence && etfBrief === "idle") {
+    etfBrief = "loading";
+    fetchData("data/etf-intelligence.json", data => Array.isArray(data?.signals) && !!data.stocks).then(({ value }) => {
+      etfBrief = value ? "idle" : "failed";
+      if (value && !state.etfIntelligence) state.etfIntelligence = value;
+      refreshBriefing();
+    });
+  }
 }
 
 function flows() {
@@ -696,6 +742,7 @@ function rebuildAnalysis() {
   if (!state.analytics || !state.config) return;
   try {
     state.research = state.analytics.buildResearch(state.dashboard, state.config);
+    state.previousResearch = null;
   } catch {
     state.research = null;
     const message = "연구 지표 계산 중 오류가 발생했습니다.";
@@ -807,7 +854,7 @@ function freshnessNotice() {
 }
 
 function renderDataWarnings() {
-  const statuses = HEADLINES.map(([id]) => seriesFreshness(findSeries(id)).code);
+  const statuses = headlineEntries().map(([id]) => seriesFreshness(findSeries(id)).code);
   const attention = statuses.filter((status) => status !== "current").length;
   const messages = [freshnessNotice(), ...state.errors, marketRefreshError && "시간별 자료 재조회가 지연되어 마지막으로 읽은 자료를 표시합니다."].filter(Boolean);
   const publication = byId("last-updated");
@@ -818,7 +865,7 @@ function renderDataWarnings() {
 }
 
 function renderShellData() {
-  byId("market-tiles").replaceChildren(...HEADLINES.map(([id, label]) => appendHeadline(id, label)));
+  byId("market-tiles").replaceChildren(...headlineEntries().map(([id, label]) => appendHeadline(id, label)));
   byId("last-updated").textContent = state.dashboard.generatedAt
     ? "매시 17분 조회 예정 · 파일 생성 " + timestamp(state.dashboard.generatedAt) + " KST" : "기존 보관 자료";
   renderDataWarnings();
@@ -913,6 +960,16 @@ function initializeControls() {
     renderView();
   });
   byId("intraday-fx").addEventListener("toggle", updateIntradayPanel);
+  // 브리핑 항목은 해당 메뉴로 이동한 뒤 화면을 메뉴 제목으로 올린다. 수정키 클릭은 브라우저 기본 동작을 따른다.
+  byId("view").addEventListener("click", (event) => {
+    const link = event.target.closest?.("a.briefing-item");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const page = link.getAttribute("href").slice(1);
+    if (!Object.hasOwn(PAGES, page)) return;
+    event.preventDefault();
+    selectPage(page, true);
+    document.querySelector(".page-heading")?.scrollIntoView({ block: "start" });
+  });
   byId("data-status").addEventListener("click", openStatus);
   byId("load-warning").setAttribute("role", "status");
   window.addEventListener("focus", () => {

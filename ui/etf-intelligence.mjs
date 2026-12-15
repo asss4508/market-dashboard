@@ -38,8 +38,15 @@ const compact = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("
 function matches(term, ...values) {
   return values.some(value => compact(value).includes(compact(term)));
 }
-function dataTable(label, headers, rows, numeric = []) {
-  return table(headers, rows, { label, numeric, className: "ei-table" });
+const cellText = value => value?.textContent ?? String(value ?? "");
+// dropEmpty: 모든 행이 "—"인 열은 정보가 없으므로 빼고, 남은 열 기준으로 옵션 색인을 다시 맞춘다.
+function dataTable(label, headers, rows, numeric = [], options = {}) {
+  const keep = headers.map((_, i) => i).filter(i => !options.dropEmpty || !rows.length || rows.some(row => cellText(row[i]).trim() !== NA));
+  const remap = list => list?.flatMap(i => keep.includes(i) ? [keep.indexOf(i)] : []);
+  return table(keep.map(i => headers[i]), rows.map(row => keep.map(i => row[i])), {
+    label, numeric: remap(numeric), className: "ei-table" + (options.stack ? " ei-stack" : ""),
+    stack: options.stack, wide: remap(options.wide), pair: remap(options.pair), hideMobile: remap(options.hideMobile),
+  });
 }
 function button(text, onClick, className = "ei-link") {
   const node = create("button", { type: "button", className, text });
@@ -104,7 +111,8 @@ function daily(ctx) {
   const archive = disc("전체 일별 편입·편출과 필터 보기",
     create("div", { className: "ei-original" }, legacy.overview, legacy.filter, legacy.positive, legacy.negative, legacy.criteria));
   return [block(title, lead, rows.length && ctx.trackedActive ? note("1일 방향 확산도는 액티브 운용사 " + ctx.trackedActive + "곳 기준입니다. 한 곳의 순증가는 +" + fmt(100/ctx.trackedActive) + "점, 순감소는 −" + fmt(100/ctx.trackedActive) + "점입니다.") : null, rows.length ? dataTable("오늘의 우선 검토 종목",
-    ["순서","종목","선별 근거","대표 공시 비중 증감","비중 환산액 (억원)","1일 방향 확산도 · 참여/관측","1일","5일","20일","60일"], rows, [0,3,4,5,6,7,8,9]) :
+    ["순서","종목","선별 근거","대표 공시 비중 증감","비중 환산액 (억원)","1일 방향 확산도 · 참여/관측","1일","5일","20일","60일"], rows, [0,3,4,5,6,7,8,9],
+    { stack: true, dropEmpty: true, wide: [1, 2], pair: [3, 4, 5], hideMobile: [0] }) :
     message(data ? "이 기준일에 선별 조건을 충족한 종목이 없습니다." : "공시에서 계산한 핵심 신호를 불러오는 중이거나 자료가 없습니다."), timeline), archive];
 }
 
@@ -132,7 +140,8 @@ function consensus(ctx) {
       return [drawStockLink(ctx,code),stock.pattern || NA,...periodCells(stock),tag(signed(score,"점"),score),voters];
     });
     result.replaceChildren(note(fmt(found.length) + "종목"), rows.length ? dataTable("운용사 조정의 기간별 지속성",
-      ["종목","관측 패턴","1일","5일","20일","60일","1일 방향 확산도","참여 / 관측 운용사"], rows, [2,3,4,5,6]) :
+      ["종목","관측 패턴","1일","5일","20일","60일","1일 방향 확산도","참여 / 관측 운용사"], rows, [2,3,4,5,6],
+      { stack: true, dropEmpty: true, wide: [0, 1, 7], pair: [6] }) :
       message("조건에 맞는 종목이 없습니다."));
     if (found.length > limit) result.append(button("다음 50종목 보기", () => { limit += 50; draw(); }, "button"));
   }

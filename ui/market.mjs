@@ -26,7 +26,7 @@ export const HEADLINES = [
   ["kospi", "코스피", 1],
   ["kosdaq", "코스닥", 2],
   ["usdkrw", "원/달러", 3],
-  ["vkospi", "VKOSPI", 4],
+  ["vkospi", "VKOSPI", 4, "us10y", "미국채 10년"],
   ["kr3y", "국고채 3년", 5],
   ["kr10y", "국고채 10년", 6],
 ];

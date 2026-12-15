@@ -92,11 +92,33 @@ export function table(headers, rows, options = {}) {
   const header = create("thead", {}, create("tr", {}, headers.map((title, i) =>
     create("th", { scope: "col", className: options.numeric?.includes(i) ? "num" : "", text: title })
   )));
+  // stack: 좁은 화면에서 행을 카드로 펼친다. wide 열은 카드 전체 폭, hideMobile 열은 숨긴다.
+  const cellClass = (i) => [options.numeric?.includes(i) && "num", options.wide?.includes(i) && "wide", options.pair?.includes(i) && "pair",
+    options.hideMobile?.includes(i) && "hide-mobile"].filter(Boolean).join(" ");
   const body = create("tbody", {}, rows.map((row) => create("tr", {},
-    row.map((value, i) => create("td", { className: options.numeric?.includes(i) ? "num" : "" }, value))
+    row.map((value, i) => create("td", { className: cellClass(i), "data-label": options.stack ? headers[i] : null }, value))
   )));
-  const grid = create("table", { "aria-label": label }, header, body);
+  const grid = create("table", { "aria-label": label, className: [options.stack && "stack-table", options.stickyFirst && "sticky-first"].filter(Boolean).join(" ") || null }, header, body);
   return create("div", { className: "table-scroll" + (options.className ? " " + options.className : ""), tabindex: "0" }, grid);
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+// 타일용 미니 추세선. 처음과 끝 값의 방향으로 색을 정한다.
+export function sparkline(points, width = 72, height = 26) {
+  const values = (points || []).map((point) => point.value).filter(valid);
+  if (values.length < 2) return null;
+  const min = Math.min(...values), max = Math.max(...values);
+  const span = max - min || 1;
+  const coords = values.map((value, i) =>
+    (i / (values.length - 1) * width).toFixed(1) + "," + (height - 2 - (value - min) / span * (height - 4)).toFixed(1));
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+  svg.setAttribute("class", "sparkline " + direction(values.at(-1) - values[0]));
+  svg.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS(SVG, "polyline");
+  line.setAttribute("points", coords.join(" "));
+  svg.append(line);
+  return svg;
 }
 
 export function cardHeading(title, subtitle) {

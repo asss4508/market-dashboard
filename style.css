@@ -438,3 +438,76 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 .status-categories summary span { margin-inline-start:12px; }
 .status-categories .table-scroll td:nth-child(4) { min-width:155px; }
 .etf-refresh-note { margin:0 16px 14px; }
+
+/* ── 오늘의 브리핑 ── */
+.briefing { padding: 18px 22px 16px; display: grid; gap: 14px; }
+.briefing-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.briefing-head h3 { font-size: 19px; letter-spacing: -.03em; }
+.briefing-scores { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.briefing-score { display: inline-flex; align-items: baseline; gap: 7px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); }
+.briefing-score-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.briefing-score strong { font: 700 18px/1.2 var(--numeric); font-variant-numeric: tabular-nums; }
+.briefing-delta { font: 650 12px var(--numeric); font-variant-numeric: tabular-nums; }
+.briefing-delta.flat { color: var(--subtle); font-weight: 500; }
+.briefing-regime { font-size: 13px; font-weight: 650; color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 7px; }
+.briefing-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px 26px; }
+.briefing-section { min-width: 0; display: grid; align-content: start; gap: 6px; }
+.briefing-section h4 { font-size: 14px; color: var(--muted); }
+.briefing-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.briefing-list li + li { border-top: 1px solid var(--grid); }
+.briefing-item { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px; color: inherit; text-decoration: none; border-radius: 6px; }
+.briefing-item:hover { background: var(--panel-soft); }
+.briefing-item:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.briefing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--subtle); }
+.briefing-dot.up { background: var(--up); }
+.briefing-dot.down { background: var(--down); }
+.briefing-text { min-width: 0; display: grid; gap: 1px; }
+.briefing-text strong { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.briefing-text small { font-size: 12px; color: var(--muted); }
+.briefing-flag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 700; vertical-align: 1px; color: var(--warn); background: var(--warn-bg); }
+.briefing-go { color: var(--subtle); font-size: 18px; }
+.briefing-foot { border-top: 1px solid var(--grid); padding-top: 10px; }
+
+/* ── 헤드라인 타일 스파크라인 ── */
+.sparkline { flex: 0 1 auto; width: 64px; min-width: 32px; height: 18px; overflow: visible; }
+.sparkline polyline { fill: none; stroke: var(--subtle); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sparkline.up polyline { stroke: var(--up); }
+.sparkline.down polyline { stroke: var(--down); }
+.chart-source a { color: inherit; }
+
+/* ── 표: 첫 열 고정, 숫자 줄바꿈 방지 ── */
+.sticky-first td.num { white-space: nowrap; }
+.sticky-first :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 9.5em; box-shadow: 1px 0 0 var(--border); }
+.sticky-first thead th:first-child { background: var(--panel-soft); z-index: 2; }
+.sticky-first tbody tr:hover td:first-child { background: var(--panel-soft); }
+.ei-table.ei-stack { max-height: none; }
+.page-heading { scroll-margin-top: 12px; }
+
+@media (max-width: 800px) {
+  .briefing-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .market-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market-tile { min-height: 0; padding: 10px 11px; }
+  .tile-value { font-size: 21px; }
+  .briefing { padding: 15px 13px 13px; }
+  .briefing-score { padding: 6px 9px; }
+  .briefing-item { padding-inline: 2px; }
+  .sticky-first :is(th, td):first-child { min-width: 7.5em; max-width: 9em; white-space: normal; }
+
+  /* 행을 카드로 펼친다 */
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody { display: block; }
+  .stack-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 12px 2px; border-bottom: 1px solid var(--border); }
+  .stack-table td { display: block; padding: 0 !important; border: 0; text-align: left; min-width: 0; overflow-wrap: anywhere; }
+  .stack-table td.wide { grid-column: 1 / -1; }
+  .stack-table td.hide-mobile { display: none; }
+  .stack-table td:not(.wide)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+  .stack-table td.num { text-align: left; }
+  .stack-table tbody tr:hover { background: transparent; }
+  .ei-stack .stack-table tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stack-table td.pair { grid-column: span 2; }
+  .briefing-scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .briefing-score { display: grid; gap: 0; justify-items: start; padding: 7px 9px; }
+  .briefing-regime { grid-column: 1 / -1; }
+}
