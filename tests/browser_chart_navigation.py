@@ -8,7 +8,7 @@ from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 def span(window):
@@ -101,9 +101,10 @@ def exercise_summary(page):
             canvas = card.locator("canvas").first
             canvas.focus()
             canvas.press("ArrowRight")
-            assert "Treasury" in card.locator(".chart-readout").inner_text()
+            # The readout is redrawn on the next animation frame, so wait for it instead of reading once.
+            expect(card.locator(".chart-readout")).to_contain_text("Treasury")
             canvas.press("ArrowLeft")
-            assert "FRED" in card.locator(".chart-readout").inner_text()
+            expect(card.locator(".chart-readout")).to_contain_text("FRED")
         assert "차트 마지막 날 자료 없음" in summary.inner_text()
         assert "구간 자료 없음 · 이전 관측 2026-11-10" in summary.inner_text()
         assert card.locator("canvas").is_visible() == chart_available
