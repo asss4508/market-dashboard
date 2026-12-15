@@ -8,7 +8,7 @@ export function observationSource(line, point) {
 export const PAGES = {
   overview: { label: "전체 개요", description: "지금의 시장 판단과 그 근거, 판단이 달라질 조건을 먼저 확인합니다." },
   flows: { label: "투자자 수급", description: "코스피·코스닥의 기관, 외국인, 개인 순매수 흐름과 거래대금을 비교합니다." },
-  liquidity: { label: "유동성", description: "예탁금·신용융자와 함께 CMA 잔고, MMF 순자산총액, 광의통화 M2를 확인합니다." },
+  liquidity: { label: "유동성", description: "예탁금·신용융자와 함께 광의통화 M2의 증가율과 잔액, CMA 잔고, MMF 순자산총액을 확인합니다." },
   breadth: { label: "시장확산도", description: "상승·하락 종목 수, 신고·신저가, 이동평균 상회 비율과 규모별 지수를 비교합니다." },
   valuation: { label: "밸류에이션", description: "이익과 순자산 대비 가격, 배당수익률, 이익 전망의 변화를 확인합니다." },
   derivatives: { label: "한국 선물·옵션", description: "국내 주가지수 선물·옵션의 월별 거래와 코스피 200 일별 지표의 공표 현황을 확인합니다." },

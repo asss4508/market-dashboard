@@ -9,6 +9,7 @@ import { renderAvailability } from "./ui/availability.mjs";
 import { personalFlows } from "./ui/personal-flows.mjs";
 import { CREDIT, FLOWS, FX, HEADLINES, PAGES, SCORE_LABELS, comparisonLabel, fetchData, flowLine, loadOriginalData, selectFlow, selectIndex, withPersonalHistory } from "./ui/market.mjs";
 import { buildBriefing, dashboardBefore, etfHighlights, renderBriefing } from "./ui/briefing.mjs";
+import { yearOverYear } from "./ui/money.mjs";
 import { renderBacktest, renderConclusion, renderContributors, renderCorrelations, renderMetrics, renderScores, renderSeriesTable, renderStatus } from "./ui/research-view.mjs";
 
 const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, ALL: null };
@@ -269,15 +270,31 @@ function flows() {
   ];
 }
 
+// 월별 잔액·지수는 늘 오르는 수준보다 전년 같은 달 대비 증가율(%)로 추세를 본다.
+function growthChart(key, title, entries, options = {}) {
+  const lines = entries.map(([id, label], index) => {
+    const line = findSeries(id);
+    return { id: id + "_yoy", label, unit: "%", frequency: "monthly", color: index + 1,
+      points: yearOverYear(line?.points), source: line?.source };
+  });
+  return chart({ key, title, lines, allowIndexed: false, ...options });
+}
+
 function liquidity() {
+  const m2 = liquidityBalances.find((item) => item.key === "liquidity-m2");
   return [
     chart(spec("liquidity-deposit", "투자자예탁금", ["deposit"])),
     chart(spec("liquidity-margin", "신용거래융자 잔고", CREDIT)),
+    growthChart("liquidity-m2-growth", "M2 증가율", [["kr_m2", "M2 증가율"]], {
+      subtitle: "월별 · 전년동월비 · 한국은행 원계열 평잔",
+      footnote: "같은 달의 전년 잔액과 비교합니다. 공표 시차로 최근 1~2개월은 아직 없을 수 있습니다.",
+    }),
+    chart(m2),
     chart(spec("liquidity-forced", "일별 반대매매 금액", ["forced_sales"])),
     featureCharts("liquidity-leverage", "신용융자 / 투자자예탁금", ["creditDeposit"]),
-    ...liquidityBalances.map(chart),
+    ...liquidityBalances.filter((item) => item !== m2).map(chart),
     chart(spec("liquidity-kofr", "KOFR · 익일물 RP 금리", ["kr_rp"], {
-      allowIndexed: false, subtitle: "국채·통안증권 담보 원화 익일물 RP 실거래 기반 · 연율",
+      allowIndexed: false, span: "span-12", subtitle: "국채·통안증권 담보 원화 익일물 RP 실거래 기반 · 연율",
     })),
     renderSeriesTable("유동성 자료", ["deposit", ...CREDIT, "forced_sales", "cma", "mmf", "kr_m2", "kr_rp"], state.dashboard),
     renderMetrics("유동성 분포", state.research?.features || [], ["creditGrowth20", "creditDeposit", "forcedSales5"]),
@@ -431,7 +448,10 @@ function macro() {
     chart(spec("macro-spread", "장단기·신용·한미 금리차", known(spreads), { allowIndexed: false })),
     chart(spec("macro-cds", "한국 5년 CDS 프리미엄", ["kr_cds"], { allowIndexed: false,
       subtitle: "국가 신용위험에 대한 시장의 보험료 · bp", footnote: "금융위원회 오후 보고서의 전 영업일 관측값입니다. 100bp는 연 1%포인트입니다." })),
-    chart(spec("macro-m2", "통화량 M2", ["kr_m2"])),
+    growthChart("macro-money-growth", "통화량·물가 증가율", [["kr_m2", "M2 증가율"], ["kr_cpi", "소비자물가 상승률"]], {
+      subtitle: "월별 · 전년동월비 · M2는 원계열 평잔",
+      footnote: "두 증가율의 차이는 물가 상승을 뺀 통화 증가의 대략적인 크기입니다.",
+    }),
     renderCorrelations(state.research?.correlations || [], state.research?.features || []),
     renderSeriesTable("매크로 자료", [...FX, ...rates, ...us, ...known(spreads), "kr_cds", ...known(conditions)], state.dashboard),
     renderMetrics("매크로 분포", state.research?.features || [], ["fxChange20", "creditSpread", "rv20"]),
