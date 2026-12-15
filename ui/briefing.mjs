@@ -139,7 +139,8 @@ export function etfHighlights(intelligence, limit = 3) {
   }));
 }
 
-const KIND = { entry: "신규 편입", exit: "편출", increase: "비중 확대", decrease: "비중 축소" };
+// ETF 탭과 같은 정의: 증가·감소는 1설정단위(CU)당 보유 수량의 변화다.
+const KIND = { entry: "신규 편입", exit: "편출", increase: "수량 증가", decrease: "수량 감소" };
 
 export function renderBriefing(briefing, options = {}) {
   const { etf, etfAsOf, etfError } = options;
@@ -150,9 +151,11 @@ export function renderBriefing(briefing, options = {}) {
 
   const scoreRow = create("div", { className: "briefing-scores" });
   for (const score of briefing.scores) {
-    const delta = valid(score.change) && Math.abs(score.change) >= 0.05
-      ? create("span", { className: "briefing-delta " + (score.change > 0 ? "up" : "down"), text: (score.change > 0 ? "▲" : "▼") + format(Math.abs(score.change), 1) })
-      : valid(score.change) ? create("span", { className: "briefing-delta flat", text: "변화 없음" }) : null;
+    // 전일 점수를 계산하는 동안에도 같은 자리를 차지해 카드 높이가 바뀌지 않게 한다.
+    const delta = !valid(score.change) ? create("span", { className: "briefing-delta pending", "aria-hidden": "true", text: "\u00a0" })
+      : Math.abs(score.change) >= 0.05
+        ? create("span", { className: "briefing-delta " + (score.change > 0 ? "up" : "down"), text: (score.change > 0 ? "▲" : "▼") + format(Math.abs(score.change), 1) })
+        : create("span", { className: "briefing-delta flat", text: "변화 없음" });
     scoreRow.append(create("div", { className: "briefing-score" },
       create("span", { className: "briefing-score-label", text: score.label }),
       create("strong", { text: valid(score.value) ? format(score.value, 1) : "N/A" }), delta));
@@ -183,13 +186,22 @@ export function renderBriefing(briefing, options = {}) {
   const etfSection = create("section", { className: "briefing-section" }, create("h4", { text: "ETF 운용사 공통 조정" }));
   if (etf?.length) {
     etfSection.append(create("ul", { className: "briefing-list" }, etf.map((item) =>
-      create("li", {}, create("a", { href: "#etf", className: "briefing-item" },
+      create("li", {}, create("a", { href: "#etf", className: "briefing-item", title: item.reason || null },
         create("span", { className: "briefing-dot " + (item.changePp > 0 ? "up" : item.changePp < 0 ? "down" : "flat"), "aria-hidden": "true" }),
         create("span", { className: "briefing-text" },
-          create("strong", { text: item.name + " " + signed(item.changePp, "%p") }),
-          create("small", { text: [KIND[item.kind], item.reason, valid(item.net1) && "운용사 순 " + signed(item.net1, "곳", 0)].filter(Boolean).join(" · ") })),
+          create("strong", { text: item.name }),
+          create("small", { text: [valid(item.changePp) && "비중 " + signed(item.changePp, "%p"), KIND[item.kind],
+            valid(item.net1) && "운용사 순 " + (item.net1 > 0 ? "+" : "") + format(item.net1, 0) + "곳"].filter(Boolean).join(" · ") })),
         create("span", { className: "briefing-go", "aria-hidden": "true", text: "›" }))))));
-    if (etfAsOf) etfSection.append(create("p", { className: "meta", text: "공시 기준 " + etfAsOf }));
+    etfSection.append(create("p", { className: "meta", text: etfAsOf ? "공시 기준 " + etfAsOf : "\u00a0" }));
+  } else if (!etf && !etfError) {
+    // 불러오는 동안 도착할 세 행과 같은 높이를 미리 잡아 아래 콘텐츠가 밀리지 않게 한다.
+    etfSection.append(create("ul", { className: "briefing-list", "aria-hidden": "true" }, [0, 1, 2].map(() =>
+      create("li", {}, create("span", { className: "briefing-item skeleton" },
+        create("span", { className: "briefing-dot" }),
+        create("span", { className: "briefing-text" }, create("strong", { text: "\u00a0" }), create("small", { text: "\u00a0" })),
+        create("span", { className: "briefing-go" }))))));
+    etfSection.append(create("p", { className: "meta", role: "status", text: "ETF 공시를 불러오는 중입니다." }));
   } else {
     etfSection.append(create("p", { className: "meta", text: etf ? "오늘 선별된 공통 조정 종목이 없습니다."
       : etfError ? "ETF 공시를 불러오지 못했습니다. ETF 변화 메뉴에서 다시 확인할 수 있습니다." : "ETF 공시를 불러오는 중입니다." }));

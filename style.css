@@ -449,6 +449,11 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 .briefing-score strong { font: 700 18px/1.2 var(--numeric); font-variant-numeric: tabular-nums; }
 .briefing-delta { font: 650 12px var(--numeric); font-variant-numeric: tabular-nums; }
 .briefing-delta.flat { color: var(--subtle); font-weight: 500; }
+.briefing-delta.pending { visibility: hidden; }
+.briefing-item.skeleton .briefing-dot { background: var(--grid); }
+.briefing-item.skeleton .briefing-text :is(strong, small) { border-radius: 4px; background: var(--grid); color: transparent; }
+.briefing-item.skeleton .briefing-text strong { width: 55%; }
+.briefing-item.skeleton .briefing-text small { width: 80%; }
 .briefing-regime { font-size: 13px; font-weight: 650; color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 7px; }
 .briefing-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px 26px; }
 .briefing-section { min-width: 0; display: grid; align-content: start; gap: 6px; }

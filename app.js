@@ -201,14 +201,16 @@ function scheduleBriefingInputs() {
   const research = state.research;
   if (!state.previousResearch && research?.benchmark?.id && previousAttempt !== research && state.analytics && state.config) {
     previousAttempt = research;
-    setTimeout(() => {
+    // 첫 화면을 그린 뒤 브라우저가 한가할 때 계산한다.
+    const idle = globalThis.requestIdleCallback || ((task) => setTimeout(task, 50));
+    idle(() => {
       if (state.research !== research) return;
       try {
         const date = state.dashboard.series[research.benchmark.id]?.asOf;
         if (date) state.previousResearch = state.analytics.buildResearch(dashboardBefore(state.dashboard, date), state.config);
       } catch { /* 전일 점수 없이 표시한다. */ }
       if (state.previousResearch) refreshBriefing();
-    }, 50);
+    }, { timeout: 2000 });
   }
   if (!state.etfIntelligence && etfBrief === "idle") {
     etfBrief = "loading";
