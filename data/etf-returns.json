@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-16T01:51:01+09:00",
-  "marketSession": "2026-12-14",
+  "generatedAt": "2026-12-16T02:51:32+09:00",
+  "marketSession": "2026-12-15",
   "asOf": "2026-12-14",
   "windows": {
     "week": {
@@ -1853,1856 +1853,6 @@
   },
   "coverage": 39,
   "alternateDates": {
-    "2026-12-10": {
-      "asOf": "2026-12-10",
-      "windows": {
-        "week": {
-          "start": "2026-12-03",
-          "end": "2026-12-10"
-        },
-        "month": {
-          "start": "2026-11-10",
-          "end": "2026-12-10"
-        },
-        "year": {
-          "start": "2025-12-10",
-          "end": "2026-12-10"
-        },
-        "ytd": {
-          "start": "2025-12-30",
-          "end": "2026-12-10"
-        },
-        "year2026": {
-          "start": "2025-12-30",
-          "end": "2026-12-10"
-        },
-        "inception": {
-          "start": null,
-          "end": "2026-12-10"
-        }
-      },
-      "funds": {
-        "0204S0": {
-          "sourceName": "미래에셋자산운용",
-          "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-06-02",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -6.807161,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 7.416041,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -29.260419,
-              "start": "2026-06-02",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_404"
-        },
-        "0162Y0": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-03-10",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -5.170752,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 10.58168,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -52.781971,
-              "start": "2026-03-10",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "0163Y0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU6",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-03-10",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -6.598389,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 6.650198,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -41.451587,
-              "start": "2026-03-10",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0220B0": {
-          "sourceName": "디에스자산운용",
-          "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-07-14",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -7.077051,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 5.124861,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -25.03729,
-              "start": "2026-07-14",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "0191B0": {
-          "sourceName": "마이다스에셋자산운용",
-          "sourceUrl": "https://midasasset.com/fund/마이다스midas코스닥액티브etf/",
-          "asOf": "2026-12-03",
-          "listingDate": "2026-05-19",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": 20.951905,
-              "start": "2026-11-26",
-              "end": "2026-12-03",
-              "reason": null
-            },
-            "month": {
-              "value": 2.525078,
-              "start": "2026-11-03",
-              "end": "2026-12-03",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-03",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-03",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -28.703217,
-              "start": "2026-05-19",
-              "end": "2026-12-03",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "410870": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=1",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-12-15",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -2.651043,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 8.130874,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -21.42234,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -23.826788,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -23.826788,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -6.853948,
-              "start": "2021-12-15",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "426030": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=2",
-          "asOf": "2026-12-10",
-          "listingDate": "2022-05-11",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -2.789562,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -5.324648,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -3.457934,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 1.612981,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 1.612981,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 245.113155,
-              "start": "2022-05-11",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "426020": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=5",
-          "asOf": "2026-12-10",
-          "listingDate": "2022-05-11",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -2.429191,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -5.547844,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -1.523998,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 0.83568,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 0.83568,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 175.223142,
-              "start": "2022-05-11",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "456600": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=6",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-05-16",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -1.700331,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -5.250618,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 16.675313,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 23.387945,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 23.387945,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 324.698945,
-              "start": "2023-05-16",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "494180": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=8",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-10-29",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -0.403854,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -4.166447,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -10.114381,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -7.590355,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -7.590355,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 22.352857,
-              "start": "2024-10-29",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "485810": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=9",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-07-02",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": 0.154302,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -1.80842,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 13.705201,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 11.240963,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 11.240963,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 24.007132,
-              "start": "2024-07-02",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "385720": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=11",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-05-25",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -3.193731,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 0.174109,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 31.301682,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 27.605053,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 27.605053,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 92.570293,
-              "start": "2021-05-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "441800": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=12",
-          "asOf": "2026-12-10",
-          "listingDate": "2022-09-27",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -0.876304,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 2.553264,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 20.813939,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 17.868229,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 17.868229,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 141.238427,
-              "start": "2022-09-27",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "463050": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=13",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-08-17",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -1.735363,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 9.718185,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -44.088028,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -43.844674,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -43.844674,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 11.179494,
-              "start": "2023-08-17",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "495060": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=15",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-11-04",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -3.219174,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 1.502058,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 37.743437,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 34.8462,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 34.8462,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 119.675253,
-              "start": "2024-11-04",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "404120": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=16",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-10-29",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -2.205811,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 4.053954,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 14.879659,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 16.897167,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 16.897167,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 105.857738,
-              "start": "2021-10-29",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "385710": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=17",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-05-25",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -0.364004,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -1.819197,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -6.360112,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -6.213009,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -6.213009,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -4.481364,
-              "start": "2021-05-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "0043Y0": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=19",
-          "asOf": "2026-12-10",
-          "listingDate": "2025-05-13",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -4.971666,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -10.960905,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -9.969798,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -10.195204,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -10.195204,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 19.668806,
-              "start": "2025-05-13",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "478150": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=20",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-04-23",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": 1.659598,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 1.845036,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -10.704678,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -12.223716,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -12.223716,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 71.319707,
-              "start": "2024-04-23",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "0185L0": {
-          "sourceName": "타임폴리오자산운용",
-          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-05-19",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -3.944946,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 1.128177,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -36.034492,
-              "start": "2026-05-19",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "0219B0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFV4",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-07-14",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -4.09626,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 20.859326,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": 7.719912,
-              "start": "2026-07-14",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "462900": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFJ9",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-08-03",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -3.614263,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 12.165619,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -47.339344,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -46.573661,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -46.573661,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 17.662718,
-              "start": "2023-08-03",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "482030": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM8",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-05-14",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -1.331637,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 8.26913,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -19.528982,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -12.302405,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -12.302405,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -19.916681,
-              "start": "2024-05-14",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0074K0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFR6",
-          "asOf": "2026-12-10",
-          "listingDate": "2025-07-08",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -5.154735,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 8.830801,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 6.609554,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 6.108519,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 6.108519,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 31.245354,
-              "start": "2025-07-08",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0150K0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFT9",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-01-13",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -6.142075,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 0.987198,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -13.257998,
-              "start": "2026-01-13",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0113G0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFS9",
-          "asOf": "2026-12-10",
-          "listingDate": "2025-11-11",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -0.605096,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 0.751095,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 11.11081,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 13.804511,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 13.804511,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 16.583388,
-              "start": "2025-11-11",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "487130": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFN8",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-07-09",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -5.54167,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 5.360866,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 42.791472,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 40.361279,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 40.361279,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 112.021503,
-              "start": "2024-07-09",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "476850": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM2",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-02-27",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -2.620093,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 3.754895,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 26.967196,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 23.292809,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 23.292809,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 75.909877,
-              "start": "2024-02-27",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0020H0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFQ5",
-          "asOf": "2026-12-10",
-          "listingDate": "2025-03-11",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -1.190595,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -4.414924,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -26.105419,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -19.33087,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -19.33087,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 61.323414,
-              "start": "2025-03-11",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "471040": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFL3",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-11-21",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -2.63929,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -5.208027,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -3.829553,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -0.205287,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -0.205287,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 102.471843,
-              "start": "2023-11-21",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0174B0": {
-          "sourceName": "삼성액티브자산운용",
-          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU5",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-04-14",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -4.137182,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -1.918824,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -4.094691,
-              "start": "2026-04-14",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "http_403"
-        },
-        "0243M0": {
-          "sourceName": "디에스자산운용",
-          "sourceUrl": "https://dsetf.com/etf/0243M0",
-          "asOf": "2026-12-10",
-          "listingDate": "2026-10-13",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -5.105534,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 3.91948,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": null,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "ytd": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "year2026": {
-              "value": null,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": "not_listed"
-            },
-            "inception": {
-              "value": -19.037955,
-              "start": "2026-10-13",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "498050": {
-          "sourceName": "NH-Amundi자산운용",
-          "sourceUrl": "https://www.hanaroetf.com/fund/544AEDC931094846",
-          "asOf": "2026-12-10",
-          "listingDate": "2024-11-26",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -2.008928,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 8.785114,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -42.072303,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -40.551282,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -40.551282,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -0.225947,
-              "start": "2024-11-26",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "429980": {
-          "sourceName": "신한자산운용",
-          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
-          "asOf": "2026-12-10",
-          "listingDate": "2022-06-14",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -4.121725,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": -7.950004,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -14.456436,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -11.35569,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -11.35569,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 36.84308,
-              "start": "2022-06-14",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "ConnectionError"
-        },
-        "455860": {
-          "sourceName": "신한자산운용",
-          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-04-25",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": 4.217623,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 11.201711,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -26.942215,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -14.741355,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -14.741355,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -53.268139,
-              "start": "2023-04-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "ConnectionError"
-        },
-        "455850": {
-          "sourceName": "신한자산운용",
-          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-04-25",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -8.0603,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 3.4282,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 7.572085,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 11.600186,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 11.600186,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 93.930327,
-              "start": "2023-04-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "ConnectionError"
-        },
-        "464610": {
-          "sourceName": "신한자산운용",
-          "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
-          "asOf": "2026-12-10",
-          "listingDate": "2023-08-22",
-          "status": "cached",
-          "periods": {
-            "week": {
-              "value": -1.113502,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 1.582983,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": -40.761926,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": -37.261715,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": -37.261715,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": -37.28378,
-              "start": "2023-08-22",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          },
-          "error": "ConnectionError"
-        },
-        "445290": {
-          "sourceName": "삼성자산운용",
-          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
-          "asOf": "2026-12-10",
-          "listingDate": "2022-11-15",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": 0.503678,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 21.634059,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 15.352494,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 12.075399,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 12.075399,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 180.751322,
-              "start": "2022-11-15",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "385510": {
-          "sourceName": "삼성자산운용",
-          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-05-25",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": -5.920664,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 3.03108,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 5.247501,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 11.193884,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 11.193884,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 212.926918,
-              "start": "2021-05-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        },
-        "385520": {
-          "sourceName": "삼성자산운용",
-          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
-          "asOf": "2026-12-10",
-          "listingDate": "2021-05-25",
-          "status": "current",
-          "periods": {
-            "week": {
-              "value": 1.083216,
-              "start": "2026-12-03",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "month": {
-              "value": 15.159068,
-              "start": "2026-11-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year": {
-              "value": 20.542187,
-              "start": "2025-12-10",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "ytd": {
-              "value": 23.64331,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "year2026": {
-              "value": 23.64331,
-              "start": "2025-12-30",
-              "end": "2026-12-10",
-              "reason": null
-            },
-            "inception": {
-              "value": 38.484171,
-              "start": "2021-05-25",
-              "end": "2026-12-10",
-              "reason": null
-            }
-          }
-        }
-      },
-      "coverage": 39
-    },
     "2026-12-11": {
       "asOf": "2026-12-11",
       "windows": {
@@ -5552,6 +3702,1856 @@
         }
       },
       "coverage": 39
+    },
+    "2026-12-15": {
+      "asOf": "2026-12-15",
+      "windows": {
+        "week": {
+          "start": "2026-12-08",
+          "end": "2026-12-15"
+        },
+        "month": {
+          "start": "2026-11-13",
+          "end": "2026-12-15"
+        },
+        "year": {
+          "start": "2025-12-15",
+          "end": "2026-12-15"
+        },
+        "ytd": {
+          "start": "2025-12-30",
+          "end": "2026-12-15"
+        },
+        "year2026": {
+          "start": "2025-12-30",
+          "end": "2026-12-15"
+        },
+        "inception": {
+          "start": null,
+          "end": "2026-12-15"
+        }
+      },
+      "funds": {
+        "0204S0": {
+          "sourceName": "미래에셋자산운용",
+          "sourceUrl": "https://prod.investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR70204S0006",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-06-02",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 4.420871,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -1.893805,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -28.790858,
+              "start": "2026-06-02",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_404"
+        },
+        "0162Y0": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=24",
+          "asOf": "2026-12-15",
+          "listingDate": "2026-03-10",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 3.767738,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": 2.804118,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -51.873298,
+              "start": "2026-03-10",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "0163Y0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU6",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-03-10",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 1.921589,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -6.450493,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -42.792658,
+              "start": "2026-03-10",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0220B0": {
+          "sourceName": "디에스자산운용",
+          "sourceUrl": "https://dsetf.com/etf/0220B0",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-07-14",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": 2.798678,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -10.816856,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -26.120561,
+              "start": "2026-07-14",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        },
+        "0191B0": {
+          "sourceName": "마이다스에셋자산운용",
+          "sourceUrl": "https://midasasset.com/fund/마이다스midas코스닥액티브etf/",
+          "asOf": "2026-12-03",
+          "listingDate": "2026-05-19",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 20.951905,
+              "start": "2026-11-26",
+              "end": "2026-12-03",
+              "reason": null
+            },
+            "month": {
+              "value": 2.525078,
+              "start": "2026-11-03",
+              "end": "2026-12-03",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-03",
+              "end": "2026-12-03",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-03",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-03",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -28.703217,
+              "start": "2026-05-19",
+              "end": "2026-12-03",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "410870": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=1",
+          "asOf": "2026-12-15",
+          "listingDate": "2021-12-15",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 3.137038,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": 11.769703,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -21.958661,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -23.042755,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -23.042755,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": -5.895218,
+              "start": "2021-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "426030": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=2",
+          "asOf": "2026-12-15",
+          "listingDate": "2022-05-11",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -1.154091,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -9.240121,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -2.164063,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -1.085439,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -1.085439,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 235.948378,
+              "start": "2022-05-11",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "426020": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=5",
+          "asOf": "2026-12-15",
+          "listingDate": "2022-05-11",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -1.869753,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -8.392772,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -2.414508,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -1.483101,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -1.483101,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 168.894209,
+              "start": "2022-05-11",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "456600": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=6",
+          "asOf": "2026-12-15",
+          "listingDate": "2023-05-16",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -0.856462,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -8.531605,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 17.862864,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 20.306804,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 20.306804,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 314.093717,
+              "start": "2023-05-16",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "494180": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=8",
+          "asOf": "2026-12-15",
+          "listingDate": "2024-10-29",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 0.544609,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -3.033925,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -10.344848,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -8.343946,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -8.343946,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 21.355082,
+              "start": "2024-10-29",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "485810": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=9",
+          "asOf": "2026-12-15",
+          "listingDate": "2024-07-02",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -2.578228,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -1.91499,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 8.768031,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 8.990625,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 8.990625,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 21.498541,
+              "start": "2024-07-02",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "385720": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=11",
+          "asOf": "2026-12-15",
+          "listingDate": "2021-05-25",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -6.459759,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -7.737192,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 24.959007,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 18.883384,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 18.883384,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 79.40832,
+              "start": "2021-05-25",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "441800": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=12",
+          "asOf": "2026-12-15",
+          "listingDate": "2022-09-27",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -8.648203,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -6.680026,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 12.454698,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 8.148273,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 8.148273,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 121.344797,
+              "start": "2022-09-27",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "463050": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=13",
+          "asOf": "2026-12-15",
+          "listingDate": "2023-08-17",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 2.100612,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": 10.746263,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -42.995081,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -42.712493,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -42.712493,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 13.42105,
+              "start": "2023-08-17",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "495060": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=15",
+          "asOf": "2026-12-15",
+          "listingDate": "2024-11-04",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -7.189972,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -6.949973,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 30.863007,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 25.013459,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 25.013459,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 103.656932,
+              "start": "2024-11-04",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "404120": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=16",
+          "asOf": "2026-12-15",
+          "listingDate": "2021-10-29",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": -4.618575,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -0.487364,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": 10.861952,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": 11.279655,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": 11.279655,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 95.965211,
+              "start": "2021-10-29",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "385710": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=17",
+          "asOf": "2026-12-15",
+          "listingDate": "2021-05-25",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 0.201994,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -0.503698,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -7.988545,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -7.276054,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -7.276054,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": -5.564038,
+              "start": "2021-05-25",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "0043Y0": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=19",
+          "asOf": "2026-12-15",
+          "listingDate": "2025-05-13",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 1.671109,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": -11.524918,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -9.479902,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -9.437828,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -9.437828,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 20.678043,
+              "start": "2025-05-13",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "478150": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=20",
+          "asOf": "2026-12-15",
+          "listingDate": "2024-04-23",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 3.719025,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": 2.553999,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": -11.599878,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "ytd": {
+              "value": -11.623371,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year2026": {
+              "value": -11.623371,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "inception": {
+              "value": 72.491446,
+              "start": "2024-04-23",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "0185L0": {
+          "sourceName": "타임폴리오자산운용",
+          "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
+          "asOf": "2026-12-15",
+          "listingDate": "2026-05-19",
+          "status": "current",
+          "periods": {
+            "week": {
+              "value": 8.031732,
+              "start": "2026-12-08",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "month": {
+              "value": 3.309865,
+              "start": "2026-11-13",
+              "end": "2026-12-15",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-15",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-15",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -33.491153,
+              "start": "2026-05-19",
+              "end": "2026-12-15",
+              "reason": null
+            }
+          }
+        },
+        "0219B0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFV4",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-07-14",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 5.70475,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 14.986371,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": 9.670882,
+              "start": "2026-07-14",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "462900": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFJ9",
+          "asOf": "2026-12-14",
+          "listingDate": "2023-08-03",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 3.553766,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 13.692924,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -45.413517,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -45.256557,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -45.256557,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 20.563423,
+              "start": "2023-08-03",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "482030": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM8",
+          "asOf": "2026-12-14",
+          "listingDate": "2024-05-14",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 3.321672,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 0.597606,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -20.910657,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -14.007503,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -14.007503,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": -21.473735,
+              "start": "2024-05-14",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0074K0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFR6",
+          "asOf": "2026-12-14",
+          "listingDate": "2025-07-08",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 1.49238,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 5.079937,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 5.282097,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 4.384146,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 4.384146,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 29.112481,
+              "start": "2025-07-08",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0150K0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFT9",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-01-13",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 5.024715,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -0.118655,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -12.627664,
+              "start": "2026-01-13",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0113G0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFS9",
+          "asOf": "2026-12-14",
+          "listingDate": "2025-11-11",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -3.75312,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 0.985456,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 6.907733,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 10.970541,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 10.970541,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 13.680217,
+              "start": "2025-11-11",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "487130": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFN8",
+          "asOf": "2026-12-14",
+          "listingDate": "2024-07-09",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -0.316025,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -6.725837,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 36.740449,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 35.246081,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 35.246081,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 104.294785,
+              "start": "2024-07-09",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "476850": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFM2",
+          "asOf": "2026-12-14",
+          "listingDate": "2024-02-27",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -1.729787,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -3.160663,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 20.779577,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 18.240164,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 18.240164,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 68.700938,
+              "start": "2024-02-27",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0020H0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFQ5",
+          "asOf": "2026-12-14",
+          "listingDate": "2025-03-11",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -5.080387,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -7.592937,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -28.599774,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -23.186273,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -23.186273,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 53.613316,
+              "start": "2025-03-11",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "471040": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFL3",
+          "asOf": "2026-12-14",
+          "listingDate": "2023-11-21",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -3.582804,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -9.753313,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -7.86016,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -3.234615,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -3.234615,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 96.325691,
+              "start": "2023-11-21",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0174B0": {
+          "sourceName": "삼성액티브자산운용",
+          "sourceUrl": "https://www.samsungactive.co.kr/etf/view.do?id=2ETFU5",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-04-14",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -3.817975,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -11.524214,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -7.897595,
+              "start": "2026-04-14",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "http_403"
+        },
+        "0243M0": {
+          "sourceName": "디에스자산운용",
+          "sourceUrl": "https://dsetf.com/etf/0243M0",
+          "asOf": "2026-12-14",
+          "listingDate": "2026-10-13",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": -0.695603,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -6.265459,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": null,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "ytd": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "year2026": {
+              "value": null,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": "not_listed"
+            },
+            "inception": {
+              "value": -22.278795,
+              "start": "2026-10-13",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        },
+        "498050": {
+          "sourceName": "NH-Amundi자산운용",
+          "sourceUrl": "https://www.hanaroetf.com/fund/544AEDC931094846",
+          "asOf": "2026-12-14",
+          "listingDate": "2024-11-26",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": 4.934746,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 11.653808,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -38.703765,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -38.776134,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -38.776134,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 2.753322,
+              "start": "2024-11-26",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        },
+        "429980": {
+          "sourceName": "신한자산운용",
+          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210919?tabIndex=3",
+          "asOf": "2026-12-14",
+          "listingDate": "2022-06-14",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -2.284233,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -11.405017,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -15.783279,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -12.52489,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -12.52489,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 35.038147,
+              "start": "2022-06-14",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "ConnectionError"
+        },
+        "455860": {
+          "sourceName": "신한자산운용",
+          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210981?tabIndex=3",
+          "asOf": "2026-12-14",
+          "listingDate": "2023-04-25",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 9.44193,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 6.055944,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -26.709001,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -15.627607,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -15.627607,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": -53.75391,
+              "start": "2023-04-25",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "ConnectionError"
+        },
+        "455850": {
+          "sourceName": "신한자산운용",
+          "sourceUrl": "https://www.soletf.com/ko/fund/etf/210980?tabIndex=3",
+          "asOf": "2026-12-14",
+          "listingDate": "2023-04-25",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": -2.468576,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": -12.490007,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 5.17865,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 5.860075,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 5.860075,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 83.955597,
+              "start": "2023-04-25",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "ConnectionError"
+        },
+        "464610": {
+          "sourceName": "신한자산운용",
+          "sourceUrl": "https://www.soletf.com/ko/fund/etf/211015?tabIndex=3",
+          "asOf": "2026-12-14",
+          "listingDate": "2023-08-22",
+          "status": "cached",
+          "periods": {
+            "week": {
+              "value": 4.964717,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 6.855424,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -39.561792,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": -36.072954,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": -36.072954,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": -36.095438,
+              "start": "2023-08-22",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          },
+          "error": "ConnectionError"
+        },
+        "445290": {
+          "sourceName": "삼성자산운용",
+          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
+          "asOf": "2026-12-14",
+          "listingDate": "2022-11-15",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": 6.900955,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 17.1592,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 10.977887,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 10.461402,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 10.461402,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 176.708226,
+              "start": "2022-11-15",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        },
+        "385510": {
+          "sourceName": "삼성자산운용",
+          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
+          "asOf": "2026-12-14",
+          "listingDate": "2021-05-25",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": 3.373085,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 1.449336,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": -0.094319,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 10.314766,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 10.314766,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 210.452864,
+              "start": "2021-05-25",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        },
+        "385520": {
+          "sourceName": "삼성자산운용",
+          "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
+          "asOf": "2026-12-14",
+          "listingDate": "2021-05-25",
+          "status": "delayed",
+          "periods": {
+            "week": {
+              "value": 6.645146,
+              "start": "2026-12-07",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "month": {
+              "value": 7.367578,
+              "start": "2026-11-13",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year": {
+              "value": 19.494413,
+              "start": "2025-12-12",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "ytd": {
+              "value": 22.238318,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "year2026": {
+              "value": 22.238318,
+              "start": "2025-12-30",
+              "end": "2026-12-14",
+              "reason": null
+            },
+            "inception": {
+              "value": 36.910539,
+              "start": "2021-05-25",
+              "end": "2026-12-14",
+              "reason": null
+            }
+          }
+        }
+      },
+      "coverage": 16
     }
   }
 }
