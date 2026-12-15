@@ -9,10 +9,16 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def open_view(page, label):
+    """The ETF tab opens on the daily signal view; rankings and overlap live in its sub-views."""
+    page.locator(".ei-nav button", has_text=label).click()
+
+
 def check(page, url, root):
     funds = json.loads((root / "data/etf-changes.json").read_bytes())["etfs"]
     returns = json.loads((root / "data/etf-returns.json").read_bytes())
     page.goto(url + "/#etf", wait_until="networkidle")
+    open_view(page, "ETF 성과")
     grid = page.locator(".ep-table")
     rows = grid.locator(":scope > tbody > tr")
     expect(rows).to_have_count(len(funds))
@@ -36,7 +42,8 @@ def check(page, url, root):
         for ascending in (False, True):
             column.get_by_role("button").click()
             expect(column).to_have_attribute("aria-sort", "ascending" if ascending else "descending")
-            names = rows.locator(".etf-holdings-trigger").all_text_contents()
+            # The trigger also lists ticker · issuer · sector beneath the name.
+            names = rows.locator(".etf-holdings-trigger > span").all_text_contents()
             values = [expected[name] for name in names[:len(expected)]]
             assert values == sorted(expected.values(), reverse=not ascending), (key, ascending)
     for snapshot in [*returns["alternateDates"].values(), returns]:
@@ -52,15 +59,18 @@ def check(page, url, root):
     expect(popup.locator("tbody tr")).to_have_count(len(f["latest"]["holdings"]))
     page.keyboard.press("Escape")
     expect(popup).to_have_count(0)
-    expect(page.get_by_role("heading", name="신규 · 비중 확대", exact=True)).to_be_attached()
+    open_view(page, "오늘의 핵심")
+    page.get_by_text("전체 일별 편입·편출과 필터 보기", exact=True).click()
+    expect(page.get_by_role("heading", name="신규 · 비중 확대", exact=True)).to_be_visible()
     check_overlap(page, root)
 
 
 def check_overlap(page, root):
     periods = json.loads((root / "data/etf-overlap.json").read_bytes())["periods"]
-    page.get_by_role("button", name="운용사 공통 조정", exact=True).click()
+    open_view(page, "운용사 컨센서스")
+    page.get_by_text("기존 운용사 공통 조정 상세와 ETF 필터 열기", exact=True).click()
     section = page.locator(".etf-overlap")
-    expect(section.get_by_role("heading", level=3)).to_be_focused()
+    expect(section.get_by_role("heading", level=3)).to_be_visible()
     for key, label in (("day", "하루"), ("week", "1주일"), ("month", "1달")):
         section.get_by_role("button", name=label, exact=True).click()
         expect(section.locator(".overlap-count")).to_contain_text(f"공통 종목 {len(periods[key]['items'])}개")

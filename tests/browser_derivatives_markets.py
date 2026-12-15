@@ -45,6 +45,19 @@ def check(page, url, records):
     assert not errors, errors
 
 
+def open_view(page, label):
+    """The ETF tab opens on the daily signal view; rankings and overlap live in its sub-views."""
+    page.locator(".ei-nav button", has_text=label).click()
+
+
+def open_overlap(page):
+    """The issuer overlap panel sits in a collapsed section of the consensus view."""
+    open_view(page, "운용사 컨센서스")
+    summary = page.get_by_text("기존 운용사 공통 조정 상세와 ETF 필터 열기", exact=True)
+    if not summary.evaluate("node => node.parentElement.open"):
+        summary.click()
+
+
 def check_hourly_etf_and_status(page, url, root):
     files = ["etf-changes.json", "etf-returns.json", "etf-overlap.json"]
     reads = []
@@ -53,8 +66,10 @@ def check_hourly_etf_and_status(page, url, root):
     versions = {"market": "a" * 64, "etf": "b" * 64, "us": "c" * 64}
     page.route("**/data/publication.json", lambda route: route.fulfill(json=versions))
     page.goto(url + "/#etf", wait_until="networkidle")
+    open_view(page, "ETF 성과")
     query = page.get_by_role("searchbox", name="순위에서 ETF 검색")
     query.fill("TIME")
+    open_overlap(page)
     month = page.locator(".etf-overlap").get_by_role("button", name="1달", exact=True)
     month.click()
     portfolio = json.loads((root / "data/etf-changes.json").read_bytes())
@@ -62,16 +77,20 @@ def check_hourly_etf_and_status(page, url, root):
     page.route("**/data/etf-changes.json", lambda route: route.fulfill(json=portfolio))
     versions["etf"] = "d" * 64
     page.clock.fast_forward(2 * 60000)
-    expect(page.locator(".etf-overview .card-head")).to_contain_text("2025. 03. 01.")
-    expect(query).to_have_value("TIME")
+    # The refreshed artifact re-renders the open sub-view; user choices in every sub-view survive.
     expect(month).to_have_attribute("aria-pressed", "true")
+    open_view(page, "오늘의 핵심")
+    expect(page.locator(".etf-overview .card-head")).to_contain_text("2025. 03. 01.")
+    open_view(page, "ETF 성과")
+    expect(query).to_have_value("TIME")
     assert all(reads.count(name) >= 2 for name in files)
     page.get_by_role("tab", name="백테스트").click()
     page.get_by_role("button", name="데이터 상태", exact=True).click()
     where = page.get_by_role("searchbox", name="지표 검색")
     where.fill("코스피")
     availability = {"schemaVersion": 1, "status": "missing", "message": "fixture: refreshed availability"}
-    page.route("**/data/intraday-status.json", lambda route: route.fulfill(json=availability))
+    # Market files are requested with a ?v=<publication version> query.
+    page.route("**/data/intraday-status.json*", lambda route: route.fulfill(json=availability))
     page.clock.fast_forward(61 * 60000)
     expect(page.get_by_role("dialog")).to_contain_text(availability["message"])
     expect(where).to_have_value("코스피")
@@ -81,6 +100,7 @@ def check_hourly_etf_and_status(page, url, root):
     page.wait_for_load_state("networkidle")
     assert reads.count(files[0]) == before + 1
     expect(query).to_have_value("TIME")
+    open_overlap(page)
     expect(month).to_have_attribute("aria-pressed", "true")
 
 
