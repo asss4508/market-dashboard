@@ -84,9 +84,31 @@ def verify():
             assert 0 <= w['above'] <= w['eligible'] <= row['covered']
             assert w['ready'] or not w['eligible']
             assert math.isclose(w['pct'], 100*w['above']/w['eligible']) if w['eligible'] else w['pct'] is None
+    verify_breadth_history(ROOT / 'data/breadth-history.json')
     verify_etf_research(etfs['etfs'])
     return {'registeredSeries': len(dashboard['series']), 'availableSeries': sum(bool(s['points']) for s in dashboard['series'].values()), 'observations': count, 'funds': len(etfs['etfs']), 'comparableFunds': comparable, 'weeklyReturnFunds': ranked,
             'overlapSecurities': {key: len(period['items']) for key, period in overlap['periods'].items()}}
+
+
+def verify_breadth_history(path):
+    """The reconstructed breadth is optional, but when published it must be internally consistent."""
+    if not path.exists():
+        return
+    history = json.loads(path.read_bytes())
+    assert history['schemaVersion'] == 1 and history['method'] == 'reconstruction', 'breadth history kind'
+    columns = history['columns']
+    assert columns[:8] == ['date', 'total', 'up', 'down', 'flat', 'upPct', 'high52', 'low52'], 'breadth history columns'
+    rows = [dict(zip(columns, row)) for row in history['rows']]
+    dates = [row['date'] for row in rows]
+    assert dates and dates == sorted(set(dates)), 'breadth history dates'
+    assert (dates[0], dates[-1]) == (history['coverage']['from'], history['coverage']['to']), 'breadth history coverage'
+    for row in rows:
+        assert row['total'] == row['up'] + row['down'] + row['flat'] > 0, f"{row['date']}: breadth counts"
+        assert math.isclose(row['upPct'], 100 * row['up'] / row['total'], abs_tol=0.01), f"{row['date']}: up share"
+        for key in ('high52', 'low52'):
+            assert row[key] is None or 0 <= row[key] <= row['total'], f"{row['date']}: {key}"
+        for key in columns[8:]:
+            assert row[key] is None or 0 <= row[key] <= 100, f"{row['date']}: {key}"
 
 
 def verify_etf_research(funds):

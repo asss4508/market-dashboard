@@ -1,4 +1,4 @@
-import { badge, byId, create, direction, empty, koreaDate, quantity, signed, sourceLink, sparkline, timestamp, toDay, valid } from "./ui/dom.mjs";
+import { badge, byId, create, direction, empty, format, koreaDate, quantity, signed, sourceLink, sparkline, timestamp, toDay, valid } from "./ui/dom.mjs";
 import { chartCard, clearSharedDate, destroyPlots } from "./ui/charts.mjs";
 import { renderEtf } from "./ui/etf.mjs";
 import { marketAveragePanel } from "./ui/breadth-ma.mjs";
@@ -10,6 +10,7 @@ import { personalFlows } from "./ui/personal-flows.mjs";
 import { CREDIT, FLOWS, FX, HEADLINES, PAGES, SCORE_LABELS, comparisonLabel, fetchData, flowLine, loadOriginalData, selectFlow, selectIndex, withPersonalHistory } from "./ui/market.mjs";
 import { buildBriefing, dashboardBefore, etfHighlights, renderBriefing } from "./ui/briefing.mjs";
 import { yearOverYear } from "./ui/money.mjs";
+import { averagePoints, historyPoints, rollingMean, spliceRebuilt } from "./ui/breadth-history.mjs";
 import { renderBacktest, renderConclusion, renderContributors, renderCorrelations, renderMetrics, renderScores, renderSeriesTable, renderStatus } from "./ui/research-view.mjs";
 
 const presets = { "1M": 1, "3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, ALL: null };
@@ -17,7 +18,7 @@ const emptyDashboard = { schemaVersion: 1, generatedAt: null, series: {}, catalo
 const state = {
   page: "overview", preset: "1Y", range: null, bounds: null, indexed: false,
   dashboard: emptyDashboard, etf: null, etfReturns: null, etfOverlap: null, intraday: null, research: null, analytics: null,
-  previousResearch: null, config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
+  previousResearch: null, breadthHistory: null, breadthAverages: null, config: null, errors: [], etfError: null, etfReturnsError: null, busy: true, flowWindow: 20,
 };
 const liquidityBalances = [
   { key: "liquidity-cma", title: "CMA 계좌잔고", ids: ["cma"], subtitle: "일별 · 개인과 기관의 CMA 잔고 합계 · 조원" },
@@ -301,6 +302,86 @@ function liquidity() {
   ];
 }
 
+const REBUILT_FIELDS = { breadth_up: "up", breadth_down: "down", breadth_flat: "flat", breadth_up_pct: "upPct",
+  breadth_high52: "high52", breadth_low52: "low52" };
+const rebuiltSource = { name: "재계산 · 현재 상장 종목 기준", url: "https://aikstockdata.com/datasets" };
+
+// 공표 집계가 시작되기 전 구간은 종목별 종가 재계산 값으로 잇는다(화면 표시용, 점수·백테스트 제외).
+let breadthHistoryLoading = false;
+async function loadBreadthHistory() {
+  if (state.breadthHistory !== null || breadthHistoryLoading) return;
+  breadthHistoryLoading = true;
+  const [history, averages] = await Promise.all([
+    fetchData("data/breadth-history.json", data => data?.schemaVersion === 1 && Array.isArray(data.columns) && Array.isArray(data.rows)),
+    fetchData(publicFile("breadth-averages", publication?.market), data => data?.schemaVersion === 1 && Array.isArray(data.rows)),
+  ]);
+  breadthHistoryLoading = false;
+  state.breadthHistory = history.value || false;
+  state.breadthAverages = averages.value;
+  if (state.page === "breadth" && !state.busy) refreshCurrentView();
+}
+
+function breadthLines(ids) {
+  return ids.map((id, index) => {
+    const published = findSeries(id);
+    const line = spliceRebuilt(published, historyPoints(state.breadthHistory, REBUILT_FIELDS[id]), { rebuilt: rebuiltSource });
+    return { ...line, id, label: published?.label || id, color: index + 1 };
+  });
+}
+
+function rebuiltFootnote(lines) {
+  const until = lines.map(line => line.rebuiltUntil).filter(Boolean).sort().at(-1);
+  return until ? until + "까지는 종목별 종가 재계산(현재 상장 종목 기준), 이후는 공표 값입니다. 날짜별 출처는 차트에서 확인할 수 있습니다." : null;
+}
+
+function breadthChart(key, title, ids, options = {}) {
+  if (!state.breadthHistory) return chart(spec(key, title, ids, options));
+  const lines = breadthLines(ids);
+  const footnote = [options.footnote, rebuiltFootnote(lines)].filter(Boolean).join(" · ");
+  // 촘촘한 일별 비율 위에 거래일 평균선을 겹쳐 장기 추세를 읽게 한다.
+  if (options.smooth) {
+    lines[0] = { ...lines[0], muted: true };
+    lines.push({ id: ids[0] + "_mean" + options.smooth, label: options.smooth + "거래일 평균", unit: lines[0].unit, emphasis: true,
+      frequency: lines[0].frequency, color: 2, points: rollingMean(lines[0].points, options.smooth),
+      source: { name: "위 일별 값의 " + options.smooth + "거래일 단순 평균" } });
+  }
+  return chart({ key, title, lines, ...options, footnote });
+}
+
+function averageLines() {
+  const computed = { name: "공개 일별 종가로 계산 · 한국주식데이터", url: "https://aikstockdata.com/downloads" };
+  return [20, 60, 120, 200].map((window, index) => {
+    const own = { id: "above_ma" + window + "_long", label: window + "일선 상회", unit: "%", frequency: "daily",
+      points: averagePoints(state.breadthAverages, window), source: computed };
+    return { ...spliceRebuilt(own, historyPoints(state.breadthHistory, "ma" + window), { rebuilt: rebuiltSource }), color: index + 1 };
+  });
+}
+
+function rebuiltNotice(publishedFrom) {
+  const history = state.breadthHistory;
+  const at = history.columns.indexOf("total");
+  const first = history.rows[0], last = history.rows.at(-1);
+  const checks = history.validation || {};
+  const gap = (key, unit) => checks[key] ? format(checks[key].meanAbsGap, 2) + unit : "N/A";
+  const wide = create("button", { type: "button", className: "button", text: "5년 추이 보기", "data-action": "breadth-five-years" });
+  wide.addEventListener("click", () => {
+    selectRange("5Y");
+    // 다시 그린 뒤에도 키보드 위치를 같은 버튼에 둔다.
+    byId("view").querySelector("[data-action=breadth-five-years]")?.focus({ preventScroll: true });
+  });
+  return create("article", { className: "card card-pad span-12" },
+    create("div", { className: "card-head" },
+      create("div", {}, create("h3", { text: "장기 추이 · 재계산 포함" }),
+        create("p", { className: "meta", text: first[0] + " ~ " + last[0] + " · " + format(history.rows.length, 0) + "거래일" })),
+      create("div", { className: "action-row" }, wide)),
+    create("p", { text: (publishedFrom ? publishedFrom + " 이전" : "공표 집계가 없는") + " 구간은 한국주식데이터의 종목별 일별 종가로 다시 계산한 값입니다. "
+      + "현재 상장 종목 기준이라 과거로 갈수록 상장폐지·합병된 종목이 빠집니다(집계 종목 " + format(first[at], 0) + "개 → " + format(last[at], 0) + "개). "
+      + "그만큼 과거의 하락 종목과 52주 신저가는 적게, 상승 비율은 높게 잡힐 수 있습니다." }),
+    create("p", { className: "meta", text: "공표 집계와 겹치는 " + (checks.up?.sessions || 0) + "거래일의 평균 차이 · 상승 비율 " + gap("upPct", "%p")
+      + " · 상승 종목 " + gap("up", "개") + " · 52주 신고가 " + gap("high52", "개") + " · 52주 신저가 " + gap("low52", "개")
+      + ". 52주 기록은 공표 집계와 맞춰 국내 보통주(우선주·스팩·리츠·외국 기업 제외)로 셉니다. 화면 표시용이며 시장 점수와 백테스트에는 쓰지 않습니다." }));
+}
+
 function breadth() {
   const counts = ["breadth_up", "breadth_down", "breadth_flat"];
   const extremes = ["breadth_high52", "breadth_low52"];
@@ -312,11 +393,16 @@ function breadth() {
   const sessions = (findSeries("kospi_ecos")?.points || []).map(p => p.date).filter(day => kosdaqDates.has(day));
   const source = "한국주식데이터 집계 · 원천 금융위원회 공공데이터포털";
   const available = ids => ids.filter(id => findSeries(id)?.points?.length);
-  const pending = [...average, ...indices].filter(id => !available([id]).length);
+  const rebuilt = Boolean(state.breadthHistory);
+  const pending = [...(rebuilt ? [] : average), ...indices].filter(id => !available([id]).length);
   return [
-    chart(spec("breadth-advance", "상승·하락·보합 종목 수", counts, { subtitle: scope, span: "span-12", allowIndexed: false, footnote: source })),
-    chart(spec("breadth-share", "상승 종목 비율", ["breadth_up_pct"], { subtitle: "보합을 포함한 집계 종목 중 상승한 비율", allowIndexed: false })),
-    chart(spec("breadth-high-low", "52주 신고가·신저가", extremes, { subtitle: "종가 기준 · 당일 체결 및 200거래일 이상 이력 보유 종목", allowIndexed: false })),
+    rebuilt && rebuiltNotice(findSeries("breadth_total")?.points?.[0]?.date),
+    breadthChart("breadth-advance", "상승·하락·보합 종목 수", counts, { subtitle: scope, span: "span-12", allowIndexed: false, footnote: source }),
+    breadthChart("breadth-share", "상승 종목 비율", ["breadth_up_pct"], { subtitle: "보합을 포함한 집계 종목 중 상승한 비율", allowIndexed: false, smooth: 20 }),
+    breadthChart("breadth-high-low", "52주 신고가·신저가", extremes, { subtitle: "종가 기준 · 당일 체결 및 200거래일 이상 이력 보유 종목", allowIndexed: false }),
+    rebuilt && chart({ key: "breadth-ma-long", title: "이동평균 상회 비율", lines: averageLines(), span: "span-12", allowIndexed: false,
+      subtitle: "코스피·코스닥 · 당일 종가가 각 기간 이동평균보다 높은 종목 비율",
+      footnote: "재계산 구간 이후는 아래 표와 같은 공개 일별 종가 계산값이며, 계산에 필요한 거래일이 쌓이면 이어집니다." }),
     marketAveragePanel(sessions, publication?.market || state.dashboard.generatedAt),
     available(average).length > 0 && chart(spec("breadth-ma", "이동평균 상회 비율", available(average))),
     available(indices).length > 0 && chart(spec("breadth-index", "동일가중·규모별 지수", available(indices))),
@@ -897,6 +983,7 @@ function selectPage(page, changeUrl) {
   const previousPage = state.page;
   state.page = Object.hasOwn(PAGES, page) ? page : "overview";
   if (state.page === "us-derivatives") void loadUs();
+  if (state.page === "breadth") void loadBreadthHistory();
   if (!state.busy && previousPage !== state.page && [previousPage, state.page].includes("us-derivatives")) updateRangeBounds();
   if (state.page === "flows" || state.page === "charts") void personal.refresh();
   if (state.page === "derivatives") void refreshPersonalKrx();
