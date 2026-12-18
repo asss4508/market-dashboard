@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-19T05:23:26+09:00",
+  "generatedAt": "2026-12-19T06:24:32+09:00",
   "marketSession": "2026-12-18",
   "asOf": "2026-12-17",
   "windows": {
@@ -1575,7 +1575,7 @@
           "reason": null
         }
       },
-      "error": "ConnectionError"
+      "error": "ConnectTimeout"
     },
     "455860": {
       "sourceName": "신한자산운용",
@@ -1621,7 +1621,7 @@
           "reason": null
         }
       },
-      "error": "ConnectionError"
+      "error": "ConnectTimeout"
     },
     "455850": {
       "sourceName": "신한자산운용",
@@ -1667,7 +1667,7 @@
           "reason": null
         }
       },
-      "error": "ConnectionError"
+      "error": "ConnectTimeout"
     },
     "464610": {
       "sourceName": "신한자산운용",
@@ -1713,7 +1713,7 @@
           "reason": null
         }
       },
-      "error": "ConnectionError"
+      "error": "ConnectTimeout"
     },
     "445290": {
       "sourceName": "삼성자산운용",
@@ -3425,7 +3425,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "455860": {
           "sourceName": "신한자산운용",
@@ -3471,7 +3471,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "455850": {
           "sourceName": "신한자산운용",
@@ -3517,7 +3517,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "464610": {
           "sourceName": "신한자산운용",
@@ -3563,7 +3563,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "445290": {
           "sourceName": "삼성자산운용",
@@ -3872,44 +3872,44 @@
         "0220B0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-17",
+          "asOf": "2026-12-18",
           "listingDate": "2026-07-14",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": 6.571598,
-              "start": "2026-12-10",
-              "end": "2026-12-17",
+              "value": 12.094604,
+              "start": "2026-12-11",
+              "end": "2026-12-18",
               "reason": null
             },
             "month": {
-              "value": 11.156601,
-              "start": "2026-11-17",
-              "end": "2026-12-17",
+              "value": 7.622621,
+              "start": "2026-11-18",
+              "end": "2026-12-18",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-17",
-              "end": "2026-12-17",
+              "start": "2025-12-18",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -20.111042,
+              "value": -19.984405,
               "start": "2026-07-14",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": null
             }
           }
@@ -5144,44 +5144,44 @@
         "0243M0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0243M0",
-          "asOf": "2026-12-17",
+          "asOf": "2026-12-18",
           "listingDate": "2026-10-13",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": 2.684485,
-              "start": "2026-12-10",
-              "end": "2026-12-17",
+              "value": 8.664425,
+              "start": "2026-12-11",
+              "end": "2026-12-18",
               "reason": null
             },
             "month": {
-              "value": 12.749857,
-              "start": "2026-11-17",
-              "end": "2026-12-17",
+              "value": 9.814026,
+              "start": "2026-11-18",
+              "end": "2026-12-18",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-17",
-              "end": "2026-12-17",
+              "start": "2025-12-18",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -16.86454,
+              "value": -17.093855,
               "start": "2026-10-13",
-              "end": "2026-12-17",
+              "end": "2026-12-18",
               "reason": null
             }
           }
@@ -5275,7 +5275,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "455860": {
           "sourceName": "신한자산운용",
@@ -5321,7 +5321,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "455850": {
           "sourceName": "신한자산운용",
@@ -5367,7 +5367,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "464610": {
           "sourceName": "신한자산운용",
@@ -5413,7 +5413,7 @@
               "reason": null
             }
           },
-          "error": "ConnectionError"
+          "error": "ConnectTimeout"
         },
         "445290": {
           "sourceName": "삼성자산운용",
@@ -5551,7 +5551,7 @@
           }
         }
       },
-      "coverage": 16
+      "coverage": 18
     }
   }
 }
