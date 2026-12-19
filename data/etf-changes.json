@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T07:36:29+09:00",
+  "generatedAt": "2026-12-20T08:40:58+09:00",
   "etfs": [
     {
       "id": "tiger",
@@ -45377,26 +45377,26 @@
     },
     {
       "id": "kodex445290",
-      "code": "invalid_json",
+      "code": "http_error",
       "stage": "source",
       "date": "2026-12-18",
-      "httpStatus": null,
+      "httpStatus": 502,
       "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
     },
     {
       "id": "kodex385510",
-      "code": "invalid_json",
+      "code": "http_error",
       "stage": "source",
       "date": "2026-12-18",
-      "httpStatus": null,
+      "httpStatus": 502,
       "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
     },
     {
       "id": "kodex385520",
-      "code": "invalid_json",
+      "code": "http_error",
       "stage": "source",
       "date": "2026-12-18",
-      "httpStatus": null,
+      "httpStatus": 502,
       "message": "해당 날짜의 공개 구성종목을 확인할 수 없어 검증된 자료를 유지합니다."
     }
   ]
