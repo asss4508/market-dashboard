@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-24T06:31:18+09:00",
+  "generatedAt": "2026-12-24T07:36:58+09:00",
   "marketSession": "2026-12-23",
   "asOf": "2026-12-22",
   "windows": {
@@ -258,7 +258,7 @@
           "reason": null
         }
       },
-      "error": "http_403"
+      "error": "ReadTimeout"
     },
     "410870": {
       "sourceName": "타임폴리오자산운용",
@@ -2108,7 +2108,7 @@
               "reason": null
             }
           },
-          "error": "http_403"
+          "error": "ReadTimeout"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
@@ -3958,7 +3958,7 @@
               "reason": null
             }
           },
-          "error": "http_403"
+          "error": "ReadTimeout"
         },
         "410870": {
           "sourceName": "타임폴리오자산운용",
@@ -5418,44 +5418,44 @@
         "445290": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-23",
           "listingDate": "2022-11-15",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -1.319545,
-              "start": "2026-12-15",
-              "end": "2026-12-22",
+              "value": 1.829992,
+              "start": "2026-12-16",
+              "end": "2026-12-23",
               "reason": null
             },
             "month": {
-              "value": 23.010242,
-              "start": "2026-11-20",
-              "end": "2026-12-22",
+              "value": 24.416364,
+              "start": "2026-11-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "year": {
-              "value": 12.281419,
-              "start": "2025-12-22",
-              "end": "2026-12-22",
+              "value": 11.748006,
+              "start": "2025-12-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "ytd": {
-              "value": 11.137857,
+              "value": 10.352571,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "year2026": {
-              "value": 11.137857,
+              "value": 10.352571,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "inception": {
-              "value": 178.402759,
+              "value": 176.435602,
               "start": "2022-11-15",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             }
           }
@@ -5463,44 +5463,44 @@
         "385510": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-23",
           "listingDate": "2021-05-25",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -0.510698,
-              "start": "2026-12-15",
-              "end": "2026-12-22",
+              "value": -1.373351,
+              "start": "2026-12-16",
+              "end": "2026-12-23",
               "reason": null
             },
             "month": {
-              "value": 15.690695,
-              "start": "2026-11-20",
-              "end": "2026-12-22",
+              "value": 18.912616,
+              "start": "2026-11-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "year": {
-              "value": 4.868414,
-              "start": "2025-12-22",
-              "end": "2026-12-22",
+              "value": 6.513451,
+              "start": "2025-12-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "ytd": {
-              "value": 9.566849,
+              "value": 9.648541,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "year2026": {
-              "value": 9.566849,
+              "value": 9.648541,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "inception": {
-              "value": 208.348043,
+              "value": 208.577944,
               "start": "2021-05-25",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             }
           }
@@ -5508,50 +5508,50 @@
         "385520": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
-          "asOf": "2026-12-22",
+          "asOf": "2026-12-23",
           "listingDate": "2021-05-25",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": 2.997163,
-              "start": "2026-12-15",
-              "end": "2026-12-22",
+              "value": 2.77164,
+              "start": "2026-12-16",
+              "end": "2026-12-23",
               "reason": null
             },
             "month": {
-              "value": 20.644985,
-              "start": "2026-11-20",
-              "end": "2026-12-22",
+              "value": 23.011942,
+              "start": "2026-11-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "year": {
-              "value": 26.50529,
-              "start": "2025-12-22",
-              "end": "2026-12-22",
+              "value": 28.425632,
+              "start": "2025-12-23",
+              "end": "2026-12-23",
               "reason": null
             },
             "ytd": {
-              "value": 26.345898,
+              "value": 26.462944,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "year2026": {
-              "value": 26.345898,
+              "value": 26.462944,
               "start": "2025-12-30",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             },
             "inception": {
-              "value": 41.511151,
+              "value": 41.642246,
               "start": "2021-05-25",
-              "end": "2026-12-22",
+              "end": "2026-12-23",
               "reason": null
             }
           }
         }
       },
-      "coverage": 18
+      "coverage": 21
     }
   }
 }
