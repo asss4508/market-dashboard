@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-26T07:01:14+09:00",
+  "generatedAt": "2026-12-26T07:57:56+09:00",
   "marketSession": "2026-12-24",
   "asOf": "2026-12-23",
   "windows": {
@@ -895,7 +895,7 @@
       "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
       "asOf": "2026-12-23",
       "listingDate": "2026-05-19",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
           "value": 4.719006,
@@ -933,8 +933,7 @@
           "end": "2026-12-23",
           "reason": null
         }
-      },
-      "error": "http_502"
+      }
     },
     "0219B0": {
       "sourceName": "삼성액티브자산운용",
@@ -2746,7 +2745,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
           "asOf": "2026-12-22",
           "listingDate": "2026-05-19",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 5.682703,
@@ -2784,8 +2783,7 @@
               "end": "2026-12-22",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "0219B0": {
           "sourceName": "삼성액티브자산운용",
@@ -4597,7 +4595,7 @@
           "sourceUrl": "https://timeetf.co.kr/m11_view.php?idx=25",
           "asOf": "2026-12-24",
           "listingDate": "2026-05-19",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 2.548262,
@@ -4635,8 +4633,7 @@
               "end": "2026-12-24",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "0219B0": {
           "sourceName": "삼성액티브자산운용",
