@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-28T08:05:17+09:00",
+  "generatedAt": "2026-12-28T08:56:57+09:00",
   "marketSession": "2026-12-24",
   "asOf": "2026-12-23",
   "windows": {
@@ -1575,7 +1575,7 @@
           "reason": null
         }
       },
-      "error": "ConnectTimeout"
+      "error": "ConnectionError"
     },
     "455860": {
       "sourceName": "신한자산운용",
@@ -1621,7 +1621,7 @@
           "reason": null
         }
       },
-      "error": "ConnectTimeout"
+      "error": "ConnectionError"
     },
     "455850": {
       "sourceName": "신한자산운용",
@@ -1667,7 +1667,7 @@
           "reason": null
         }
       },
-      "error": "ConnectTimeout"
+      "error": "ConnectionError"
     },
     "464610": {
       "sourceName": "신한자산운용",
@@ -1713,7 +1713,7 @@
           "reason": null
         }
       },
-      "error": "ConnectTimeout"
+      "error": "ConnectionError"
     },
     "445290": {
       "sourceName": "삼성자산운용",
@@ -3425,7 +3425,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "455860": {
           "sourceName": "신한자산운용",
@@ -3471,7 +3471,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "455850": {
           "sourceName": "신한자산운용",
@@ -3517,7 +3517,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "464610": {
           "sourceName": "신한자산운용",
@@ -3563,7 +3563,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "445290": {
           "sourceName": "삼성자산운용",
@@ -3786,13 +3786,13 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -2.631622,
+              "value": -2.639484,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 11.623086,
+              "value": 11.614072,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
@@ -3816,7 +3816,7 @@
               "reason": "not_listed"
             },
             "inception": {
-              "value": -51.232895,
+              "value": -51.236833,
               "start": "2026-03-10",
               "end": "2026-12-24",
               "reason": null
@@ -3968,37 +3968,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 0.284326,
+              "value": 0.275574,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": -0.05375,
+              "value": -0.062473,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -26.398613,
+              "value": -26.405037,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -26.526105,
+              "value": -26.532517,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -26.526105,
+              "value": -26.532517,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": -10.154724,
+              "value": -10.162565,
               "start": "2021-12-15",
               "end": "2026-12-24",
               "reason": null
@@ -4013,37 +4013,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 7.468886,
+              "value": 7.312771,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 8.698818,
+              "value": 8.540916,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 7.117278,
+              "value": 6.961674,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 9.861831,
+              "value": 9.70224,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 9.861831,
+              "value": 9.70224,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 273.129129,
+              "value": 272.587102,
               "start": "2022-05-11",
               "end": "2026-12-24",
               "reason": null
@@ -4058,37 +4058,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 5.879454,
+              "value": 5.731159,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 2.135273,
+              "value": 1.992222,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 3.102899,
+              "value": 2.958493,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 4.546702,
+              "value": 4.400273,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 4.546702,
+              "value": 4.400273,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 185.352085,
+              "value": 184.95242,
               "start": "2022-05-11",
               "end": "2026-12-24",
               "reason": null
@@ -4103,37 +4103,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 4.946698,
+              "value": 4.804264,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 8.143545,
+              "value": 7.996773,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 28.07944,
+              "value": 27.90561,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 29.964474,
+              "value": 29.788086,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 29.964474,
+              "value": 29.788086,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 347.335233,
+              "value": 346.728108,
               "start": "2023-05-16",
               "end": "2026-12-24",
               "reason": null
@@ -4148,37 +4148,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 4.004447,
+              "value": 3.857118,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 3.440858,
+              "value": 3.294328,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -6.846375,
+              "value": -6.978333,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -5.447317,
+              "value": -5.581257,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -5.447317,
+              "value": -5.581257,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 25.190297,
+              "value": 25.012957,
               "start": "2024-10-29",
               "end": "2026-12-24",
               "reason": null
@@ -4193,37 +4193,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 1.642524,
+              "value": 1.496017,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 3.009986,
+              "value": 2.861507,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 11.202775,
+              "value": 11.042487,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 10.769277,
+              "value": 10.609614,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 10.769277,
+              "value": 10.609614,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 23.481313,
+              "value": 23.303327,
               "start": "2024-07-02",
               "end": "2026-12-24",
               "reason": null
@@ -4238,37 +4238,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 1.827191,
+              "value": 1.819325,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 2.856188,
+              "value": 2.848242,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 31.204564,
+              "value": 31.194429,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 24.601088,
+              "value": 24.591462,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 24.601088,
+              "value": 24.591462,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 88.036974,
+              "value": 88.022448,
               "start": "2021-05-25",
               "end": "2026-12-24",
               "reason": null
@@ -4283,37 +4283,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 4.60268,
+              "value": 4.594788,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 4.499176,
+              "value": 4.491291,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 17.107804,
+              "value": 17.098967,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 15.778593,
+              "value": 15.769857,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 15.778593,
+              "value": 15.769857,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 136.961613,
+              "value": 136.943733,
               "start": "2022-09-27",
               "end": "2026-12-24",
               "reason": null
@@ -4328,37 +4328,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -1.693182,
+              "value": -1.70081,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 10.099529,
+              "value": 10.090985,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -41.992281,
+              "value": -41.996782,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -44.561838,
+              "value": -44.56614,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -44.561838,
+              "value": -44.56614,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 9.759612,
+              "value": 9.751095,
               "start": "2023-08-17",
               "end": "2026-12-24",
               "reason": null
@@ -4373,37 +4373,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 3.205896,
+              "value": 3.197088,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 3.172759,
+              "value": 3.163954,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 38.452469,
+              "value": 38.440653,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 32.307898,
+              "value": 32.296606,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 32.307898,
+              "value": 32.296606,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 115.540155,
+              "value": 115.52176,
               "start": "2024-11-04",
               "end": "2026-12-24",
               "reason": null
@@ -4418,37 +4418,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 3.259436,
+              "value": 3.249126,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 10.685209,
+              "value": 10.674157,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": 18.444379,
+              "value": 18.432553,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": 16.532314,
+              "value": 16.520679,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": 16.532314,
+              "value": 16.520679,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 105.215226,
+              "value": 105.194736,
               "start": "2021-10-29",
               "end": "2026-12-24",
               "reason": null
@@ -4463,37 +4463,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -1.432003,
+              "value": -1.440406,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 1.679909,
+              "value": 1.671241,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -8.955068,
+              "value": -8.962829,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -9.937704,
+              "value": -9.945381,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -9.937704,
+              "value": -9.945381,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": -8.274831,
+              "value": -8.28265,
               "start": "2021-05-25",
               "end": "2026-12-24",
               "reason": null
@@ -4508,37 +4508,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": -3.355677,
+              "value": -3.492443,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 1.383625,
+              "value": 1.240153,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -10.909203,
+              "value": -11.03528,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -11.741466,
+              "value": -11.866364,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -11.741466,
+              "value": -11.866364,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 17.608345,
+              "value": 17.441912,
               "start": "2025-05-13",
               "end": "2026-12-24",
               "reason": null
@@ -4553,37 +4553,37 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 6.672974,
+              "value": 6.521251,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 11.014915,
+              "value": 10.857016,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
             },
             "year": {
-              "value": -10.909483,
+              "value": -11.036198,
               "start": "2025-12-24",
               "end": "2026-12-24",
               "reason": null
             },
             "ytd": {
-              "value": -8.222872,
+              "value": -8.353408,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "year2026": {
-              "value": -8.222872,
+              "value": -8.353408,
               "start": "2025-12-30",
               "end": "2026-12-24",
               "reason": null
             },
             "inception": {
-              "value": 79.12846,
+              "value": 78.873682,
               "start": "2024-04-23",
               "end": "2026-12-24",
               "reason": null
@@ -4598,13 +4598,13 @@
           "status": "current",
           "periods": {
             "week": {
-              "value": 2.548262,
+              "value": 2.442864,
               "start": "2026-12-17",
               "end": "2026-12-24",
               "reason": null
             },
             "month": {
-              "value": 10.901172,
+              "value": 10.787188,
               "start": "2026-11-24",
               "end": "2026-12-24",
               "reason": null
@@ -4628,7 +4628,7 @@
               "reason": "not_listed"
             },
             "inception": {
-              "value": -30.916325,
+              "value": -30.987329,
               "start": "2026-05-19",
               "end": "2026-12-24",
               "reason": null
@@ -5275,7 +5275,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "455860": {
           "sourceName": "신한자산운용",
@@ -5321,7 +5321,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "455850": {
           "sourceName": "신한자산운용",
@@ -5367,7 +5367,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "464610": {
           "sourceName": "신한자산운용",
@@ -5413,7 +5413,7 @@
               "reason": null
             }
           },
-          "error": "ConnectTimeout"
+          "error": "ConnectionError"
         },
         "445290": {
           "sourceName": "삼성자산운용",
