@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-30T05:40:32+09:00",
+  "generatedAt": "2026-12-30T06:41:34+09:00",
   "marketSession": "2026-12-29",
   "asOf": "2026-12-24",
   "windows": {
@@ -3872,44 +3872,44 @@
         "0220B0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0220B0",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listingDate": "2026-07-14",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -3.768901,
-              "start": "2026-12-21",
-              "end": "2026-12-28",
+              "value": 2.872026,
+              "start": "2026-12-22",
+              "end": "2026-12-29",
               "reason": null
             },
             "month": {
-              "value": 6.211249,
+              "value": 9.231168,
               "start": "2026-11-27",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-26",
-              "end": "2026-12-28",
+              "start": "2025-12-29",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -22.423158,
+              "value": -20.217405,
               "start": "2026-07-14",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             }
           }
@@ -5144,44 +5144,44 @@
         "0243M0": {
           "sourceName": "디에스자산운용",
           "sourceUrl": "https://dsetf.com/etf/0243M0",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listingDate": "2026-10-13",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -5.182975,
-              "start": "2026-12-21",
-              "end": "2026-12-28",
+              "value": 1.827001,
+              "start": "2026-12-22",
+              "end": "2026-12-29",
               "reason": null
             },
             "month": {
-              "value": 10.357355,
+              "value": 13.489001,
               "start": "2026-11-27",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             },
             "year": {
               "value": null,
-              "start": "2025-12-26",
-              "end": "2026-12-28",
+              "start": "2025-12-29",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "ytd": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "year2026": {
               "value": null,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": "not_listed"
             },
             "inception": {
-              "value": -20.423394,
+              "value": -18.165223,
               "start": "2026-10-13",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             }
           }
@@ -5551,7 +5551,7 @@
           }
         }
       },
-      "coverage": 16
+      "coverage": 18
     }
   }
 }
