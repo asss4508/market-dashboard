@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2026-12-30T07:43:01+09:00",
+  "generatedAt": "2026-12-30T08:47:56+09:00",
   "marketSession": "2026-12-29",
   "asOf": "2026-12-24",
   "windows": {
@@ -5189,44 +5189,44 @@
         "498050": {
           "sourceName": "NH-Amundi자산운용",
           "sourceUrl": "https://www.hanaroetf.com/fund/544AEDC931094846",
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "listingDate": "2024-11-26",
-          "status": "delayed",
+          "status": "current",
           "periods": {
             "week": {
-              "value": -0.846407,
-              "start": "2026-12-21",
-              "end": "2026-12-28",
+              "value": 2.958911,
+              "start": "2026-12-22",
+              "end": "2026-12-29",
               "reason": null
             },
             "month": {
-              "value": 0.292303,
+              "value": 4.064292,
               "start": "2026-11-27",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             },
             "year": {
-              "value": -39.473658,
-              "start": "2025-12-26",
-              "end": "2026-12-28",
+              "value": -37.623325,
+              "start": "2025-12-29",
+              "end": "2026-12-29",
               "reason": null
             },
             "ytd": {
-              "value": -39.676083,
+              "value": -37.407303,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             },
             "year2026": {
-              "value": -39.676083,
+              "value": -37.407303,
               "start": "2025-12-30",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             },
             "inception": {
-              "value": 1.242918,
+              "value": 5.05066,
               "start": "2024-11-26",
-              "end": "2026-12-28",
+              "end": "2026-12-29",
               "reason": null
             }
           }
@@ -5551,7 +5551,7 @@
           }
         }
       },
-      "coverage": 21
+      "coverage": 22
     }
   }
 }
