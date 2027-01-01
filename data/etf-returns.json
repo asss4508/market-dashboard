@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "basis": "nav_change",
   "basisLabel": "분배금을 더하지 않은 1좌당 기준가격(NAV) 등락률",
-  "generatedAt": "2027-01-02T06:53:49+09:00",
+  "generatedAt": "2027-01-02T07:54:55+09:00",
   "marketSession": "2026-12-30",
   "asOf": "2026-12-30",
   "windows": {
@@ -1720,138 +1720,135 @@
       "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
       "asOf": "2026-12-30",
       "listingDate": "2022-11-15",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
-          "value": 3.976385,
+          "value": 3.971163,
           "start": "2026-12-23",
           "end": "2026-12-30",
           "reason": null
         },
         "month": {
-          "value": 6.585183,
+          "value": 6.57983,
           "start": "2026-11-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year": {
-          "value": 14.740614,
+          "value": 14.734852,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "ytd": {
-          "value": 14.740614,
+          "value": 14.734852,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year2026": {
-          "value": 14.740614,
+          "value": 14.734852,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "inception": {
-          "value": 187.427746,
+          "value": 187.413311,
           "start": "2022-11-15",
           "end": "2026-12-30",
           "reason": null
         }
-      },
-      "error": "http_502"
+      }
     },
     "385510": {
       "sourceName": "삼성자산운용",
       "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
       "asOf": "2026-12-30",
       "listingDate": "2021-05-25",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
-          "value": 9.937415,
+          "value": 9.9322,
           "start": "2026-12-23",
           "end": "2026-12-30",
           "reason": null
         },
         "month": {
-          "value": 13.95001,
+          "value": 13.944605,
           "start": "2026-11-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year": {
-          "value": 20.544771,
+          "value": 20.539053,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "ytd": {
-          "value": 20.544771,
+          "value": 20.539053,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year2026": {
-          "value": 20.544771,
+          "value": 20.539053,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "inception": {
-          "value": 239.242614,
+          "value": 239.226522,
           "start": "2021-05-25",
           "end": "2026-12-30",
           "reason": null
         }
-      },
-      "error": "http_502"
+      }
     },
     "385520": {
       "sourceName": "삼성자산운용",
       "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
       "asOf": "2026-12-30",
       "listingDate": "2021-05-25",
-      "status": "cached",
+      "status": "current",
       "periods": {
         "week": {
-          "value": 2.250289,
+          "value": 2.244322,
           "start": "2026-12-23",
           "end": "2026-12-30",
           "reason": null
         },
         "month": {
-          "value": 9.552871,
+          "value": 9.546478,
           "start": "2026-11-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year": {
-          "value": 29.308726,
+          "value": 29.30118,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "ytd": {
-          "value": 29.308726,
+          "value": 29.30118,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "year2026": {
-          "value": 29.308726,
+          "value": 29.30118,
           "start": "2025-12-30",
           "end": "2026-12-30",
           "reason": null
         },
         "inception": {
-          "value": 44.829606,
+          "value": 44.821154,
           "start": "2021-05-25",
           "end": "2026-12-30",
           "reason": null
         }
-      },
-      "error": "http_502"
+      }
     }
   },
   "coverage": 39,
@@ -3573,7 +3570,7 @@
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
           "asOf": "2026-12-28",
           "listingDate": "2022-11-15",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -0.510653,
@@ -3611,15 +3608,14 @@
               "end": "2026-12-28",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "385510": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
           "asOf": "2026-12-28",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -3.409559,
@@ -3657,15 +3653,14 @@
               "end": "2026-12-28",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "385520": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
           "asOf": "2026-12-28",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": -1.867119,
@@ -3703,8 +3698,7 @@
               "end": "2026-12-28",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         }
       },
       "coverage": 39
@@ -5426,7 +5420,7 @@
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFH5",
           "asOf": "2026-12-29",
           "listingDate": "2022-11-15",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 3.200121,
@@ -5464,15 +5458,14 @@
               "end": "2026-12-29",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "385510": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE5",
           "asOf": "2026-12-29",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 8.715575,
@@ -5510,15 +5503,14 @@
               "end": "2026-12-29",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         },
         "385520": {
           "sourceName": "삼성자산운용",
           "sourceUrl": "https://www.samsungfund.com/etf/product/view.do?id=2ETFE6",
           "asOf": "2026-12-29",
           "listingDate": "2021-05-25",
-          "status": "cached",
+          "status": "current",
           "periods": {
             "week": {
               "value": 2.682932,
@@ -5556,8 +5548,7 @@
               "end": "2026-12-29",
               "reason": null
             }
-          },
-          "error": "http_502"
+          }
         }
       },
       "coverage": 39
